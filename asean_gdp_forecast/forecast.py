@@ -45,6 +45,7 @@ MOMENTUM_HALF_LIFE = 50         # M2: slower fade of recent growth
 TRAP_HALF_LIFE = 8              # M4: fast fade (middle-income trap)
 BETA_UNCONDITIONAL = 0.01       # M3: catch-up speed (~1 %/yr, empirical post-1960)
 MAX_GROWTH = 0.07               # no country sustains more than 7 % real per capita
+SEVERE_AGEING_MULT = 1.5        # M5: working-age share falls 1.5x as fast (UN low-fertility-like)
 FRONTIER_CAP = 1.0              # ceiling = max(1.0, 1.3 x current ratio) x US
 MC_SIMS = 5000
 RNG = np.random.default_rng(42)
@@ -61,7 +62,7 @@ MODEL_NAMES = {
     "M2_momentum": "M2 Recent momentum (slow fade)",
     "M3_catch_up": "M3 Catch-up / convergence to US",
     "M4_trap": "M4 Middle-income trap (fast fade)",
-    "M5_demographic": "M5 Demographic (per worker x 15-64 share)",
+    "M5_severe_ageing": "M5 Severe ageing (low-fertility, 1.5x share decline)",
     "M6_stochastic": "M6 Stochastic (median of 5,000 paths)",
 }
 
@@ -121,15 +122,18 @@ def working_age_base(wa, iso):
     return float(working_age_path(wa, iso)[0])
 
 
-def m5_demographic(y0, g0, wa, iso):
-    """GDP/capita = output per working-age person x working-age share.
-    Strip the 2000-24 demographic dividend from trend growth, then let the
-    projected 15-64 share scale the path."""
+def demography(wa, iso):
+    """Ageing layer applied to EVERY model.
+
+    GDP/capita = output per working-age person x working-age (15-64) share.
+    Past growth (2000-24) included a demographic dividend; it is removed from
+    the starting growth rate, and the projected share then scales each path.
+    Returns (dividend per year, share-ratio path, share path).
+    """
     row = wa[wa.iso3 == iso].iloc[0]
     dividend = np.log(row["2024"] / row["2000"]) / 24
-    per_worker = path_from_growth(y0 / working_age_base(wa, iso), fade(g0 - dividend, FADE_HALF_LIFE))
     share = working_age_path(wa, iso)
-    return per_worker * share, share, dividend
+    return dividend, share / share[0], share
 
 
 def m6_stochastic(y0, g0, sigma):
@@ -176,7 +180,7 @@ def main():
     names = dict(zip(asean.iso3, asean.country))
     names["ASEAN"] = "ASEAN (pop-weighted)"
 
-    forecasts, bands, prob, demo_rows = {}, {}, {}, []
+    forecasts, bands, prob, demo_rows, demo_effect = {}, {}, {}, [], {}
     for _, row in asean.iterrows():
         iso = row.iso3
         _, vals = series(gdp, iso)
@@ -184,17 +188,23 @@ def main():
         g = rg[rg.iso3 == iso].iloc[0]
         g_long, g_recent, sigma = g.real_gdp_pc_growth_2000_24, g.real_gdp_pc_growth_2015_24, g.annual_volatility
         g0 = 0.5 * (g_long + g_recent)
+        dividend, sr, share = demography(wa, iso)
+        g0_p, gr_p = g0 - dividend, g_recent - dividend   # productivity (per worker) growth
+        sr_severe = 1 + SEVERE_AGEING_MULT * (sr - 1)
 
-        f = {"M1_trend_fade": m1_trend_fade(y0, g0),
-             "M2_momentum": m2_momentum(y0, g_recent),
-             "M3_catch_up": m3_catch_up(y0, us),
-             "M4_trap": m4_trap(y0, g0)}
-        f["M5_demographic"], share, dividend = m5_demographic(y0, g0, wa, iso)
-        paths = m6_stochastic(y0, g0, sigma)
+        no_demo = m1_trend_fade(y0, g0)                     # for comparison only
+        f = {"M1_trend_fade": m1_trend_fade(y0, g0_p) * sr,
+             "M2_momentum": m2_momentum(y0, gr_p) * sr,
+             "M3_catch_up": m3_catch_up(y0, us) * sr,
+             "M4_trap": m4_trap(y0, g0_p) * sr,
+             "M5_severe_ageing": m1_trend_fade(y0, g0_p) * sr_severe}
+        paths = m6_stochastic(y0, g0_p, sigma) * sr
 
         cap = max(FRONTIER_CAP, 1.3 * y0 / us[0]) * us
+        demo_effect[iso] = (f["M1_trend_fade"] / no_demo - 1) * 100   # before frontier cap
         for m in f:
             f[m] = np.minimum(f[m], cap)
+        no_demo = np.minimum(no_demo, cap)
         paths = np.minimum(paths, cap)
         f["M6_stochastic"] = np.median(paths, axis=0)
         f["Ensemble"] = np.exp(np.mean([np.log(f[m]) for m in MODEL_NAMES], axis=0))
@@ -205,9 +215,10 @@ def main():
             k = y - BASE_YEAR
             demo_rows.append({"country": names[iso], "year": y,
                               "working_age_share": round(float(share[k]), 3),
-                              "M1_no_demography": round(float(f["M1_trend_fade"][k])),
-                              "M5_demographic": round(float(f["M5_demographic"][k])),
-                              "effect_pct": round(float(f["M5_demographic"][k] / f["M1_trend_fade"][k] - 1) * 100, 1),
+                              "M1_without_ageing": round(float(no_demo[k])),
+                              "M1_with_ageing": round(float(f["M1_trend_fade"][k])),
+                              "M5_severe_ageing": round(float(f["M5_severe_ageing"][k])),
+                              "ageing_effect_pct": round(float(demo_effect[iso][k]), 1),
                               "past_dividend_pct_per_yr": round(dividend * 100, 2)})
 
     total = sum(pop_paths.values())
@@ -252,6 +263,26 @@ def main():
     pd.DataFrame({"year": YEARS, **{names[i]: v.round(2) for i, v in pop_paths.items()},
                   "ASEAN_total": total.round(2)}).to_csv(
         os.path.join(OUT, "population_projection_millions.csv"), index=False)
+
+    # "old before rich": income when the population becomes aged (65+ >= 14 %) / super-aged (21 %)
+    age = pd.read_csv(os.path.join(DATA, "ageing_milestones.csv"))
+    hist_real = {"THA": 6910 * (1 + USD_INFLATION) ** 4, "SGP": 72800 * (1 + USD_INFLATION) ** 5}
+    old_rows = []
+    for _, a in age.iterrows():
+        r = {"country": names[a.iso3]}
+        for col, lab in [("aged_14pct_year", "aged"), ("super_aged_21pct_year", "super_aged")]:
+            y = int(a[col])
+            if y < BASE_YEAR:
+                v = hist_real.get(a.iso3)
+            elif y <= END:
+                v = float(forecasts[a.iso3]["Ensemble"][y - BASE_YEAR])
+            else:
+                v = None
+            r[f"{lab}_year"] = y
+            r[f"gdp_pc_at_{lab}_real2026usd"] = round(v, -1) if v else None
+            r[f"high_income_at_{lab}"] = bool(v and v * gni_ratio[a.iso3] >= thr_r["base_2.0%"][max(0, y - BASE_YEAR)])
+        old_rows.append(r)
+    pd.DataFrame(old_rows).to_csv(os.path.join(OUT, "old_before_rich.csv"), index=False)
 
     # sanity check: implied real growth by period (Ensemble)
     sanity = pd.DataFrame([{"country": names[i],
@@ -337,9 +368,9 @@ def main():
     for n, iso in enumerate(isos):
         c, ls = cmap(n % 10), "--" if n >= 10 else "-"
         a1.plot(YEARS, working_age_path(wa, iso) * 100, color=c, ls=ls, label=names[iso])
-        a2.plot(YEARS, (forecasts[iso]["M5_demographic"] / forecasts[iso]["M1_trend_fade"] - 1) * 100,
+        a2.plot(YEARS, demo_effect[iso],
                 color=c, ls=ls, label=names[iso])
-    a1.set_title("Working-age (15-64) share, %"); a2.set_title("Demographic effect: M5 vs M1, %")
+    a1.set_title("Working-age (15-64) share, %"); a2.set_title("Ageing effect on GDP per capita (M1 with vs without), %")
     a2.axhline(0, color="k", lw=.8)
     for a in (a1, a2):
         a.grid(alpha=.3); a.set_xlim(YEARS[0], YEARS[-1])

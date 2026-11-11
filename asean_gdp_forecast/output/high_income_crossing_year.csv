@@ -3,83 +3,83 @@ Brunei,M1_trend_fade,2026,2026,2026
 Brunei,M2_momentum,2026,2026,2026
 Brunei,M3_catch_up,2026,2026,2026
 Brunei,M4_trap,2026,2026,2026
-Brunei,M5_demographic,2026,2026,2026
+Brunei,M5_severe_ageing,2026,2026,2026
 Brunei,M6_stochastic,2026,2026,2026
 Brunei,Ensemble,2026,2026,2026
-Cambodia,M1_trend_fade,2072,2082,>2126
-Cambodia,M2_momentum,2071,2079,2117
-Cambodia,M3_catch_up,2063,2068,2085
-Cambodia,M4_trap,2105,>2126,>2126
-Cambodia,M5_demographic,2077,2093,>2126
-Cambodia,M6_stochastic,2073,2083,>2126
-Cambodia,Ensemble,2074,2085,>2126
-Indonesia,M1_trend_fade,2061,2069,>2126
-Indonesia,M2_momentum,2060,2067,2100
-Indonesia,M3_catch_up,2052,2055,2068
-Indonesia,M4_trap,2074,2092,>2126
-Indonesia,M5_demographic,2066,2080,>2126
-Indonesia,M6_stochastic,2061,2069,>2126
-Indonesia,Ensemble,2061,2069,2118
-Laos,M1_trend_fade,2088,2105,>2126
-Laos,M2_momentum,2090,2105,>2126
-Laos,M3_catch_up,2067,2073,2091
-Laos,M4_trap,2119,>2126,>2126
-Laos,M5_demographic,2100,2124,>2126
-Laos,M6_stochastic,2089,2107,>2126
-Laos,Ensemble,2088,2104,>2126
+Cambodia,M1_trend_fade,2077,2093,>2126
+Cambodia,M2_momentum,2076,2089,>2126
+Cambodia,M3_catch_up,2063,2068,2087
+Cambodia,M4_trap,2111,>2126,>2126
+Cambodia,M5_severe_ageing,2077,2097,>2126
+Cambodia,M6_stochastic,2078,2095,>2126
+Cambodia,Ensemble,2077,2092,>2126
+Indonesia,M1_trend_fade,2066,2080,>2126
+Indonesia,M2_momentum,2066,2076,>2126
+Indonesia,M3_catch_up,2053,2057,2072
+Indonesia,M4_trap,2083,2108,>2126
+Indonesia,M5_severe_ageing,2069,2085,>2126
+Indonesia,M6_stochastic,2067,2080,>2126
+Indonesia,Ensemble,2065,2076,>2126
+Laos,M1_trend_fade,2100,2124,>2126
+Laos,M2_momentum,2105,>2126,>2126
+Laos,M3_catch_up,2067,2072,2094
+Laos,M4_trap,2126,>2126,>2126
+Laos,M5_severe_ageing,2102,>2126,>2126
+Laos,M6_stochastic,2101,2126,>2126
+Laos,Ensemble,2095,2116,>2126
 Malaysia,M1_trend_fade,2026,2026,2026
 Malaysia,M2_momentum,2026,2026,2026
 Malaysia,M3_catch_up,2026,2026,2026
 Malaysia,M4_trap,2026,2026,2026
-Malaysia,M5_demographic,2026,2026,2026
+Malaysia,M5_severe_ageing,2026,2026,2026
 Malaysia,M6_stochastic,2026,2026,2026
 Malaysia,Ensemble,2026,2026,2026
 Myanmar,M1_trend_fade,>2126,>2126,>2126
 Myanmar,M2_momentum,>2126,>2126,>2126
-Myanmar,M3_catch_up,2076,2082,2104
+Myanmar,M3_catch_up,2079,2086,2112
 Myanmar,M4_trap,>2126,>2126,>2126
-Myanmar,M5_demographic,>2126,>2126,>2126
+Myanmar,M5_severe_ageing,>2126,>2126,>2126
 Myanmar,M6_stochastic,>2126,>2126,>2126
 Myanmar,Ensemble,>2126,>2126,>2126
-Philippines,M1_trend_fade,2065,2075,>2126
-Philippines,M2_momentum,2063,2070,2112
-Philippines,M3_catch_up,2052,2056,2068
-Philippines,M4_trap,2079,2098,>2126
-Philippines,M5_demographic,2068,2082,>2126
-Philippines,M6_stochastic,2065,2076,>2126
-Philippines,Ensemble,2064,2072,>2126
+Philippines,M1_trend_fade,2068,2082,>2126
+Philippines,M2_momentum,2066,2077,>2126
+Philippines,M3_catch_up,2051,2055,2067
+Philippines,M4_trap,2081,2107,>2126
+Philippines,M5_severe_ageing,2068,2082,>2126
+Philippines,M6_stochastic,2069,2083,>2126
+Philippines,Ensemble,2065,2075,>2126
 Singapore,M1_trend_fade,2026,2026,2026
 Singapore,M2_momentum,2026,2026,2026
 Singapore,M3_catch_up,2026,2026,2026
 Singapore,M4_trap,2026,2026,2026
-Singapore,M5_demographic,2026,2026,2026
+Singapore,M5_severe_ageing,2026,2026,2026
 Singapore,M6_stochastic,2026,2026,2026
 Singapore,Ensemble,2026,2026,2026
-Thailand,M1_trend_fade,2052,2059,>2126
-Thailand,M2_momentum,2057,2067,>2126
-Thailand,M3_catch_up,2042,2044,2052
-Thailand,M4_trap,2056,2067,>2126
-Thailand,M5_demographic,2062,2076,>2126
-Thailand,M6_stochastic,2053,2061,>2126
-Thailand,Ensemble,2052,2059,2109
-Vietnam,M1_trend_fade,2051,2055,2073
-Vietnam,M2_momentum,2049,2052,2061
-Vietnam,M3_catch_up,2052,2056,2068
-Vietnam,M4_trap,2072,2089,>2126
-Vietnam,M5_demographic,2056,2062,2103
-Vietnam,M6_stochastic,2052,2056,2073
-Vietnam,Ensemble,2054,2058,2080
+Thailand,M1_trend_fade,2062,2076,>2126
+Thailand,M2_momentum,2069,2087,>2126
+Thailand,M3_catch_up,2045,2049,2062
+Thailand,M4_trap,2068,2087,>2126
+Thailand,M5_severe_ageing,2070,2088,>2126
+Thailand,M6_stochastic,2063,2078,>2126
+Thailand,Ensemble,2060,2073,>2126
+Vietnam,M1_trend_fade,2056,2062,2103
+Vietnam,M2_momentum,2052,2057,2072
+Vietnam,M3_catch_up,2054,2059,2077
+Vietnam,M4_trap,2082,2105,>2126
+Vietnam,M5_severe_ageing,2057,2065,2122
+Vietnam,M6_stochastic,2056,2062,2104
+Vietnam,Ensemble,2057,2064,2102
 Timor-Leste,M1_trend_fade,>2126,>2126,>2126
 Timor-Leste,M2_momentum,>2126,>2126,>2126
-Timor-Leste,M3_catch_up,2067,2072,2089
+Timor-Leste,M3_catch_up,2065,2069,2085
 Timor-Leste,M4_trap,>2126,>2126,>2126
-Timor-Leste,M5_demographic,>2126,>2126,>2126
+Timor-Leste,M5_severe_ageing,>2126,>2126,>2126
 Timor-Leste,M6_stochastic,>2126,>2126,>2126
 Timor-Leste,Ensemble,>2126,>2126,>2126
-ASEAN (pop-weighted),M1_trend_fade,2054,2061,2108
-ASEAN (pop-weighted),M2_momentum,2054,2060,2086
-ASEAN (pop-weighted),M3_catch_up,2049,2053,2065
-ASEAN (pop-weighted),M4_trap,2065,2080,>2126
-ASEAN (pop-weighted),M5_demographic,2060,2070,>2126
-ASEAN (pop-weighted),M6_stochastic,2055,2061,2114
-ASEAN (pop-weighted),Ensemble,2055,2062,2105
+ASEAN (pop-weighted),M1_trend_fade,2060,2070,>2126
+ASEAN (pop-weighted),M2_momentum,2060,2068,2118
+ASEAN (pop-weighted),M3_catch_up,2050,2054,2069
+ASEAN (pop-weighted),M4_trap,2074,2097,>2126
+ASEAN (pop-weighted),M5_severe_ageing,2062,2075,>2126
+ASEAN (pop-weighted),M6_stochastic,2060,2071,>2126
+ASEAN (pop-weighted),Ensemble,2060,2069,>2126
