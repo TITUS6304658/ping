@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สมองแมงหวี่ Fly Brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --panel:#fffdf8; --ink:#1d1b16; --muted:#6b665a; --line:#ddd6c6;
+  --accent:#d9480f; --exc:#e8590c; --inh:#1c7ed6; --good:#2b8a3e; --arena:#efe6cf;
+  --brainbg:#14161c; --raster:#0e1015;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --panel:#171a21; --ink:#ece8df; --muted:#9a968c; --line:#2a2f3a;
+    --accent:#ff8a3d; --exc:#ff922b; --inh:#4dabf7; --good:#51cf66; --arena:#2a2619;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a21; --ink:#ece8df; --muted:#9a968c; --line:#2a2f3a;
+  --accent:#ff8a3d; --exc:#ff922b; --inh:#4dabf7; --good:#51cf66; --arena:#2a2619;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;line-height:1.45}
+header{max-width:1280px;margin:0 auto;padding:20px 16px 8px}
+h1{margin:0;font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.5px}
+h1 small{font-size:.5em;color:var(--muted);font-weight:600;margin-left:8px}
+.sub{color:var(--muted);margin:4px 0 0}
+main{max-width:1280px;margin:0 auto;padding:8px 16px 24px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.card h2{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 span{color:var(--muted);font-weight:400;font-size:13px}
+canvas{display:block;width:100%;border-radius:10px;touch-action:none}
+#arena{aspect-ratio:800/560;background:var(--arena);cursor:crosshair}
+#brain{aspect-ratio:600/470;background:var(--brainbg)}
+#raster{aspect-ratio:600/120;background:var(--raster);margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button:active{transform:translateY(1px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:10px;font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#state{font-weight:800;font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:#000d;color:#fff;font-size:13px;padding:6px 9px;border-radius:8px;max-width:260px;display:none;z-index:9}
+.info{max-width:1280px;margin:0 auto 32px;padding:0 16px;color:var(--muted);font-size:14px}
+.info p{margin:6px 0}
+.info strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🪰 สมองแมงหวี่ <small>Fly Brain Simulator</small></h1>
+  <p class="sub">ใครว่า "สมองแมงหวี่" แล้วจะโง่? เจ้านี่มีนิวรอนแค่ 39 ตัว ก็ยังหาของกิน หลบตบ และล้างหน้าล้างตาได้เองแล้ว</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>🏠 ห้องครัว <span id="hint">คลิกเพื่อวางผลไม้</span></h2>
+    <canvas id="arena"></canvas>
+    <div class="tools">
+      <button id="mFruit" class="on">🍌 วางผลไม้</button>
+      <button id="mSwat">🖐️ ตบแมงหวี่</button>
+      <button id="bDust">🌫️ โรยฝุ่น</button>
+      <button id="bPause">⏸️ หยุด</button>
+      <button id="bSpeed">⏩ 1×</button>
+      <button id="bReset">🔄 เริ่มใหม่</button>
+    </div>
+    <div class="stats">
+      <div>สถานะ<div id="state">เดินหาของกิน</div></div>
+      <div>ความหิว<div class="bar"><i id="hungerBar"></i></div></div>
+      <div>ความสกปรก<div class="bar"><i id="dirtBar" style="background:var(--muted)"></i></div></div>
+      <div>โดนตบ / หนีรอด<div id="score" style="font-weight:800;font-size:18px">0 / 0</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🧠 สมอง (spiking network) <span>ชี้ที่นิวรอนเพื่อดูว่าทำอะไร</span></h2>
+    <canvas id="brain"></canvas>
+    <canvas id="raster"></canvas>
+    <div class="legend">
+      <span><b style="background:#74c0fc"></b>ประสาทรับรู้</span>
+      <span><b style="background:#b197fc"></b>ประมวลผลกลาง</span>
+      <span><b style="background:#ffd43b"></b>สั่งการ (descending)</span>
+      <span><b style="background:#ff8787"></b>มอเตอร์</span>
+      <span style="color:var(--exc)">━ กระตุ้น</span>
+      <span style="color:var(--inh)">━ ยับยั้ง</span>
+    </div>
+  </section>
+</main>
+
+<div class="info">
+  <p><strong>มีมนี้มาจากไหน?</strong> คนไทยใช้ "สมองแมงหวี่" แซวคนที่คิดอะไรไม่ค่อยออก แต่ในปี 2024 โครงการ FlyWire ทำแผนที่สมองแมลงหวี่ (<em>Drosophila</em>) ครบทั้งสมอง ได้ราว <strong>139,255 นิวรอน</strong> และ<strong> 50 กว่าล้านไซแนปส์</strong> นักวิจัยเลยเอาไปรันในคอมฯ แล้วต่อเข้ากับร่างแมลงวันจำลอง กลายเป็นมีม "อัปโหลดสมองแมงหวี่ขึ้นคอม"</p>
+  <p><strong>เวอร์ชันนี้</strong> เป็นวงจรย่อแบบ leaky integrate-and-fire ที่ตั้งชื่อตามเซลล์ของแมลงหวี่จริง: ORN/PN (ดมกลิ่น), Lateral Horn (กลิ่นที่ชอบโดยสัญชาตญาณ), Mushroom Body (KC/MBON), LPLC2 → Giant Fiber (เห็นของพุ่งเข้าหาแล้วดีดตัวบินหนี), GRN น้ำตาล → การยื่นงวง และวงจรล้างหน้าที่ถูกการกินกดไว้ (grooming hierarchy) ทุกการเคลื่อนไหวมาจากอัตราการยิงสไปก์ของนิวรอนมอเตอร์ ไม่ได้เขียนสคริปต์พฤติกรรมไว้ตรงๆ แต่น้ำหนักไซแนปส์ทั้งหมดผมกำหนดเอง ไม่ได้มาจาก connectome จริง</p>
+</div>
+<div id="tip"></div>
+
+<script>
+// ================= Neurons =================
+const COLORS={sense:'#74c0fc',central:'#b197fc',desc:'#ffd43b',motor:'#ff8787'};
+const neurons=[]; const byId={};
+function N(id,label,group,x,y,desc,o={}){
+  const n=Object.assign({id,label,group,x,y,desc,i:neurons.length,v:0,tau:0.02,I:0,inbox:0,
+    ref:0,rate:0,last:-9,out:[],noise:6,r:group==='desc'?9:6},o);
+  neurons.push(n); byId[id]=n; return n;
+}
+function S(a,b,w,mod){byId[a].out.push({post:byId[b],w,mod});}
+
+// sensory
+const ornK=[0.004,0.02,0.1];
+[0,1,2].forEach(k=>N('ORN_L'+k,'ORN',  'sense',.06,.06+k*.05,'ประสาทดมกลิ่นที่หนวดซ้าย (Olfactory Receptor Neuron) ความไวต่างกันทั้ง 3 ตัว'));
+[0,1,2].forEach(k=>N('ORN_R'+k,'ORN',  'sense',.06,.24+k*.05,'ประสาทดมกลิ่นที่หนวดขวา'));
+N('EYE_L','ตาL','sense',.06,.45,'ตารวมซ้าย ตรวจจับวัตถุที่ใหญ่ขึ้นเรื่อยๆ (looming) ทางซ้าย');
+N('EYE_R','ตาR','sense',.06,.55,'ตารวมขวา ตรวจจับ looming ทางขวา');
+N('GRN','GRN','sense',.06,.68,'Gustatory Receptor Neuron รับรสหวานที่ขา/งวง เวลาเหยียบผลไม้');
+N('MECH','ขน','sense',.06,.82,'ขนรับสัมผัส (mechanosensory bristle) ยิงเมื่อตัวสกปรก');
+// central
+N('PN_L','PN L','central',.25,.11,'Projection Neuron ซ้าย ส่งกลิ่นจากกลีบหนวดไปสมองส่วนบน');
+N('PN_R','PN R','central',.25,.29,'Projection Neuron ขวา');
+N('LN','LN','central',.18,.20,'Local interneuron ยับยั้งทั้งสองข้าง ทำ gain control');
+N('LPLC2_L','LPLC2','central',.25,.45,'LPLC2 ซ้าย เซลล์ตรวจจับการชนในสมองส่วนการมองเห็น',{tau:0.01});
+N('LPLC2_R','LPLC2','central',.25,.55,'LPLC2 ขวา',{tau:0.01});
+N('HUNGER','หิว','central',.25,.90,'สถานะภายใน "หิว" ยิ่งหิวยิ่งยิงถี่ ปรับความอยากเดิน/กิน');
+for(let k=0;k<8;k++) N('KC'+k,'KC','central',.42+(k%2)*.05,.04+k*.035,'Kenyon Cell ใน Mushroom Body จำรูปแบบกลิ่นแบบ sparse',{r:4,noise:4});
+N('APL','APL','central',.56,.34,'APL ยับยั้ง KC ทั้งหมด ทำให้ code กลิ่นเบาบาง (sparse)');
+N('MBON','MBON','central',.58,.16,'Mushroom Body Output Neuron กลิ่นนี้น่าเข้าหา → เดินเร็วขึ้น');
+N('LH_L','LH L','central',.45,.41,'Lateral Horn ซ้าย กลิ่นผลไม้หมักที่ชอบโดยกำเนิด ถ้าซ้ายแรงกว่าก็สั่งเลี้ยวซ้าย');
+N('LH_R','LH R','central',.45,.51,'Lateral Horn ขวา');
+// descending
+N('DN_FWD','เดิน','desc',.76,.14,'Descending neuron สั่ง "เดินหน้า"');
+N('DN_TL','เลี้ยวL','desc',.76,.27,'Descending neuron สั่งเลี้ยวซ้าย');
+N('DN_TR','เลี้ยวR','desc',.76,.38,'Descending neuron สั่งเลี้ยวขวา');
+N('GF','Giant Fiber','desc',.62,.70,'Giant Fiber เซลล์ยักษ์สั่งหนี ยิงทีเดียวก็ดีดตัวบินทันที',{r:12,tau:0.03,noise:0});
+N('DN_FEED','กิน','desc',.76,.66,'Descending neuron สั่งยื่นงวงกิน');
+N('DN_GROOM','ล้างหน้า','desc',.76,.82,'Descending neuron สั่งเอาขาหน้าถูหน้า');
+// motor
+N('MN_LL','ขาซ้าย','motor',.94,.16,'มอเตอร์นิวรอนขาฝั่งซ้าย',{tau:0.008});
+N('MN_LR','ขาขวา','motor',.94,.32,'มอเตอร์นิวรอนขาฝั่งขวา',{tau:0.008});
+N('MN_WING','ปีก','motor',.94,.50,'มอเตอร์นิวรอนกล้ามเนื้อบิน/กระโดด',{tau:0.008});
+N('MN_PROB','งวง','motor',.94,.66,'มอเตอร์นิวรอนยื่นงวง (proboscis)',{tau:0.008});
+N('MN_FLEG','ขาหน้า','motor',.94,.82,'มอเตอร์นิวรอนขาหน้าคู่แรก ใช้ถูหน้าถูตา',{tau:0.008});
+
+// synapses ("connectome")
+for(let k=0;k<3;k++){S('ORN_L'+k,'PN_L',.38);S('ORN_R'+k,'PN_R',.38);S('ORN_L'+k,'LN',.08);S('ORN_R'+k,'LN',.08);}
+S('LN','PN_L',-.25);S('LN','PN_R',-.25);
+S('PN_L','LH_L',1.0);S('PN_R','LH_L',-.9);S('PN_R','LH_R',1.0);S('PN_L','LH_R',-.9);
+const kcRand=[[0,1],[0],[1],[0,1],[1],[0],[0,1],[1]];
+kcRand.forEach((ins,k)=>{ins.forEach(s=>S(s?'PN_R':'PN_L','KC'+k,.3));S('KC'+k,'APL',.2);S('APL','KC'+k,-.35);S('KC'+k,'MBON',.25);});
+S('MBON','DN_FWD',.25);S('MBON','DN_FEED',.1);
+S('LH_L','DN_TL',1.2);S('LH_R','DN_TR',1.2);S('LH_L','DN_TR',-.6);S('LH_R','DN_TL',-.6);
+S('LH_L','DN_FWD',.2);S('LH_R','DN_FWD',.2);
+S('EYE_L','LPLC2_L',1.1);S('EYE_R','LPLC2_R',1.1);
+S('LPLC2_L','GF',.3);S('LPLC2_R','GF',.3);
+S('LPLC2_L','DN_TR',.8);S('LPLC2_R','DN_TL',.8); // turn away
+S('LPLC2_L','DN_FWD',-.4);S('LPLC2_R','DN_FWD',-.4); // freeze
+S('GF','MN_WING',3);
+S('GRN','DN_FEED',.6,()=>0.15+hunger*1.2); // sugar → feed, gated by hunger
+S('HUNGER','DN_FWD',.35);S('HUNGER','DN_GROOM',-.25);
+S('DN_FEED','DN_FWD',-1.5);S('DN_FEED','DN_TL',-1);S('DN_FEED','DN_TR',-1);S('DN_FEED','DN_GROOM',-2);
+S('MECH','DN_GROOM',1.1);
+S('DN_GROOM','DN_FWD',-1.5);S('DN_GROOM','DN_TL',-1);S('DN_GROOM','DN_TR',-1);
+S('DN_FWD','MN_LL',1.1);S('DN_FWD','MN_LR',1.1);
+S('DN_TL','MN_LL',-.7);S('DN_TL','MN_LR',.5);
+S('DN_TR','MN_LR',-.7);S('DN_TR','MN_LL',.5);
+S('DN_FEED','MN_PROB',1.1);S('DN_GROOM','MN_FLEG',1.1);
+
+// ================= World =================
+const W=800,H=560; let LOOM_GAIN=10;
+let fly, fruits, hunger, dirt, swat, simT, spikes, splats, score, paused=false, speed=1;
+let ouL=0,ouR=0, loom={L:0,R:0}, lastAng=null, msg=null;
+const fruitEmojis=['🍌','🍎','🍉','🍇','🥭','🍍'];
+function reset(){
+  fly={x:W*.3,y:H*.55,a:0,vx:0,vy:0,fly:0,dead:0,phase:0,wingPh:0};
+  fruits=[{x:W*.75,y:H*.3,amount:1,e:'🍌'}];
+  hunger=.75; dirt=.1; swat=null; simT=0; spikes=[]; splats=[]; score={hit:0,miss:0};
+  neurons.forEach(n=>{n.v=Math.random()*.5;n.rate=0;n.inbox=0;n.last=-9;});
+}
+function respawn(){
+  fly.x=40+Math.random()*(W-80); fly.y=40+Math.random()*(H-80); fly.a=Math.random()*6.28;
+  fly.dead=0; fly.fly=0; neurons.forEach(n=>{n.v=0;n.rate=0;});
+}
+function odorAt(x,y){let c=0;for(const f of fruits){const d2=(f.x-x)**2+(f.y-y)**2;c+=f.amount*Math.exp(-d2/(2*150*150));}return c;}
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v);};
+
+function sense(dt){
+  const ca=Math.cos(fly.a), sa=Math.sin(fly.a);
+  const fx=fly.x+ca*20, fy=fly.y+sa*20;
+  const cL=odorAt(fx+sa*13, fy-ca*13), cR=odorAt(fx-sa*13, fy+ca*13);
+  for(let k=0;k<3;k++){
+    byId['ORN_L'+k].I=18+26*Math.log(1+cL/ornK[k]);
+    byId['ORN_R'+k].I=18+26*Math.log(1+cR/ornK[k]);
+  }
+  // looming: angular size growth of incoming hand
+  loom.L=loom.R=0;
+  if(swat && !fly.dead){
+    const dx=swat.x-fly.x, dy=swat.y-fly.y, d=Math.max(10,Math.hypot(dx,dy));
+    const size=swat.r*(0.3+swat.p*1.4);
+    const ang=2*Math.atan(size/d);
+    if(lastAng!==null){
+      const g=Math.max(0,(ang-lastAng)/dt);
+      const rel=Math.atan2(dy,dx)-fly.a; const side=Math.sin(rel); // >0 means right side (y down)
+      const L=g*(side<=0?1:.35), R=g*(side>0?1:.35);
+      loom.L=L; loom.R=R;
+    }
+    lastAng=ang;
+  } else lastAng=null;
+  byId.EYE_L.I=loom.L*loom.L*LOOM_GAIN; byId.EYE_R.I=loom.R*loom.R*LOOM_GAIN;
+  // taste
+  let onFood=null;
+  for(const f of fruits){if(Math.hypot(f.x-fx,f.y-fy)<14+f.amount*16){onFood=f;break;}}
+  byId.GRN.I=onFood&&!fly.fly?150:0; fly.onFood=onFood;
+  byId.MECH.I=115*dirt;
+  byId.HUNGER.I=20+90*hunger;
+  // spontaneous exploration (Ornstein–Uhlenbeck drive)
+  ouL+= -ouL*dt/0.6 + Math.sqrt(dt)*45*gauss();
+  ouR+= -ouR*dt/0.6 + Math.sqrt(dt)*45*gauss();
+  byId.DN_TL.I=28+ouL; byId.DN_TR.I=28+ouR;
+  byId.DN_FWD.I=30; byId.LH_L.I=byId.LH_R.I=38+12*hunger;
+  byId.KC0.I; neurons.filter(n=>n.label==='KC').forEach(n=>n.I=10);
+}
+
+function brainStep(dt){
+  for(const n of neurons){
+    n.spiked=false;
+    n.v+=n.inbox; n.inbox=0;
+    if(n.ref>0){n.ref-=dt; n.v=0;}
+    else{
+      n.v+=dt*(-n.v/n.tau+n.I)+Math.sqrt(dt)*n.noise*gauss()*.15;
+      if(n.v<-1)n.v=-1;
+      if(n.v>=1){n.v=0;n.ref=0.002;n.spiked=true;n.last=simT;spikes.push([simT,n.i]);}
+    }
+    n.rate+=dt*(-n.rate/0.12)+(n.spiked?1/0.12:0);
+  }
+  for(const n of neurons) if(n.spiked) for(const s of n.out) s.post.inbox+=s.w*(s.mod?s.mod():1);
+  simT+=dt;
+}
+
+let state='เดินหาของกิน';
+function body(dt){
+  const R=k=>byId[k].rate;
+  if(fly.dead){fly.dead-=dt; if(fly.dead<=0)respawn(); return;}
+  if(byId.GF.spiked && !fly.fly){ // escape take-off
+    fly.fly=0.9; const away=swat?Math.atan2(fly.y-swat.y,fly.x-swat.x):fly.a;
+    const a=away+(Math.random()-.5)*.8; fly.vx=Math.cos(a)*330; fly.vy=Math.sin(a)*330;
+  }
+  if(fly.fly>0){
+    fly.fly-=dt; fly.x+=fly.vx*dt; fly.y+=fly.vy*dt; fly.vx*=.985; fly.vy*=.985;
+    fly.a+=( (Math.atan2(fly.vy,fly.vx)-fly.a+Math.PI*3)%(Math.PI*2)-Math.PI )*.15;
+    fly.wingPh+=dt*60; state='บินหนี! 💨';
+  } else {
+    const LL=R('MN_LL'), LR=R('MN_LR');
+    const v=Math.max(0,(LL+LR)/2)*2.0;
+    const w=(LR-LL)*0.07;
+    fly.a+=-w*dt; // LR stronger → turn left (y axis points down)
+    fly.x+=Math.cos(fly.a)*v*dt; fly.y+=Math.sin(fly.a)*v*dt;
+    fly.phase+=v*dt*0.35; fly.speed=v;
+    if(R('MN_PROB')>12 && fly.onFood){
+      fly.onFood.amount-=dt*0.025; hunger=Math.max(0,hunger-dt*0.09); state='กินอย่างมีความสุข 😋';
+    } else if(R('MN_FLEG')>12){ dirt=Math.max(0,dirt-dt*0.18); state='ล้างหน้าล้างตา 🧼';}
+    else if(v>8) state=(odorAt(fly.x,fly.y)>0.08)?'ได้กลิ่นผลไม้! 👃':'เดินหาของกิน';
+    else state='ยืนเหม่อ 🫥';
+  }
+  // walls
+  const m=18;
+  if(fly.x<m||fly.x>W-m||fly.y<m||fly.y>H-m){
+    fly.x=Math.min(W-m,Math.max(m,fly.x)); fly.y=Math.min(H-m,Math.max(m,fly.y));
+    const toC=Math.atan2(H/2-fly.y,W/2-fly.x); fly.a+=((toC-fly.a+Math.PI*3)%(Math.PI*2)-Math.PI)*.2;
+    if(fly.fly){fly.vx*=-.5;fly.vy*=-.5;}
+  }
+  hunger=Math.min(1,hunger+dt*0.012);
+  dirt=Math.min(1,dirt+dt*0.006);
+  fruits=fruits.filter(f=>f.amount>0.05);
+}
+
+function swatStep(dt){
+  if(!swat) return;
+  swat.p+=dt/0.75;
+  if(swat.p>=1 && !swat.done){
+    swat.done=true; swat.t=0.5;
+    if(!fly.dead && !fly.fly && Math.hypot(fly.x-swat.x,fly.y-swat.y)<swat.r){
+      fly.dead=2.5; score.hit++; splats.push({x:fly.x,y:fly.y,t:6}); msg={t:1.4,s:'แปะ!',x:swat.x,y:swat.y};
+    } else {
+      if(Math.hypot(fly.x-swat.x,fly.y-swat.y)<swat.r*2.5||fly.fly) {score.miss++; msg={t:1.4,s:'พลาด! 😝',x:swat.x,y:swat.y};}
+    }
+  }
+  if(swat.done){swat.t-=dt; if(swat.t<=0)swat=null;}
+}
+
+// ================= Rendering =================
+const arena=document.getElementById('arena'), actx=arena.getContext('2d');
+const brain=document.getElementById('brain'), bctx=brain.getContext('2d');
+const raster=document.getElementById('raster'), rctx=raster.getContext('2d');
+function fit(c,lw,lh){const r=c.getBoundingClientRect();const d=devicePixelRatio||1;
+  const w=Math.round(r.width*d),h=Math.round(r.width*lh/lw*d); if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+  return {s:w/lw};}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function drawFly(c){
+  c.save(); c.translate(fly.x,fly.y); c.rotate(fly.a); c.scale(1.5,1.5);
+  const grooming=byId.MN_FLEG.rate>12 && !fly.fly, feeding=byId.MN_PROB.rate>12&&!fly.fly;
+  // shadow when flying
+  if(fly.fly){c.save();c.globalAlpha=.18;c.fillStyle='#000';c.beginPath();c.ellipse(-6,10,16,6,0,0,7);c.fill();c.restore();c.translate(0,-4);}
+  // legs (tripod gait)
+  c.strokeStyle='#3b2a1a'; c.lineWidth=1.3; c.lineCap='round';
+  const legs=[[6,-1],[1,-1],[-4,-1],[6,1],[1,1],[-4,1]];
+  legs.forEach(([lx,side],i)=>{
+    const tri=(i===0||i===4||i===2)?0:Math.PI;
+    let sw=fly.fly?0:Math.sin(fly.phase+tri)*0.35*Math.min(1,(fly.speed||0)/15);
+    let base=[ .9, 1.57, 2.3][i%3];
+    let len=i%3===0?12:11;
+    if(grooming && i%3===0){ // front legs rub over head
+      c.beginPath(); c.moveTo(lx,side*3);
+      const rub=Math.sin(simT*40)*3; c.lineTo(lx+9,side*(2+rub*.4)); c.lineTo(lx+14,side*(1-rub*.3)); c.stroke(); return;
+    }
+    const a=side*(base+sw); const kx=lx+Math.cos(a)*len*.55, ky=side*3+Math.sin(Math.abs(a))*len*.55*side;
+    c.beginPath(); c.moveTo(lx,side*3); c.lineTo(kx,ky);
+    c.lineTo(kx+Math.cos(a+side*.5)*len*.55*(i%3===0?1:-0.2)+ (i%3===2?-5:0), ky+side*len*.45); c.stroke();
+  });
+  // abdomen
+  c.fillStyle='#8a5a2b'; c.beginPath(); c.ellipse(-10,0,12,7,0,0,7); c.fill();
+  c.strokeStyle='#3b2a1a'; c.lineWidth=1.6;
+  for(let k=0;k<3;k++){c.beginPath(); c.ellipse(-10-k*3.5,0,1,6.4-k,0,0,7); c.stroke();}
+  // wings
+  c.fillStyle='rgba(220,235,255,.55)'; c.strokeStyle='rgba(80,90,110,.6)'; c.lineWidth=.6;
+  const spread=fly.fly?1.15+Math.sin(fly.wingPh)*.5:0.18;
+  [-1,1].forEach(s=>{c.save(); c.translate(1,s*2); c.rotate(Math.PI+s*-spread); c.beginPath(); c.ellipse(11,0,13,4.5,0,0,7); c.fill(); c.stroke(); c.restore();});
+  // thorax
+  c.fillStyle='#a87443'; c.beginPath(); c.ellipse(2,0,7,6,0,0,7); c.fill();
+  // head
+  c.fillStyle='#b9854f'; c.beginPath(); c.arc(11,0,4.8,0,7); c.fill();
+  c.fillStyle='#d6201d'; [-1,1].forEach(s=>{c.beginPath(); c.ellipse(11.5,s*3.6,3.4,2.6,0,0,7); c.fill();});
+  c.fillStyle='rgba(255,255,255,.5)'; [-1,1].forEach(s=>{c.beginPath(); c.arc(12.5,s*3.2,.9,0,7); c.fill();});
+  // antennae
+  c.strokeStyle='#3b2a1a'; c.lineWidth=1; [-1,1].forEach(s=>{c.beginPath(); c.moveTo(15,s*1); c.lineTo(18,s*2.4); c.stroke();});
+  if(feeding){c.strokeStyle='#5c3b1e';c.lineWidth=2;c.beginPath();c.moveTo(15,0);c.lineTo(21+Math.sin(simT*25),0);c.stroke();}
+  // dirt
+  c.fillStyle='rgba(90,80,60,.85)';
+  for(let k=0;k<Math.floor(dirt*14);k++){const a=k*2.4, r=3+(k*7%9); c.beginPath(); c.arc(-4+Math.cos(a)*r,Math.sin(a)*r*.6,.9,0,7); c.fill();}
+  c.restore();
+}
+
+function drawArena(){
+  const {s}=fit(arena,W,H); const c=actx; c.setTransform(s,0,0,s,0,0);
+  c.clearRect(0,0,W,H);
+  // tiles
+  c.strokeStyle='rgba(0,0,0,.05)'; c.lineWidth=1;
+  for(let x=0;x<W;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+  for(let y=0;y<H;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  // odor plumes
+  for(const f of fruits){const g=c.createRadialGradient(f.x,f.y,5,f.x,f.y,260);
+    g.addColorStop(0,`rgba(140,200,60,${.28*f.amount})`); g.addColorStop(1,'rgba(140,200,60,0)');
+    c.fillStyle=g; c.beginPath(); c.arc(f.x,f.y,260,0,7); c.fill();}
+  for(const sp of splats){c.globalAlpha=Math.min(1,sp.t/2);c.font='28px serif';c.textAlign='center';c.textBaseline='middle';c.fillText('💥',sp.x,sp.y);c.globalAlpha=1;}
+  c.textAlign='center'; c.textBaseline='middle';
+  for(const f of fruits){c.font=`${Math.round(22+f.amount*26)}px serif`; c.fillText(f.e,f.x,f.y);}
+  if(!fly.dead) drawFly(c);
+  else {c.font='30px serif'; c.fillText('💀',fly.x,fly.y);}
+  if(swat){
+    const p=Math.min(1,swat.p);
+    c.fillStyle=`rgba(0,0,0,${.08+p*.25})`; c.beginPath(); c.arc(swat.x,swat.y,swat.r*(0.3+p*.7),0,7); c.fill();
+    c.globalAlpha=swat.done?Math.max(0,swat.t*2):0.35+p*.65;
+    c.font=`${Math.round(30+p*90)}px serif`; c.fillText('🖐️',swat.x,swat.y-(1-p)*30); c.globalAlpha=1;
+  }
+  if(msg){c.font='800 34px Sarabun, sans-serif'; c.fillStyle=css('--accent'); c.globalAlpha=Math.min(1,msg.t); c.fillText(msg.s,msg.x,msg.y-70); c.globalAlpha=1;}
+}
+
+function drawBrain(){
+  const {s}=fit(brain,600,470); const c=bctx; c.setTransform(s,0,0,s,0,0);
+  c.clearRect(0,0,600,470);
+  const P=n=>[n.x*600*0.92+18,n.y*470*0.94+16];
+  const exc=css('--exc'), inh=css('--inh');
+  for(const n of neurons) for(const syn of n.out){
+    const [x1,y1]=P(n),[x2,y2]=P(syn.post); const hot=simT-n.last<0.03;
+    c.strokeStyle=syn.w>0?exc:inh; c.globalAlpha=hot?.9:.13; c.lineWidth=hot?1.8:.8;
+    c.beginPath(); c.moveTo(x1,y1); c.quadraticCurveTo((x1+x2)/2,(y1+y2)/2-8,x2,y2); c.stroke();
+  }
+  c.globalAlpha=1;
+  // region labels
+  c.fillStyle='rgba(255,255,255,.28)'; c.font='600 11px Sarabun, sans-serif'; c.textAlign='center';
+  [['รับรู้',.06],['กลีบหนวด/ตา',.24],['Mushroom Body / LH',.48],['สั่งการ',.74],['กล้ามเนื้อ',.94]].forEach(([t,x])=>c.fillText(t,x*600*.92+18,466));
+  for(const n of neurons){
+    const [x,y]=P(n); const a=Math.min(1,n.rate/60); const col=COLORS[n.group];
+    c.fillStyle='#262a35'; c.beginPath(); c.arc(x,y,n.r,0,7); c.fill();
+    c.globalAlpha=.15+a*.85; c.fillStyle=col; c.beginPath(); c.arc(x,y,n.r,0,7); c.fill(); c.globalAlpha=1;
+    if(simT-n.last<0.025){c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(x,y,n.r+3,0,7);c.stroke();}
+    if(n.label!=='KC'&&n.label!=='ORN'||n.id==='KC0'||n.id.endsWith('1')&&n.label==='ORN'){
+      c.fillStyle='rgba(255,255,255,.8)'; c.font='11px Sarabun, sans-serif';
+      c.textAlign=n.group==='motor'?'right':'left';
+      const lbl=n.label==='KC'?'KC×8':n.label;
+      const dx=n.group==='motor'?-n.r-4:n.r+4;
+      c.fillText(lbl,x+dx,y-n.r-2);
+    }
+  }
+}
+
+function drawRaster(){
+  const {s}=fit(raster,600,120); const c=rctx; c.setTransform(s,0,0,s,0,0);
+  c.clearRect(0,0,600,120);
+  const win=3, rh=120/neurons.length;
+  while(spikes.length&&spikes[0][0]<simT-win) spikes.shift();
+  for(const [t,i] of spikes){const n=neurons[i]; c.fillStyle=COLORS[n.group];
+    c.fillRect((t-(simT-win))/win*600,i*rh,1.6,Math.max(1.5,rh-.6));}
+  c.fillStyle='rgba(255,255,255,.4)'; c.font='10px Sarabun, sans-serif'; c.textAlign='left';
+  c.fillText('raster plot 3 วินาทีล่าสุด (1 แถว = 1 นิวรอน)',6,11);
+}
+
+// ================= Loop =================
+let lastT=performance.now();
+function frame(now){
+  let real=Math.min(0.05,(now-lastT)/1000); lastT=now;
+  if(!paused){
+    const T=real*speed, dt=0.0005; let steps=Math.round(T/dt);
+    const physEvery=10; // body/sensors at 200 Hz
+    for(let k=0;k<steps;k++){
+      if(k%physEvery===0){sense(dt*physEvery); swatStep(dt*physEvery);}
+      brainStep(dt);
+      if(k%physEvery===physEvery-1) body(dt*physEvery);
+    }
+    splats.forEach(s=>s.t-=T); splats=splats.filter(s=>s.t>0);
+    if(msg){msg.t-=T; if(msg.t<=0)msg=null;}
+  }
+  drawArena(); drawBrain(); drawRaster(); ui();
+  requestAnimationFrame(frame);
+}
+function ui(){
+  document.getElementById('state').textContent=fly.dead?'แบน 💀 (กำลังเกิดใหม่…)':state;
+  document.getElementById('hungerBar').style.width=(hunger*100)+'%';
+  document.getElementById('dirtBar').style.width=(dirt*100)+'%';
+  document.getElementById('score').textContent=`${score.hit} / ${score.miss}`;
+}
+
+// ================= Interaction =================
+let mode='fruit';
+const mFruit=document.getElementById('mFruit'), mSwat=document.getElementById('mSwat');
+function setMode(m){mode=m; mFruit.classList.toggle('on',m==='fruit'); mSwat.classList.toggle('on',m==='swat');
+  document.getElementById('hint').textContent=m==='fruit'?'คลิกเพื่อวางผลไม้':'คลิกใกล้ๆ แมงหวี่เพื่อตบ!';}
+mFruit.onclick=()=>setMode('fruit'); mSwat.onclick=()=>setMode('swat');
+document.getElementById('bDust').onclick=()=>{dirt=Math.min(1,dirt+.6);};
+document.getElementById('bPause').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶️ เล่น':'⏸️ หยุด';};
+document.getElementById('bSpeed').onclick=e=>{speed=speed===1?3:speed===3?0.25:1;e.target.textContent=(speed===0.25?'🐢 ':'⏩ ')+speed+'×';};
+document.getElementById('bReset').onclick=()=>reset();
+arena.addEventListener('pointerdown',e=>{
+  const r=arena.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*W, y=(e.clientY-r.top)/r.height*H;
+  if(mode==='fruit'){ if(fruits.length>=5)fruits.shift(); fruits.push({x,y,amount:1,e:fruitEmojis[Math.floor(Math.random()*fruitEmojis.length)]}); }
+  else if(!swat){ swat={x,y,r:55,p:0,done:false}; }
+});
+const tip=document.getElementById('tip');
+brain.addEventListener('pointermove',e=>{
+  const r=brain.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*600, y=(e.clientY-r.top)/r.height*470;
+  let best=null,bd=14; for(const n of neurons){const px=n.x*600*.92+18,py=n.y*470*.94+16,d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=n;}}
+  if(best){tip.style.display='block';tip.innerHTML=`<b>${best.id}</b> · ${best.rate.toFixed(0)} Hz<br>${best.desc}`;
+    tip.style.left=Math.min(innerWidth-270,e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';}
+  else tip.style.display='none';
+});
+brain.addEventListener('pointerleave',()=>tip.style.display='none');
+
+reset();
+// test hook
+window.__sim={get fly(){return fly},get hunger(){return hunger},get dirt(){return dirt},set dirt(v){dirt=v},
+  get fruits(){return fruits},get score(){return score},byId,
+  run(sec){const dt=0.0005;for(let k=0;k<sec/dt;k++){if(k%10===0){sense(.005);swatStep(.005);}brainStep(dt);if(k%10===9)body(.005);}},
+  setGain(g){LOOM_GAIN=g},
+  swatAt(x,y){swat={x,y,r:55,p:0,done:false};}, get state(){return state}};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
