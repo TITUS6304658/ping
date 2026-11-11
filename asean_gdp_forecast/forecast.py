@@ -294,6 +294,10 @@ def main():
     snap = long[long.year.isin(milestones)].pivot_table(
         index=["country", "model"], columns="year", values="gdp_pc_usd")
     snap.round(0).to_csv(os.path.join(OUT, "forecast_milestones.csv"))
+    real = snap.copy()
+    for y in real.columns:
+        real[y] = snap[y] / (1 + INFLATION_BASE) ** (y - BASE_YEAR)
+    real.round(-1).to_csv(os.path.join(OUT, "forecast_milestones_real_2024usd.csv"))
 
     thr_df = pd.DataFrame({"year": YEARS, **{k: np.round(v, 0) for k, v in thr_paths.items()}})
     thr_df.to_csv(os.path.join(OUT, "high_income_threshold_projection.csv"), index=False)
