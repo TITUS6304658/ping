@@ -1,19 +1,19 @@
 """
-ASEAN GDP per capita — 100-year forecast (2025–2124), several models compared,
+ASEAN GDP per capita — 100-year forecast (2027–2126), several models compared,
 against the World Bank high-income threshold indexed to inflation.
 
 Run:  python forecast.py      (outputs -> ./output)
 
 Design (v2, real terms)
 -----------------------
-* Every model projects REAL GDP per capita growth (constant 2024 USD).
+* Every model projects REAL GDP per capita growth (constant 2026 USD).
   Extrapolating nominal-USD growth (v1) mixed in the 2000s commodity/FX boom
   and produced nonsense rankings, so it is no longer used.
 * Growth slows as a country gets richer (convergence to the frontier), which is
   the main stylised fact of long-run growth.
 * Nominal USD = real x (1 + USD inflation)^t.
 * The high-income threshold is indexed at 1.5 / 2 / 3 % a year. With model
-  inflation of 2 %, the "2 %" threshold is a constant $13,935 in 2024 dollars.
+  inflation of 2 %, the "2 %" threshold is constant in base-year (2026) dollars.
 """
 from __future__ import annotations
 
@@ -30,10 +30,11 @@ DATA = os.path.join(HERE, "data")
 OUT = os.path.join(HERE, "output")
 os.makedirs(OUT, exist_ok=True)
 
-BASE_YEAR = 2024
+BASE_YEAR = 2026                # start point = IMF WEO Oct 2026 estimate
 HORIZON = 100
 YEARS = np.arange(BASE_YEAR, BASE_YEAR + HORIZON + 1)
 T = YEARS - BASE_YEAR
+END = int(YEARS[-1])
 
 # ---------------------------------------------------------------- assumptions
 US_REAL_GROWTH = 0.013          # frontier real GDP per capita growth (US 2000-24 avg)
@@ -69,7 +70,7 @@ def load():
     r = lambda f: pd.read_csv(os.path.join(DATA, f))
     return (r("gdp_per_capita_usd.csv"), r("population_millions.csv"),
             r("high_income_threshold.csv"), r("working_age_share.csv"),
-            r("real_growth_volatility.csv"))
+            r("real_growth_volatility.csv"), r("gni_to_gdp_ratio.csv"))
 
 
 def series(df, iso):
@@ -116,13 +117,17 @@ def working_age_path(wa, iso):
     return np.interp(YEARS, yrs, [float(row[str(y)]) for y in yrs])
 
 
+def working_age_base(wa, iso):
+    return float(working_age_path(wa, iso)[0])
+
+
 def m5_demographic(y0, g0, wa, iso):
     """GDP/capita = output per working-age person x working-age share.
     Strip the 2000-24 demographic dividend from trend growth, then let the
     projected 15-64 share scale the path."""
     row = wa[wa.iso3 == iso].iloc[0]
     dividend = np.log(row["2024"] / row["2000"]) / 24
-    per_worker = path_from_growth(y0 / row["2024"], fade(g0 - dividend, FADE_HALF_LIFE))
+    per_worker = path_from_growth(y0 / working_age_base(wa, iso), fade(g0 - dividend, FADE_HALF_LIFE))
     share = working_age_path(wa, iso)
     return per_worker * share, share, dividend
 
@@ -139,13 +144,15 @@ def population_paths(pop):
     for _, row in pop.iterrows():
         a, b = POP_GROWTH_NOW[row.iso3], POP_GROWTH_2100[row.iso3]
         g = np.where(YEARS <= 2100, a + (b - a) * T / (2100 - BASE_YEAR), b)
-        out[row.iso3] = float(row[str(BASE_YEAR)]) * np.concatenate([[1], np.cumprod(1 + g[1:])])
+        p0 = float(row["2024"]) * (1 + a) ** (BASE_YEAR - 2024)
+        out[row.iso3] = p0 * np.concatenate([[1], np.cumprod(1 + g[1:])])
     return out
 
 
 def threshold_real(thr):
-    """Threshold in constant 2024 USD under each indexation scenario."""
-    last = float(thr.threshold_gni_pc_usd.iloc[-1])
+    """Threshold in constant 2026 USD under each indexation scenario."""
+    # latest published threshold, indexed to the base year at 2 %
+    last = float(thr.threshold_gni_pc_usd.iloc[-1]) * (1 + USD_INFLATION) ** (BASE_YEAR - int(thr.data_year.iloc[-1]))
     return {k: last * ((1 + r) / (1 + USD_INFLATION)) ** T for k, r in THRESHOLD_INFLATION.items()}
 
 
@@ -159,7 +166,8 @@ def implied_cagr(path, start, end):
 
 
 def main():
-    gdp, pop, thr, wa, rg = load()
+    gdp, pop, thr, wa, rg, gni = load()
+    gni_ratio = dict(zip(gni.iso3, gni.gni_to_gdp))
     _, us_vals = series(gdp, "USA")
     us = us_vals[-1] * (1 + US_REAL_GROWTH) ** T
     thr_r = threshold_real(thr)
@@ -192,8 +200,8 @@ def main():
         f["Ensemble"] = np.exp(np.mean([np.log(f[m]) for m in MODEL_NAMES], axis=0))
         forecasts[iso] = f
         bands[iso] = np.percentile(paths, [10, 90], axis=0)
-        prob[iso] = np.maximum.accumulate(paths >= thr_r["base_2.0%"], axis=1).mean(0)
-        for y in [2050, 2075, 2100, 2124]:
+        prob[iso] = np.maximum.accumulate(paths * gni_ratio[iso] >= thr_r["base_2.0%"], axis=1).mean(0)
+        for y in [2050, 2075, 2100, END]:
             k = y - BASE_YEAR
             demo_rows.append({"country": names[iso], "year": y,
                               "working_age_share": round(float(share[k]), 3),
@@ -209,31 +217,35 @@ def main():
     # ------------------------------------------------------------ tables
     rows = [(names[i], i, m, int(y), round(float(v), 1))
             for i, f in forecasts.items() for m, p in f.items() for y, v in zip(YEARS, p)]
-    long = pd.DataFrame(rows, columns=["country", "iso3", "model", "year", "gdp_pc_real_2024usd"])
-    long["gdp_pc_nominal_usd"] = (long.gdp_pc_real_2024usd *
+    long = pd.DataFrame(rows, columns=["country", "iso3", "model", "year", "gdp_pc_real_2026usd"])
+    long["gdp_pc_nominal_usd"] = (long.gdp_pc_real_2026usd *
                                  (1 + USD_INFLATION) ** (long.year - BASE_YEAR)).round(0)
     long.to_csv(os.path.join(OUT, "forecast_all_models_long.csv"), index=False)
 
-    ms = [2024, 2030, 2040, 2050, 2075, 2100, 2124]
+    ms = [BASE_YEAR, 2030, 2040, 2050, 2075, 2100, END]
     sub = long[long.year.isin(ms)]
     sub.pivot_table(index=["country", "model"], columns="year",
-                    values="gdp_pc_real_2024usd").round(-1).to_csv(
-        os.path.join(OUT, "forecast_milestones_real_2024usd.csv"))
+                    values="gdp_pc_real_2026usd").round(-1).to_csv(
+        os.path.join(OUT, "forecast_milestones_real_2026usd.csv"))
     sub.pivot_table(index=["country", "model"], columns="year",
                     values="gdp_pc_nominal_usd").round(-1).to_csv(
         os.path.join(OUT, "forecast_milestones_nominal.csv"))
 
-    pd.DataFrame({"year": YEARS, **{k + "_real2024usd": v.round(0) for k, v in thr_r.items()},
+    pd.DataFrame({"year": YEARS, **{k + "_real2026usd": v.round(0) for k, v in thr_r.items()},
                   **{k + "_nominal": (thr_r[k] * (1 + USD_INFLATION) ** T).round(0) for k in thr_r}}
                  ).to_csv(os.path.join(OUT, "high_income_threshold_projection.csv"), index=False)
 
+    # GNI-equivalent comparison (World Bank thresholds are GNI per capita)
+    agg_ratio = sum(gni_ratio[i] * pop_paths[i][0] * forecasts[i]["Ensemble"][0] for i in pop_paths) / \
+        sum(pop_paths[i][0] * forecasts[i]["Ensemble"][0] for i in pop_paths)
+    gni_ratio["ASEAN"] = agg_ratio
     cross = pd.DataFrame([{"country": names[i], "model": m,
-                           **{f"cross_{k}": first_cross(p, v) or ">2124" for k, v in thr_r.items()}}
+                           **{f"cross_{k}": first_cross(p * gni_ratio[i], v) or f">{END}" for k, v in thr_r.items()}}
                           for i, f in forecasts.items() for m, p in f.items()])
     cross.to_csv(os.path.join(OUT, "high_income_crossing_year.csv"), index=False)
 
     pd.DataFrame([{"country": names[i], **{f"P_by_{y}": round(float(p[y - BASE_YEAR]), 3)
-                                          for y in [2030, 2040, 2050, 2075, 2100, 2124]}}
+                                          for y in [2030, 2040, 2050, 2075, 2100, END]}}
                   for i, p in prob.items()]).to_csv(
         os.path.join(OUT, "high_income_probability_M6.csv"), index=False)
     pd.DataFrame(demo_rows).to_csv(os.path.join(OUT, "demographic_effect_by_country.csv"), index=False)
@@ -243,11 +255,11 @@ def main():
 
     # sanity check: implied real growth by period (Ensemble)
     sanity = pd.DataFrame([{"country": names[i],
-                            "2024-50": round(implied_cagr(f["Ensemble"], 2024, 2050) * 100, 2),
+                            f"{BASE_YEAR}-50": round(implied_cagr(f["Ensemble"], BASE_YEAR, 2050) * 100, 2),
                             "2050-75": round(implied_cagr(f["Ensemble"], 2050, 2075) * 100, 2),
-                            "2075-2124": round(implied_cagr(f["Ensemble"], 2075, 2124) * 100, 2),
-                            "ratio_to_US_2024": round(f["Ensemble"][0] / us[0], 3),
-                            "ratio_to_US_2124": round(f["Ensemble"][-1] / us[-1], 3)}
+                            f"2075-{END}": round(implied_cagr(f["Ensemble"], 2075, END) * 100, 2),
+                            f"ratio_to_US_{BASE_YEAR}": round(f["Ensemble"][0] / us[0], 3),
+                            f"ratio_to_US_{END}": round(f["Ensemble"][-1] / us[-1], 3)}
                            for i, f in forecasts.items()])
     sanity.to_csv(os.path.join(OUT, "sanity_check_growth.csv"), index=False)
 
@@ -264,8 +276,8 @@ def main():
                     ls="-" if m == "Ensemble" else "--", label=MODEL_NAMES.get(m, "Ensemble"))
         if iso != "ASEAN":
             hy, hv = series(gdp, iso)
-            hv = hv * (1 + USD_INFLATION) ** (BASE_YEAR - hy)  # rough conversion to 2024 USD
-            ax.plot(hy, hv, "ko-", ms=3, lw=1.3, label="Historical (approx. 2024 USD)")
+            hv = hv * (1 + USD_INFLATION) ** (BASE_YEAR - hy)  # rough conversion to 2026 USD
+            ax.plot(hy, hv, "ko-", ms=3, lw=1.3, label="Historical (approx. 2026 USD)")
         ax.fill_between(YEARS, thr_r["low_1.5%"], thr_r["high_3.0%"], color="gold", alpha=.25,
                         label="High-income line, 1.5–3% indexation")
         ax.plot(YEARS, thr_r["base_2.0%"], color="goldenrod", lw=2, label="High-income line, 2%")
@@ -278,8 +290,8 @@ def main():
 
     fig, ax = plt.subplots(figsize=(12, 7))
     plot(ax, "ASEAN", legend=True)
-    ax.set_ylabel("GDP per capita, constant 2024 USD (log)")
-    ax.set_title("ASEAN GDP per capita 2025–2124 (real, 2024 USD): 6 models vs high-income threshold")
+    ax.set_ylabel("GDP per capita, constant 2026 USD (log)")
+    ax.set_title(f"ASEAN GDP per capita {BASE_YEAR+1}–{END} (real, {BASE_YEAR} USD): 6 models vs high-income threshold")
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "asean_aggregate_forecast.png"), dpi=130); plt.close(fig)
 
     isos = list(asean.iso3)
@@ -289,7 +301,7 @@ def main():
     h, l = axes.flat[0].get_legend_handles_labels()
     axes.flat[len(isos)].legend(h, l, loc="center", fontsize=9)
     axes.flat[len(isos)].axis("off")
-    fig.suptitle("GDP per capita by country, constant 2024 USD (log scale)", fontsize=14)
+    fig.suptitle("GDP per capita by country, constant 2026 USD (log scale)", fontsize=14)
     fig.tight_layout(rect=[0, 0, 1, .98]); fig.savefig(os.path.join(OUT, "country_forecasts_grid.png"), dpi=110); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(12, 7))
@@ -300,24 +312,24 @@ def main():
                 ls="--" if n >= 10 and iso != "ASEAN" else "-", label=names[iso])
     ax.plot(YEARS, thr_r["base_2.0%"], color="goldenrod", lw=3, label="High-income threshold")
     ax.set_yscale("log"); ax.grid(alpha=.3, which="both")
-    ax.set_ylabel("GDP per capita, constant 2024 USD (log)")
-    ax.set_title("Ensemble forecast by country (real 2024 USD)")
+    ax.set_ylabel("GDP per capita, constant 2026 USD (log)")
+    ax.set_title("Ensemble forecast by country (real 2026 USD)")
     ax.legend(fontsize=8, ncol=2); fig.tight_layout()
     fig.savefig(os.path.join(OUT, "ensemble_by_country.png"), dpi=130); plt.close(fig)
 
     order, models = isos + ["ASEAN"], list(MODEL_NAMES) + ["Ensemble"]
-    mat = np.array([[first_cross(forecasts[i][m], thr_r["base_2.0%"]) or np.nan for m in models]
+    mat = np.array([[first_cross(forecasts[i][m] * gni_ratio[i], thr_r["base_2.0%"]) or np.nan for m in models]
                     for i in order], float)
     fig, ax = plt.subplots(figsize=(12, 7))
-    im = ax.imshow(np.nan_to_num(mat, nan=2130), cmap="RdYlGn_r", vmin=2024, vmax=2130, aspect="auto")
+    im = ax.imshow(np.nan_to_num(mat, nan=END + 6), cmap="RdYlGn_r", vmin=BASE_YEAR, vmax=END + 6, aspect="auto")
     for i in range(len(order)):
         for j in range(len(models)):
             v = mat[i, j]
-            ax.text(j, i, ">2124" if np.isnan(v) else ("already" if v == 2024 else int(v)),
+            ax.text(j, i, f">{END}" if np.isnan(v) else ("already" if v == BASE_YEAR else int(v)),
                     ha="center", va="center", fontsize=8)
     ax.set_xticks(range(len(models)), [m.split("_")[0] if m != "Ensemble" else "Ens." for m in models])
     ax.set_yticks(range(len(order)), [names[i] for i in order])
-    ax.set_title("Year GDP pc first exceeds high-income threshold (indexed 2%/yr)")
+    ax.set_title("Year GNI pc (GDP pc x GNI/GDP) first exceeds high-income threshold (indexed 2%/yr)")
     fig.colorbar(im, ax=ax, label="year"); fig.tight_layout()
     fig.savefig(os.path.join(OUT, "crossing_year_heatmap.png"), dpi=130); plt.close(fig)
 
@@ -335,8 +347,8 @@ def main():
     fig.savefig(os.path.join(OUT, "demographic_effect.png"), dpi=120); plt.close(fig)
 
     ens = sub[sub.model == "Ensemble"].pivot_table(index="country", columns="year",
-                                                   values="gdp_pc_real_2024usd")
-    print(ens.round(-1).astype(int).sort_values(2124, ascending=False).to_string())
+                                                   values="gdp_pc_real_2026usd")
+    print(ens.round(-1).astype(int).sort_values(END, ascending=False).to_string())
     print(cross.pivot(index="country", columns="model", values="cross_base_2.0%").to_string())
     print(sanity.to_string(index=False))
 
