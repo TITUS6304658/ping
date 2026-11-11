@@ -254,6 +254,10 @@ def main():
     thr_df = pd.DataFrame({"year": YEARS, **{k: np.round(v, 0) for k, v in thr_paths.items()}})
     thr_df.to_csv(os.path.join(OUT, "high_income_threshold_projection.csv"), index=False)
 
+    pop_df = pd.DataFrame({"year": YEARS, **{names[i]: np.round(v, 2) for i, v in pop_paths.items()},
+                           "ASEAN_total": np.round(total_pop, 2)})
+    pop_df.to_csv(os.path.join(OUT, "population_projection_millions.csv"), index=False)
+
     cross_rows = []
     for iso, f in forecasts.items():
         for m, p in f.items():
