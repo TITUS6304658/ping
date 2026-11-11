@@ -64,6 +64,7 @@ MODEL_NAMES = {
     "M4_convergence": "M4 Conditional β-convergence",
     "M5_logistic": "M5 Logistic catch-up (S-curve vs US)",
     "M6_rw_median": "M6 Stochastic random walk (median)",
+    "M7_demographic": "M7 Demographic (per worker x working-age share)",
 }
 
 
@@ -71,7 +72,8 @@ def load():
     gdp = pd.read_csv(os.path.join(DATA, "gdp_per_capita_usd.csv"))
     pop = pd.read_csv(os.path.join(DATA, "population_millions.csv"))
     thr = pd.read_csv(os.path.join(DATA, "high_income_threshold.csv"))
-    return gdp, pop, thr
+    wa = pd.read_csv(os.path.join(DATA, "working_age_share.csv"))
+    return gdp, pop, thr, wa
 
 
 def series(df, iso):
@@ -152,6 +154,35 @@ def m6_random_walk(yrs, vals):
     return paths, sigma
 
 
+def working_age_path(wa, iso):
+    """Working-age (15-64) share, interpolated between anchor years, flat after 2100."""
+    row = wa[wa.iso3 == iso].iloc[0]
+    yrs = np.array([2024, 2050, 2075, 2100])
+    vals = np.array([row[str(y)] for y in yrs], dtype=float)
+    return np.interp(YEARS, yrs, vals)
+
+
+def m7_demographic(yrs, vals, wa, iso):
+    """GDP/capita = GDP per working-age person x working-age share.
+
+    Output per working-age person grows at the historical per-capita rate
+    minus the past demographic dividend (2000-24), decaying toward the
+    long-run rate like M3. The future working-age share then scales the path,
+    so ageing subtracts growth and a rising share adds it.
+    """
+    row = wa[wa.iso3 == iso].iloc[0]
+    dividend = np.log(row["2024"] / row["2000"]) / 24
+    _, g1 = m1_loglinear(yrs, vals)
+    _, g2 = m2_recent_cagr(yrs, vals)
+    g0 = np.expm1(np.log1p(0.5 * (g1 + g2)) - dividend)
+    g_lr = (1 + US_REAL_GROWTH) * (1 + INFLATION_BASE) - 1
+    lam = np.log(2) / DECAY_HALF_LIFE
+    g_t = g_lr + (g0 - g_lr) * np.exp(-lam * T[1:])
+    per_worker = vals[-1] / row["2024"] * np.concatenate([[1], np.cumprod(1 + g_t)])
+    share = working_age_path(wa, iso)
+    return per_worker * share, share, dividend
+
+
 def threshold_paths(thr):
     last = float(thr.threshold_gni_pc_usd.iloc[-1])
     out = {name: last * (1 + r) ** T for name, r in THRESHOLD_INFLATION.items()}
@@ -178,7 +209,9 @@ def first_cross(path, line):
 
 
 def main():
-    gdp, pop, thr = load()
+    gdp, pop, thr, wa = load()
+    demo_rows = []
+    demo_effect = {}        # iso -> % effect of age structure (before frontier cap)
     us_yrs, us_vals = series(gdp, "USA")
     us = us_path(us_vals[-1])
     thr_paths = threshold_paths(thr)
@@ -201,6 +234,17 @@ def main():
         f["M5_logistic"] = m5_logistic(yrs, vals, us_yrs, us_vals, us)
         paths, sigma = m6_random_walk(yrs, vals)
         f["M6_rw_median"] = np.median(paths, axis=0)
+        f["M7_demographic"], wa_share, dividend = m7_demographic(yrs, vals, wa, iso)
+        demo_effect[iso] = (f["M7_demographic"] / f["M3_decaying"] - 1) * 100
+        for y in [2024, 2050, 2075, 2100, 2124]:
+            k = y - BASE_YEAR
+            demo_rows.append({"country": name, "iso3": iso, "year": y,
+                              "working_age_share": round(float(wa_share[k]), 3),
+                              "M3_no_demography": round(float(f["M3_decaying"][k])),
+                              "M7_demographic": round(float(f["M7_demographic"][k])),
+                              "demographic_effect_pct": round(
+                                  float(f["M7_demographic"][k] / f["M3_decaying"][k] - 1) * 100, 1),
+                              "past_dividend_2000_24_pct_per_yr": round(dividend * 100, 2)})
         # frontier cap: trend extrapolations cannot run away from the US frontier
         cap = max(FRONTIER_CAP_MIN, 1.3 * vals[-1] / us_vals[-1]) * us
         for m in MODEL_NAMES:
@@ -277,12 +321,14 @@ def main():
             r[f"P_by_{y}"] = round(float(pc[y - BASE_YEAR]), 3)
         prob_rows.append(r)
     pd.DataFrame(prob_rows).to_csv(os.path.join(OUT, "high_income_probability_M6.csv"), index=False)
+    pd.DataFrame(demo_rows).to_csv(os.path.join(OUT, "demographic_effect_by_country.csv"), index=False)
     pd.DataFrame(params).to_csv(os.path.join(OUT, "model_parameters.csv"), index=False)
 
     # ------------------------------------------------------------ charts
     colors = {"M1_loglinear": "#1f77b4", "M2_recent_cagr": "#ff7f0e",
               "M3_decaying": "#2ca02c", "M4_convergence": "#d62728",
               "M5_logistic": "#9467bd", "M6_rw_median": "#8c564b",
+              "M7_demographic": "#e377c2",
               "Ensemble": "#111111"}
 
     def plot_country(ax, iso, hist_y, hist_v, legend=False):
@@ -312,7 +358,7 @@ def main():
     fig, ax = plt.subplots(figsize=(12, 7))
     plot_country(ax, "ASEAN", hist_years, hist_agg, legend=True)
     ax.set_ylabel("GDP per capita, nominal USD (log scale)")
-    ax.set_title("ASEAN GDP per capita forecast 2025–2124: 6 models vs inflation-indexed high-income threshold")
+    ax.set_title("ASEAN GDP per capita forecast 2025–2124: 7 models vs inflation-indexed high-income threshold")
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "asean_aggregate_forecast.png"), dpi=130)
     plt.close(fig)
@@ -370,6 +416,24 @@ def main():
     fig.colorbar(im, ax=ax, label="year")
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "crossing_year_heatmap.png"), dpi=130)
+    plt.close(fig)
+
+    # demographic chart: working-age share and M7 effect per country
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 7))
+    cmap = plt.get_cmap("tab20")
+    for n, iso in enumerate(isos):
+        c, ls = cmap(n * 2 % 20), "-" if n < 10 else "--"
+        ax1.plot(YEARS, working_age_path(wa, iso) * 100, color=c, ls=ls, label=names[iso])
+        ax2.plot(YEARS, demo_effect[iso], color=c, ls=ls, label=names[iso])
+    ax1.set_title("Working-age (15-64) share of population, %")
+    ax2.set_title("Demographic effect: M7 vs M3 (same productivity path), %")
+    ax2.axhline(0, color="k", lw=.8)
+    for ax in (ax1, ax2):
+        ax.grid(alpha=.3)
+        ax.set_xlim(YEARS[0], YEARS[-1])
+    ax2.legend(fontsize=8, ncol=2)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "demographic_effect.png"), dpi=120)
     plt.close(fig)
 
     print(snap.round(0).to_string())

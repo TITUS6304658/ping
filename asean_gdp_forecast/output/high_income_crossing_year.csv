@@ -5,6 +5,7 @@ Brunei,M3_decaying,2024,2024,2024
 Brunei,M4_convergence,2024,2024,2024
 Brunei,M5_logistic,2024,2024,2024
 Brunei,M6_rw_median,2024,2024,2024
+Brunei,M7_demographic,2024,2024,2024
 Brunei,Ensemble,2024,2024,2024
 Cambodia,M1_loglinear,2055,2058,2065
 Cambodia,M2_recent_cagr,2068,2073,2089
@@ -12,48 +13,55 @@ Cambodia,M3_decaying,2076,2087,>2124
 Cambodia,M4_convergence,2058,2061,2074
 Cambodia,M5_logistic,2058,2061,2070
 Cambodia,M6_rw_median,2061,2065,2076
-Cambodia,Ensemble,2061,2065,2078
+Cambodia,M7_demographic,2082,2100,>2124
+Cambodia,Ensemble,2063,2068,2082
 Indonesia,M1_loglinear,2042,2044,2048
 Indonesia,M2_recent_cagr,2060,2068,2097
 Indonesia,M3_decaying,2053,2059,2089
 Indonesia,M4_convergence,2045,2047,2055
 Indonesia,M5_logistic,2045,2048,2055
 Indonesia,M6_rw_median,2054,2059,2076
-Indonesia,Ensemble,2049,2052,2063
+Indonesia,M7_demographic,2057,2066,>2124
+Indonesia,Ensemble,2049,2053,2066
 Laos,M1_loglinear,2053,2055,2061
 Laos,M2_recent_cagr,>2124,>2124,>2124
 Laos,M3_decaying,2110,>2124,>2124
 Laos,M4_convergence,2057,2061,2074
 Laos,M5_logistic,2059,2063,2073
 Laos,M6_rw_median,>2124,>2124,>2124
-Laos,Ensemble,2084,2096,>2124
+Laos,M7_demographic,2124,>2124,>2124
+Laos,Ensemble,2088,2102,>2124
 Malaysia,M1_loglinear,2030,2032,2038
 Malaysia,M2_recent_cagr,2046,2085,>2124
 Malaysia,M3_decaying,2034,2037,2068
 Malaysia,M4_convergence,2028,2028,2029
 Malaysia,M5_logistic,2032,2034,2048
 Malaysia,M6_rw_median,2036,2042,>2124
-Malaysia,Ensemble,2032,2034,2047
+Malaysia,M7_demographic,2038,2046,>2124
+Malaysia,Ensemble,2032,2035,2053
 Myanmar,M1_loglinear,2062,2065,2073
 Myanmar,M2_recent_cagr,>2124,>2124,>2124
 Myanmar,M3_decaying,>2124,>2124,>2124
 Myanmar,M4_convergence,2065,2069,2086
 Myanmar,M5_logistic,2073,2078,2093
 Myanmar,M6_rw_median,>2124,>2124,>2124
-Myanmar,Ensemble,2106,>2124,>2124
+Myanmar,M7_demographic,>2124,>2124,>2124
+Myanmar,Ensemble,2112,>2124,>2124
 Philippines,M1_loglinear,2055,2059,2072
 Philippines,M2_recent_cagr,2100,>2124,>2124
 Philippines,M3_decaying,2075,2090,>2124
 Philippines,M4_convergence,2048,2051,2060
 Philippines,M5_logistic,2059,2064,2082
 Philippines,M6_rw_median,2072,2083,>2124
-Philippines,Ensemble,2063,2071,2102
+Philippines,M7_demographic,2081,2103,>2124
+Philippines,Ensemble,2065,2073,2111
 Singapore,M1_loglinear,2024,2024,2024
 Singapore,M2_recent_cagr,2024,2024,2024
 Singapore,M3_decaying,2024,2024,2024
 Singapore,M4_convergence,2024,2024,2024
 Singapore,M5_logistic,2024,2024,2024
 Singapore,M6_rw_median,2024,2024,2024
+Singapore,M7_demographic,2024,2024,2024
 Singapore,Ensemble,2024,2024,2024
 Thailand,M1_loglinear,2042,2045,2053
 Thailand,M2_recent_cagr,2073,2102,>2124
@@ -61,25 +69,29 @@ Thailand,M3_decaying,2052,2060,2115
 Thailand,M4_convergence,2037,2039,2043
 Thailand,M5_logistic,2045,2049,2065
 Thailand,M6_rw_median,2055,2063,2118
-Thailand,Ensemble,2047,2051,2073
+Thailand,M7_demographic,2062,2077,>2124
+Thailand,Ensemble,2048,2054,2081
 Vietnam,M1_loglinear,2037,2038,2040
 Vietnam,M2_recent_cagr,2046,2048,2054
 Vietnam,M3_decaying,2043,2045,2052
 Vietnam,M4_convergence,2044,2046,2053
 Vietnam,M5_logistic,2039,2040,2042
 Vietnam,M6_rw_median,2041,2043,2046
-Vietnam,Ensemble,2041,2042,2046
+Vietnam,M7_demographic,2045,2048,2059
+Vietnam,Ensemble,2041,2043,2047
 Timor-Leste,M1_loglinear,2070,2075,2089
 Timor-Leste,M2_recent_cagr,>2124,>2124,>2124
 Timor-Leste,M3_decaying,>2124,>2124,>2124
 Timor-Leste,M4_convergence,2062,2067,2083
 Timor-Leste,M5_logistic,2076,2083,2104
 Timor-Leste,M6_rw_median,>2124,>2124,>2124
-Timor-Leste,Ensemble,2102,2121,>2124
+Timor-Leste,M7_demographic,>2124,>2124,>2124
+Timor-Leste,Ensemble,2106,>2124,>2124
 ASEAN (pop-weighted),M1_loglinear,2041,2043,2048
 ASEAN (pop-weighted),M2_recent_cagr,2057,2064,2085
 ASEAN (pop-weighted),M3_decaying,2051,2057,2086
 ASEAN (pop-weighted),M4_convergence,2043,2045,2053
 ASEAN (pop-weighted),M5_logistic,2044,2047,2054
 ASEAN (pop-weighted),M6_rw_median,2050,2054,2066
-ASEAN (pop-weighted),Ensemble,2047,2050,2061
+ASEAN (pop-weighted),M7_demographic,2055,2063,2122
+ASEAN (pop-weighted),Ensemble,2048,2051,2063
