@@ -9,11 +9,11 @@ window.CSR = {
   ],
   activities: [
     {
-      id: "school", day: "sat", color: "#1f6fd1",
+      id: "school", day: "sat", color: "#c2306f",
       name: "โรงเรียนชุมชนวัดหนองตำลึง",
-      headline: "โรงเรียนชุมชนวัดหนองตำลึง",
-      place: "โรงเรียนชุมชนวัดหนองตำลึง จ.ชลบุรี",
-      banner: null,
+      headline: "อาสาพัฒนา สร้างสีสันเพื่อน้อง",
+      place: "ต.หนองตำลึง อ.พานทอง จ.ชลบุรี",
+      banner: "assets/school.jpg",
       groups: [1]
     },
     {
