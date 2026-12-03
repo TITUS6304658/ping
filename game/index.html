@@ -72,6 +72,16 @@ img.spr{image-rendering:pixelated;display:block}
 .shopItem{display:flex;gap:12px;align-items:center;background:#1a1230ee;border:2px solid #3b2f6b;border-radius:12px;padding:12px;margin-bottom:8px;flex-wrap:wrap}
 .shopItem .ico{font-size:30px}
 .shopItem .sinfo{flex:1;min-width:180px}
+/* save ui */
+#saveui{align-items:center;justify-content:center;background:#05030cdd;padding:14px}
+#saveBox{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:#150d2bf5;border:3px solid #6e4fc7;border-radius:16px;padding:16px}
+#saveBox h2{color:var(--gold);margin-bottom:8px}
+.slot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#1a1230;border:2px solid #3b2f6b;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.slot .sinfo{flex:1;min-width:180px;font-size:13px;color:var(--muted)}
+.slot .sinfo b{color:var(--text);font-size:15px}
+#saveBox textarea{width:100%;height:70px;background:#0d0820;color:#cfc6ff;border:2px solid #3b2f6b;border-radius:10px;padding:8px;font-family:monospace;font-size:11px;resize:vertical;user-select:text}
+#saveMsg{min-height:20px;color:var(--green);font-size:13px;margin:6px 0}
+.warn{color:#ffb070;font-size:13px;margin-bottom:8px}
 /* battle */
 #battle{padding:8px}
 #topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#140e28cc;border:2px solid #33285e;border-radius:12px;padding:8px 12px}
@@ -193,14 +203,15 @@ img.spr{image-rendering:pixelated;display:block}
  <div id="title" class="screen show">
   <div id="titleLantern" class="lantern"></div>
   <h1>ผู้พิทักษ์ตะเกียง<br><span style="font-size:.6em">ราตรีไม่สิ้นสุด</span></h1>
-  <h2>RPG เทิร์นเบส · ฮีโร่ 9 บทบาท 45 สกิล · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
+  <h2>RPG เทิร์นเบส · ฮีโร่ 10 บทบาท 50 สกิล · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
   <div class="party" id="titleParty"></div>
   <div class="row">
    <button class="btn gold" id="btnStart">▶ เริ่มการเดินทางใหม่</button>
    <button class="btn" id="btnContinue" style="display:none"></button>
+   <button class="btn" id="btnLoad">📂 โหลดเกม</button>
    <button class="btn" id="btnHow">📖 วิธีเล่น</button>
   </div>
-  <div class="small">เล่นได้ทั้งคอมและมือถือ · เกมเซฟอัตโนมัติทุกครั้งที่ถึงค่ายพัก</div>
+  <div class="small">เล่นได้ทั้งคอมและมือถือ · เกมเซฟอัตโนมัติทุกครั้งที่ถึงค่ายพัก และเซฟเองได้อีก 3 ช่อง</div>
  </div>
 
  <!-- HOW TO -->
@@ -221,10 +232,11 @@ img.spr{image-rendering:pixelated;display:block}
     <li>ศัตรูที่ถูกปราบจะทิ้ง <b>💰 เหรียญ</b> และการผ่านบทก็ได้โบนัสเพิ่ม</li>
     <li>ก่อนเริ่มทุกบทจะได้แวะ <b>ค่ายพัก</b> ซึ่งมี 4 แท็บ:
      <br>• <b>ทีม</b> เลือกคนที่จะลงสนาม (สูงสุด 4 คน) คนที่นั่งพักในค่ายจะฟื้น HP เต็ม
-     <br>• <b>จ้างฮีโร่</b> ชวนผู้ร่วมทางใหม่มาเข้าทีม มีทั้งหมด 9 บทบาท
+     <br>• <b>จ้างฮีโร่</b> ชวนผู้ร่วมทางใหม่มาเข้าทีม มีทั้งหมด 10 บทบาท
      <br>• <b>สกิล &amp; ฝึก</b> เรียนสกิลใหม่ อัปเกรดสกิลได้ถึง ★★★ และฝึกเพิ่ม HP/ATK
      <br>• <b>ร้านค้า</b> ขายยาฟื้นฟู กองไฟ และน้ำมันตะเกียง</li>
     <li>หลังจบแต่ละบทจะได้เลือก <b>พรแห่งแสง</b> 1 จาก 3 อย่าง</li>
+    <li>💾 <b>เซฟ</b>: เกมเซฟอัตโนมัติทุกครั้งที่ถึงค่ายพัก และกดปุ่ม 💾 ที่ค่ายเพื่อเซฟเองได้อีก 3 ช่อง ส่วน <b>รหัสเซฟ</b> ใช้คัดลอกเก็บไว้หรือย้ายไปเล่นต่อที่เครื่องอื่นได้ (โหลดได้ที่หน้าแรก)</li>
    </ul>
   </div>
   <div class="card">
@@ -248,6 +260,7 @@ img.spr{image-rendering:pixelated;display:block}
    <h2>🏕️ ค่ายพัก · <span id="campStage"></span></h2>
    <div class="goldTxt">💰 <span id="campGold"></span></div>
    <div class="small">🧪 <span id="campPot"></span></div>
+   <button class="btn" id="btnSave">💾 เซฟ</button>
    <button class="btn gold" id="btnDepart">ออกเดินทาง ▶</button>
   </div>
   <div class="tabs" id="campTabs">
@@ -284,6 +297,7 @@ img.spr{image-rendering:pixelated;display:block}
   <div id="dlgNext">▼</div>
  </div>
 </div>
+<div id="saveui" class="overlay"><div id="saveBox"></div></div>
 <div id="upgrade" class="overlay"><h2>✨ เลือกพรแห่งแสง</h2><div class="small">ตะเกียงดูดแสงที่ศัตรูเคยกลืนไว้กลับคืนมา เลือกรับพลังได้ 1 อย่าง</div><div class="ups" id="ups"></div></div>
 <div id="gameover" class="overlay"><h2>🕯️ ตะเกียงดับลงแล้ว...</h2><p>แต่ตราบใดที่ยังมีคนจุดมันขึ้นใหม่ แสงก็ไม่มีวันหายไปจริงๆ</p><div class="row"><button class="btn gold" id="btnRetry">สู้บทนี้อีกครั้ง</button><button class="btn" id="btnRetryCamp">กลับค่าย (ปรับทีม/อัปสกิล)</button><button class="btn" id="btnToTitle">หน้าแรก</button></div></div>
 <div id="ending" class="overlay"><h2>🌅 รุ่งอรุณแรกในรอบสิบปี</h2><div id="endStats"></div><div class="party" id="endParty"></div><p class="small">ขอบคุณที่เล่น “ผู้พิทักษ์ตะเกียง: ราตรีไม่สิ้นสุด”</p><p class="small">เอฟเฟกต์ภาพ: <a href="https://github.com/patch-gg/pixelfx">pixelfx</a> โดย Patch &amp; Hugo Duprez (MIT License)</p><button class="btn gold" id="btnAgain">เล่นอีกครั้ง</button></div>
@@ -343,6 +357,7 @@ lyra:["................","....kkkkkk......","...kGGGGGGkk....","..kGGGGGGGGGk...
 morg:["............kk..","...kkkkkk..kRRk.","..kddddddk.kRRk.","..kdwwwwdk..kk..","..kdwkwkdk..g...","..kdwwwwdk..g...","..kddwkwddk.g...",".kddddddddddkg..",".kdlddddddldkg..",".kddddddddddkg..","..kdddddddddkg..","..kddddddddk.g..","..kddddddddk.g..","...kkkkkkkk....."],
 pip:["................","................","....kkkkkk......","...kooooook.....","..kaaykaayk.....","..kakkakkak.....","...kssssssk.....","...kssmssk......","..kkoooookk.....",".koobbbbbook....",".kookbbbbkook.f.","..kkkbbbbkkk.kGk","....kbbbbk...kGk","....kgk.kgk..kkk","....kkk.kkk....."],
 haru:["................","....kkkkkk......","...kwwwwwwk.....","..kwwwwwwwwk....","..kwksssskk..k..","...ksesesk..kck.","...kssssskkkck..","....kssmk.kck...","...kbbbbbkkk....","..kbbbwbbbbk....","..ksbbwbbbsk....","...kbbwbbbk.....","...kbbbbbbk.....","....kbk.kbk.....","....kgk.kgk.....","....kkk.kkk....."],
+ren:["................","....kkkkkk...k..","...kGGGGGGk..kg.","..kGGGGGGGGk.k.g","..kGksssskGk.k.g","..kGkseseskk.k.g","...kkssssskkkc.g","....kssmsk..k.g.","...kGGooGGk.k.g.","..kGGGooGGGkkg..","..ksGGGGGGsk.g..","...kGGGGGGk.....","...kGgGGgGk.....","....kgk.kgk.....","....kkk.kkk....."],
 slime:["................","................","................","................","......kkkk......","....kkllddkk....","...klldddddkk...","..klddddddddddk.","..kdRRdddddRRdk.",".kddRkddddddRkdk",".kdddddddddddddk",".kddddddkkkddddk",".kdddddddddddddk","..kkkkkkkkkkkkk."],
 wolf:["................","................","..kk............",".kdlk.......kk..",".kdddkkkkkkkdk..","kRddddddddddddk.","kdddddddllddddk.",".kwkkddddlldddk.","..kkkdddddddddk.","....kddddddddk..","....kdkkkkkkdk..","....kdk....kdk..","....kdk....kdk..","....kkk....kkk.."],
 ghost:["................",".....kkkkkk.....","....kllllllk....","...klllllllk....","...klRllRlllk...","...klRllRlllk...","...kllllllllk...","...klllkkllllk..","..kllllllllllk..","..klllllllllk...","..kllllllllllk..","...kllllllllk...","...klk.klk.lk...","....k...k..k...."],
@@ -375,6 +390,7 @@ const ROLES={
   debuffer:{n:'ดีบัฟเฟอร์',c:'#b06bff',d:'สาปให้ศัตรูอ่อนแรง เปราะ และติดพิษ'},
   support:{n:'ซัพพอร์ต',c:'#4fd8d8',d:'สร้างเกราะ ปาระเบิดควันให้ศัตรูตีพลาด และทำลายโล่ศัตรู'},
   hybrid:{n:'อเนกประสงค์',c:'#e8e8ff',d:'ทั้งตี ทั้งฮีล ทั้งสวนกลับ เข้าได้กับทุกทีม'},
+  carry:{n:'แครี่ (นักยิง)',c:'#ffa94d',d:'ยิงไกลแรงที่สุดในทีม ติดคริบ่อย เลือดบาง ต้องมีคนคอยคุ้มกัน'},
 };
 const roleTag=r=>`<span class="role" style="background:${ROLES[r].c}">${ROLES[r].n}</span>`;
 
@@ -597,7 +613,17 @@ const HEROES={
    {id:'h5',n:'ท่าปัดป้อง',c:1,t:'none',price:60,d:(h,l)=>`ตั้งรับ + สวนกลับ ${L3(l,[100,130,160])}% ใส่ศัตรูที่ตีตัวเอง (รอบนี้)`,run:async(h,t,l)=>{SFX.shield();h.guard=true;playFx('shieldBlock',h);addSt(h,'counter',L3(l,[1,1.3,1.6]),1);await sleep(300);}},
  ]},
 };
-const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru'];
+HEROES.ren={name:'เรน',role:'carry',spr:'ren',pal:{G:'#2f6a3a',o:'#8a5a30',g:'#9a6a34'},hp:40,atk:9,crit:.15,price:170,
+  blurb:'นักธนูแห่งป่าเถาเงา ยิงไม่เคยพลาด ขอแค่มีคนยืนบังให้ (คริติคอลพื้นฐาน 15%)',
+  quote:'ยืนอยู่ข้างหน้าข้าไว้นะ ที่เหลือข้าจัดการเอง ลูกธนูของข้าไม่เคยกลับมามือเปล่า',
+  skills:[
+   {id:'r1',n:'ยิงธนู',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[110,130,150])}% · +1 แสง · โอกาส ${L3(l,[20,30,40])}% ยิงซ้ำอีกดอก`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.1,1.3,1.5]),{proj:'arrow',fx:'hitSpark'});gain(1);if(t.hp>0&&Math.random()<L3(l,[.2,.3,.4])){floatTxt(h,'ยิงซ้ำ!','info');await hitE(h,t,L3(l,[1.1,1.3,1.5])*.6,{proj:'arrow',fx:'hitSpark'});}}},
+   {id:'r2',n:'เล็งจุดอ่อน',c:2,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[180,210,250])}% ทะลุโล่`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.8,2.1,2.5]),{proj:'arrow',fx:'crit',fxo:{dx:-20},pierce:1});}},
+   {id:'r3',n:'สมาธินักธนู',c:1,t:'none',price:60,d:(h,l)=>`ATK ตัวเอง +${L3(l,[40,55,70])}% 2 รอบ · ยิงครั้งต่อไปติดคริแน่นอน`,run:async(h,t,l)=>{SFX.shield();playFx('collect',h,{palette:FXPAL.gold});addSt(h,'atkUp',L3(l,[.4,.55,.7]),2);h.critNext=true;await sleep(350);}},
+   {id:'r4',n:'ฝนธนู',c:3,t:'none',price:90,d:(h,l)=>`ตีทุกตัว ${L3(l,[90,110,130])}%`,run:async(h,t,l)=>{say('เรนยิงธนูขึ้นฟ้า... ฝนธนูโปรยลงมา!');const es=liveE();await aoeE(h,L3(l,[.9,1.1,1.3]),{fxAll:'starFall',fxAllAt:es[Math.floor(es.length/2)],fx:'hitSpark'});}},
+   {id:'r5',n:'ยิงสังหาร',c:5,t:'enemy',price:130,d:(h,l)=>`ตีเป้าเดียว ${L3(l,[400,480,560])}% · ถ้าศัตรูตาย ได้แสงคืน 3`,run:async(h,t,l)=>{SFX.charge();say('เรนง้างคันธนูจนสุดแรง...');await sleep(250);await hitE(h,t,L3(l,[4,4.8,5.6]),{proj:'arrow',projPal:FXPAL.gold,fx:'crit',fxo:{dx:-20}});shake();if(t.hp<=0){gain(3);floatTxt(h,'🏮+3','info');}}},
+  ]};
+const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren'];
 const GUARD={id:'guard',n:'ตั้งรับ',c:0,t:'none',d:()=>'รับดาเมจครึ่งเดียวรอบนี้ · +1 แสง',run:async h=>{SFX.shield();h.guard=true;playFx('shieldBlock',h);gain(1);floatTxt(h,'🛡️ ตั้งรับ','info');say(`${h.name}ตั้งรับ`);await sleep(250);}};
 const POTION={id:'potion',n:'ยาฟื้นฟู',c:0,t:'ally',potion:1,d:()=>'ฮีลเพื่อน 30 HP (ใช้ยา 1 ขวด)',run:async(h,t)=>{await healHero(t,30);say(`${h.name}ใช้ยาฟื้นฟูกับ${t.name}`);}};
 const skillCost=lv=>lv===1?60:130; // upgrade price to lv2 / lv3
@@ -656,7 +682,7 @@ const INTRO=[
  ['mint','ข้าถือเองก็ได้ แต่ถ้ามันระเบิด ห้ามมาว่าข้านะ'],
  ['noa','ทุกครั้งที่เราปราบเงาได้ มันจะทิ้ง <b>เหรียญ</b> ไว้ เป็นของที่มันเคยขโมยไปจากผู้คน'],
  ['noa','เราเอาเหรียญพวกนั้นไปจ้างผู้ร่วมทาง ฝึกฝีมือ และหาซื้อเสบียงที่ <b>ค่ายพัก</b> ได้'],
- ['mint','ข่าวว่ามีนักสู้ นักฆ่า กวี หมอผี แล้วก็นักประดิษฐ์ตั้งค่ายอยู่แถวนี้ด้วยนะ... ไปชวนมาเข้าทีมกันเถอะ!'],
+ ['mint','ข่าวว่ามีนักสู้ นักฆ่า กวี หมอผี นักประดิษฐ์ แล้วก็นักธนูตั้งค่ายอยู่แถวนี้ด้วยนะ... ไปชวนมาเข้าทีมกันเถอะ!'],
 ];
 const STAGES=[
  {name:'บทที่ 1 · ทุ่งหิ่งห้อยดับ',bg:'linear-gradient(#0d1430,#1d2b3a 65%,#10261a)',
@@ -721,7 +747,8 @@ function snapshot(){
 function restore(s){
   s=JSON.parse(s);
   Object.assign(G,{stage:s.stage,gold:s.gold,potions:s.potions,maxLight:s.maxLight,up:s.up,party:s.party,oil:s.oil||0,stats:s.stats});
-  s.roster.forEach(r=>{if(!G.roster[r.id])return;Object.assign(G.roster[r.id],r,{st:{},barrier:0});});
+  s.roster.forEach(r=>{const h=G.roster[r.id];if(!h)return;const sk={...h.sk,...(r.sk||{})};Object.assign(h,r,{sk,st:{},barrier:0});});
+  G.party=(G.party||[]).filter(id=>G.roster[id]);
 }
 function saveGame(){try{localStorage.setItem('lanternSave',snapshot());}catch(e){}}
 function loadSave(){try{return localStorage.getItem('lanternSave');}catch(e){return null;}}
@@ -1078,6 +1105,48 @@ $('#campBody').onclick=async e=>{
   renderCamp();saveGame();
 };
 $('#btnDepart').onclick=()=>{if(!G.party.length)return;SFX.sel();G.snap=snapshot();saveGame();runStage(G.stage);};
+
+// ============== SAVE / LOAD ==============
+const SLOT_KEY='lanternSlots';
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+function getSlots(){try{const a=JSON.parse(lsGet(SLOT_KEY)||'[]');return [0,1,2].map(i=>a[i]||null);}catch(e){return [null,null,null];}}
+function slotInfo(snap){try{const s=JSON.parse(snap);return `ก่อนเข้า${STAGES[s.stage].name.replace('บทที่','บทที่')} · 💰${s.gold} · ฮีโร่ ${s.roster.filter(r=>r.owned).length} คน`;}catch(e){return 'เซฟเสียหาย';}}
+function encodeSave(snap){return 'LK1.'+btoa(unescape(encodeURIComponent(snap)));}
+function decodeSave(code){code=(code||'').replace(/\s+/g,'');if(code.startsWith('LK1.'))code=code.slice(4);const s=decodeURIComponent(escape(atob(code)));const o=JSON.parse(s);if(!o.roster||typeof o.stage!=='number'||!STAGES[o.stage])throw new Error('bad');return s;}
+let saveMode='save',saveMsg='';
+function openSaveUI(mode){saveMode=mode;saveMsg='';renderSaveUI();overlay('saveui',true);}
+function loadFrom(snap){newGame();restore(snap);overlay('saveui',false);openCamp();}
+function renderSaveUI(){
+  const slots=getSlots(),canLS=lsSet('lanternTest','1'),auto=lsGet('lanternSave'),isSave=saveMode==='save';
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('#saveBox').innerHTML=`<h2>${isSave?'💾 บันทึกเกม':'📂 โหลดเกม'}</h2>
+  ${canLS?'':'<div class="warn">⚠️ เบราว์เซอร์นี้ไม่ยอมให้เก็บเซฟไว้ในเครื่อง ให้ใช้ “รหัสเซฟ” ด้านล่างแทน (คัดลอกเก็บไว้ แล้ววางเพื่อโหลดภายหลัง)</div>'}
+  ${!isSave&&auto?`<div class="slot"><div class="sinfo"><b>⏱️ เซฟอัตโนมัติ</b><br>${esc(slotInfo(auto))}</div><button class="btn sm gold" data-sv="loadAuto">โหลด</button></div>`:''}
+  ${slots.map((sl,i)=>`<div class="slot"><div class="sinfo"><b>ช่อง ${i+1}</b><br>${sl?esc(slotInfo(sl.snap))+'<br>บันทึกเมื่อ '+esc(sl.time):'— ว่าง —'}</div>
+    ${isSave?`<button class="btn sm gold" data-sv="save" data-i="${i}" ${canLS?'':'disabled'}>${sl?'บันทึกทับ':'บันทึกที่นี่'}</button>`:`<button class="btn sm gold" data-sv="load" data-i="${i}" ${sl?'':'disabled'}>โหลด</button>`}
+    ${sl?`<button class="btn sm" data-sv="del" data-i="${i}">🗑️</button>`:''}</div>`).join('')}
+  <div class="sect" style="margin-top:12px">🔑 รหัสเซฟ ${isSave?'(คัดลอกเก็บไว้ ใช้ย้ายไปเล่นต่อเครื่องอื่นได้)':'(วางรหัสที่คัดลอกไว้ แล้วกดโหลด)'}</div>
+  <textarea id="saveCode" ${isSave?'readonly':''} placeholder="วางรหัสเซฟที่นี่ (ขึ้นต้นด้วย LK1.)">${isSave?encodeSave(snapshot()):''}</textarea>
+  <div class="row" style="justify-content:flex-start;margin-top:6px">${isSave?'<button class="btn sm" data-sv="copy">📋 คัดลอกรหัส</button>':'<button class="btn sm gold" data-sv="code">โหลดจากรหัส</button>'}<button class="btn sm" data-sv="close">ปิด</button></div>
+  <div id="saveMsg">${saveMsg}</div>`;
+}
+$('#saveui').onclick=async e=>{
+  if(e.target.id==='saveui'){overlay('saveui',false);return;}
+  const b=e.target.closest('[data-sv]');if(!b||b.disabled)return;
+  const a=b.dataset.sv,i=+b.dataset.i,slots=getSlots();SFX.sel();
+  if(a==='close'){overlay('saveui',false);return;}
+  if(a==='save'){slots[i]={snap:snapshot(),time:new Date().toLocaleString('th-TH')};saveMsg=lsSet(SLOT_KEY,JSON.stringify(slots))?`✅ บันทึกลงช่อง ${i+1} แล้ว`:'❌ บันทึกไม่สำเร็จ ลองใช้รหัสเซฟแทน';SFX.buy();}
+  else if(a==='del'){slots[i]=null;lsSet(SLOT_KEY,JSON.stringify(slots));saveMsg=`ลบช่อง ${i+1} แล้ว`;}
+  else if(a==='load'){if(slots[i])return loadFrom(slots[i].snap);}
+  else if(a==='loadAuto'){const s=lsGet('lanternSave');if(s)return loadFrom(s);}
+  else if(a==='code'){try{return loadFrom(decodeSave($('#saveCode').value));}catch(err){saveMsg='❌ รหัสเซฟไม่ถูกต้อง ตรวจดูว่าคัดลอกมาครบหรือไม่';}}
+  else if(a==='copy'){const ta=$('#saveCode');try{await navigator.clipboard.writeText(ta.value);saveMsg='📋 คัดลอกรหัสแล้ว เก็บไว้ในโน้ตหรือแชทของตัวเองได้เลย';}catch(err){ta.focus();ta.select();saveMsg='เลือกรหัสไว้ให้แล้ว กดคัดลอก (Ctrl+C หรือกดค้าง) ได้เลย';}
+    renderSaveUI();if(!saveMsg.startsWith('📋')){$('#saveCode').focus();$('#saveCode').select();}return;}
+  renderSaveUI();
+};
+$('#btnSave').onclick=()=>{SFX.sel();openSaveUI('save');};
+$('#btnLoad').onclick=()=>{SFX.sel();openSaveUI('load');};
 
 // ============== BUTTONS ==============
 $('#btnHow').onclick=()=>{SFX.sel();show('howto');};
