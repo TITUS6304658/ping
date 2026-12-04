@@ -212,7 +212,7 @@ img.spr{image-rendering:pixelated;display:block}
  <div id="title" class="screen show">
   <div id="titleLantern" class="lantern"></div>
   <h1>ผู้พิทักษ์ตะเกียง<br><span style="font-size:.6em">ราตรีไม่สิ้นสุด</span></h1>
-  <h2>RPG เทิร์นเบส 2 ภาค 13 บท · ฮีโร่ 21 คน 105 สกิล · ระบบอาวุธ · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
+  <h2>RPG เทิร์นเบส 2 ภาค 17 บท · ฮีโร่ 24 คน 120 สกิล · ระบบอาวุธ · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
   <div class="party" id="titleParty"></div>
   <div class="row">
    <button class="btn gold" id="btnStart">▶ เริ่มการเดินทางใหม่</button>
@@ -241,12 +241,12 @@ img.spr{image-rendering:pixelated;display:block}
     <li>ศัตรูที่ถูกปราบจะทิ้ง <b>💰 เหรียญ</b> และการผ่านบทก็ได้โบนัสเพิ่ม</li>
     <li>ก่อนเริ่มทุกบทจะได้แวะ <b>ค่ายพัก</b> ซึ่งมี 4 แท็บ:
      <br>• <b>ทีม</b> เลือกคนที่จะลงสนาม (สูงสุด 4 คน) คนที่นั่งพักในค่ายจะฟื้น HP เต็ม
-     <br>• <b>จ้างฮีโร่</b> ชวนผู้ร่วมทางใหม่มาเข้าทีม มีทั้งหมด 21 คน
+     <br>• <b>จ้างฮีโร่</b> ชวนผู้ร่วมทางใหม่มาเข้าทีม มีทั้งหมด 24 คน
      <br>• <b>สกิล &amp; ฝึก</b> เรียนสกิลใหม่ อัปเกรดสกิลได้ถึง ★★★ และฝึกเพิ่ม HP/ATK
      <br>• <b>ร้านค้า</b> ขายยาฟื้นฟู กองไฟ และน้ำมันตะเกียง</li>
     <li>หลังจบแต่ละบทจะได้เลือก <b>พรแห่งแสง</b> 1 จาก 3 อย่าง</li>
     <li>⚔️ <b>อาวุธ</b>: ซื้อที่แท็บ ⚔️ อาวุธ ในค่ายพัก แล้วสวมให้ฮีโร่คนละ 1 ชิ้น เพิ่ม ATK, HP, คริติคอล, ดูดเลือด, แสงตอนเริ่มบท หรือลดดาเมจที่โดน ยิ่งไปไกล ยิ่งมีอาวุธระดับสูงขาย</li>
-    <li>🌄 <b>ภาค 2</b>: จบ 7 บทแรกแล้วจะปลดล็อกภาค 2 อีก 6 บท ศัตรูแข็งแกร่งขึ้นมาก มีพิษที่ลด HP ฮีโร่ทุกรอบ ปลดล็อกฮีโร่ใหม่ 5 คน (ฟาโรห์ แวมไพร์ คาวบอย ผู้กล้าโล่ เชฟ) และอาวุธระดับตำนาน</li>
+    <li>🌄 <b>ภาค 2</b>: จบ 7 บทแรกแล้วจะปลดล็อกภาค 2 อีก 10 บท และ<b>ทุกครั้งที่ผ่าน 1 บทในภาค 2 จะปลดล็อกฮีโร่ใหม่ 1 คน</b> ศัตรูแข็งแกร่งขึ้นมาก มีพิษที่ลด HP ฮีโร่ทุกรอบ ปลดล็อกฮีโร่ใหม่ 5 คน (ฟาโรห์ แวมไพร์ คาวบอย ผู้กล้าโล่ เชฟ) และอาวุธระดับตำนาน</li>
     <li>⚱️ <b>พาสซีฟคืนชีพ</b>: ฟาโรห์ล้มแล้วจะกลายเป็นโลงศพ 1 รอบ ส่วนแวมไพร์จะกลายเป็นค้างคาว 2 รอบ จากนั้นฟื้นคืนชีพพร้อม HP ครึ่งหนึ่ง (ใช้ได้ครั้งละ 1 ครั้งต่อคลื่น)</li>
     <li>💾 <b>เซฟ</b>: เกมเซฟอัตโนมัติทุกครั้งที่ถึงค่ายพัก และกดปุ่ม 💾 ที่ค่ายเพื่อเซฟเองได้อีก 3 ช่อง ส่วน <b>รหัสเซฟ</b> ใช้คัดลอกเก็บไว้หรือย้ายไปเล่นต่อที่เครื่องอื่นได้ (โหลดได้ที่หน้าแรก)</li>
    </ul>
@@ -388,6 +388,9 @@ fairy:["................","................",".aa...kkkk...aa.","aaa..kyyyyk..aa
 hunter:["................","....kkkkkkk.....","...kooooooook...","..kooksssskook..","..kokseseskok...","...kksssssk.....","..kkgggggggkk...",".kggkggggggkdddk",".ksgkggoogggksdk","..kkgggggggkk.k.","...kgggggggk....","...kGGkkkGGk....","...kgk...kgk....","...kkk...kkk...."],
 jungle:["....G..G..G.....","...GGkGGkGG.....","...kGGGGGGGk....","...kksssssk.....","....ksesesk.....","....kssmssk..gg.","...kkGGGGGkk.gg.","..kssGGGGGssk.g.","..kskGGGGGksk.g.","....kgggggk..g..","....kGkGkGk.....","....kssk.ksk....","....kkkk.kkk...."],
 blaze:["......f..f......","....f.ffff.f....","....fffyyfff....","...kffyyyyffk...","...kksssssskk...","....ksesesk.....","....kssmssk.....","..kkkdddddkkk...",".kfkdddyddddkfk.",".kfkddyyydddkfk.","..kkdddyddddkk..","....kddkddk.....","....kddkddk.....","....kkk.kkk....."],
+kaira:["................","....kkkkkk......","...kGddddGk.....","..kddddddddk....","..kdkkkkkkdk....","..kdkGkkGkdk....","...kkkkkkkk.....","..kddGddGddk....",".kwkddddddkwk...",".kwkddGdddkwk...","..kkddddddkk....","....kdkkdk......","....kGk.kGk.....","....kkk.kkk....."],
+violet:["................",".....kkkk.......","....kppppk......","...kppppppk.....","..kppkkkkppk....","..kpksssskpk....","..kpkseseskk....","...kkssmsk...R..","...kpppppk..RwR.","..kpppppppk.kRk.","..kspppppspkk...","...kpppppppk....","...kpppppppk....","....kkkkkkk....."],
+bastion:["....kkkkkk......","...kaaaaaak.....","..kaakkkkaak....","..kaksssskak....","..kaksesesak....","...kkkkkkkk.....","..kaaaaaaaak.kkk",".kaayaayaaakybyk",".kaaaaaaaaakbybk",".ksaaaaaaaskybyk","..kaaaaaaak.kyyk","..kaakkkaak..kk.","..kaak.kaak.....","..kkkk.kkkk....."],
 slime:["................","................","................","................","......kkkk......","....kkllddkk....","...klldddddkk...","..klddddddddddk.","..kdRRdddddRRdk.",".kddRkddddddRkdk",".kdddddddddddddk",".kddddddkkkddddk",".kdddddddddddddk","..kkkkkkkkkkkkk."],
 wolf:["................","................","..kk............",".kdlk.......kk..",".kdddkkkkkkkdk..","kRddddddddddddk.","kdddddddllddddk.",".kwkkddddlldddk.","..kkkdddddddddk.","....kddddddddk..","....kdkkkkkkdk..","....kdk....kdk..","....kdk....kdk..","....kkk....kkk.."],
 ghost:["................",".....kkkkkk.....","....kllllllk....","...klllllllk....","...klRllRlllk...","...klRllRlllk...","...kllllllllk...","...klllkkllllk..","..kllllllllllk..","..klllllllllk...","..kllllllllllk..","...kllllllllk...","...klk.klk.lk...","....k...k..k...."],
@@ -426,7 +429,10 @@ const ROLES={
   fairymage:{n:'เมจซัพพอร์ต',c:'#ffb0f0',d:'เวทแฟรี่ที่ทั้งตีทั้งช่วย ให้เกราะ บัฟพลัง และเติมแสง'},
   hunter:{n:'ฮันเตอร์',c:'#c8a060',d:'นักล่ามีหมาคู่ใจ วางกับดัก ตีตราเหยื่อ แล้วปลิดชีพตัวที่อ่อนแรง'},
   jungler:{n:'จังเกิ้ล (ฟาร์ม)',c:'#6ad03a',d:'สายฟาร์ม ศัตรูที่เก็บได้ดรอปเหรียญ x2 มีสไมท์ดาเมจคงที่ไว้แย่งเก็บ'},
-  burst:{n:'สายชาร์จ',c:'#ff8a2c',d:'ชาร์จพลังเก็บสแต็ก แล้วระเบิดทีเดียวแรงมหาศาล'},
+  burst:{n:'ชาร์จ/ระเบิดพลัง',c:'#ff8a2c',d:'ชาร์จพลังเก็บสแต็ก แล้วระเบิดทีเดียวแรงมหาศาล'},
+  assjungle:{n:'แอสซาซิน/จังเกิ้ล',c:'#3ae0a0',d:'นักล่าในพุ่มไม้ เก็บคิลเก่ง ทุกคิลได้แสงคืนและหายตัว ฟาร์มเหรียญ x2'},
+  assmage:{n:'แอสซาซินเมจ',c:'#d060ff',d:'เวทลอบสังหาร ยิงเวทเป้าเดียวแรงมาก ปิดเกมตัวสำคัญได้ไว'},
+  suptank:{n:'ซัพพอร์ตแทงค์',c:'#a0c080',d:'ถึกที่สุดในทีม แจกเกราะ ลดดาเมจทั้งทีม และยืนรับแทนเพื่อน'},
   carry:{n:'แครี่ (นักยิง)',c:'#ffa94d',d:'ยิงไกลแรงที่สุดในทีม ติดคริบ่อย เลือดบาง ต้องมีคนคอยคุ้มกัน'},
 };
 const roleTag=r=>`<span class="role" style="background:${ROLES[r].c}">${ROLES[r].n}</span>`;
@@ -810,7 +816,43 @@ HEROES.blaze={name:'เบลซ',role:'burst',spr:'blaze',pal:{d:'#2a2a3a',f:'#
    {id:'bz5',n:'ระเบิดพลังทำลายล้าง',c:4,t:'none',price:140,d:(h,l)=>`ใช้สแต็กทั้งหมด ตีทุกตัว ${L3(l,[80,90,100])}% + ${L3(l,[40,45,50])}% ต่อสแต็ก`,run:async(h,t,l)=>{const n=h.stk||0;h.stk=0;updateUnit(h);say(`เบลซ: ระเบิด!!! (${n} สแต็ก)`);const es=liveE();await aoeE(h,L3(l,[.8,.9,1])+L3(l,[.4,.45,.5])*n,{sfx:'fire',fxAll:'barrel',fxAllAt:es[Math.floor(es.length/2)],fx:'blunt',fxo:{palette:FXPAL.fire}});}},
   ]};
 function addStk(h,n){h.stk=Math.min(6,(h.stk||0)+n);floatTxt(h,`🔥 สแต็ก ${h.stk}`,'info');updateUnit(h);}
-const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren','muay','fairy','hunter','jungle','blaze','chrono','pharaoh','vamp','jack','aegis','chef'];
+HEROES.kaira={name:'ไคระ',role:'assjungle',spr:'kaira',pal:{d:'#1a2a20',G:'#5be08a',w:'#e8e8ff'},hp:44,atk:9,crit:.2,price:200,farm:true,
+  passive:{name:'🌙 ล่าในเงา',d:'ทุกครั้งที่ไคระเก็บคิล ได้แสง +2 และหายตัว 1 รอบ · ศัตรูที่เก็บได้ดรอปเหรียญ x2'},
+  blurb:'อดีตนินจาเงาจันทร์ที่หนีออกจากเผ่า ล่าในป่าลึกจนกลายเป็นตำนาน (คริติคอลพื้นฐาน 20%)',
+  quote:'ข้าไม่ต่อสู้ซึ่งหน้า ข้าแค่เก็บคนที่หนีไม่ทัน...',
+  skills:[
+   {id:'ka1',n:'กรงเล็บเงา',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[110,125,140])}% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.1,1.25,1.4]),{fx:'claw',fxo:{dx:-20,palette:FXPAL.poison}});gain(1);}},
+   {id:'ka2',n:'สไมท์เงา',c:2,t:'enemy',price:0,d:(h,l)=>`ดาเมจคงที่ ${L3(l,[20,35,50])} + ATK×1.2 ทะลุโล่ ไม่มีพลาด`,run:async(h,t,l)=>{SFX.dark();await anim(h,'lunge',150);playFx('lightningStrike',t,{palette:FXPAL.poison,life:1});if(FX.on)await sleep(250);await dmgEnemy(t,L3(l,[20,35,50])+atkOf(h)*1.2,{src:h,pierce:1,noCombo:1});}},
+   {id:'ka3',n:'พุ่งเงา',c:2,t:'none',price:70,d:(h,l)=>`พุ่งใส่ศัตรูที่เลือดน้อยสุด ${L3(l,[180,210,240])}%`,run:async(h,t,l)=>{const x=liveE().sort((a,b)=>a.hp-b.hp)[0];if(!x)return;playFx('blinkOut',h,{palette:FXPAL.poison});await hitE(h,x,L3(l,[1.8,2.1,2.4]),{fx:'dagger',fxo:{dx:-30}});}},
+   {id:'ka4',n:'ซ่อนในพุ่มไม้',c:1,t:'none',price:60,d:(h,l)=>`หายตัว ${l>=2?2:1} รอบ · ตีครั้งต่อไปติดคริแน่นอน`,run:async(h,t,l)=>{SFX.dark();playFx('smokeBomb',h,{palette:FXPAL.poison,life:1});addSt(h,'stealth',1,l>=2?2:1);h.critNext=true;await sleep(350);}},
+   {id:'ka5',n:'ล่าสังหาร',c:4,t:'enemy',price:130,d:(h,l)=>`ตี ${L3(l,[300,350,400])}% · x2 ถ้าเป้าเลือดต่ำกว่า 40%`,run:async(h,t,l)=>{SFX.charge();const ex=t.hp<t.maxHp*.4;await hitE(h,t,L3(l,[3,3.5,4])*(ex?2:1),{fx:'dagger',fxo:{dx:-30,palette:FXPAL.poison}});if(ex)say('ไคระ: จบแล้ว...');shake();}},
+  ]};
+HEROES.violet={name:'ไวโอเล็ต',role:'assmage',spr:'violet',pal:{p:'#4a2a7a',R:'#d060ff',w:'#ffffff'},hp:38,atk:9,crit:.15,price:210,
+  blurb:'แม่มดลอบสังหารแห่งหอคอยม่วง เวทของเธอเงียบกว่าเสียงกระซิบ (คริติคอลพื้นฐาน 15%)',
+  quote:'ฉันไม่ชอบเสียงดัง เลือกเป้ามาตัวเดียว แล้วมันจะเงียบไปตลอดกาล',
+  skills:[
+   {id:'vi1',n:'เข็มเวท',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[105,120,135])}% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.05,1.2,1.35]),{sfx:'dark',proj:'iceLance',projPal:FXPAL.shadow,fx:'hitSpark'});gain(1);}},
+   {id:'vi2',n:'คำสาประเบิด',c:2,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[140,160,180])}% + เป้าเปราะ 30% 2 รอบ`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.4,1.6,1.8]),{sfx:'dark',fx:'hexSigil',fxo:{palette:FXPAL.shadow,life:1}});addSt(t,'vuln',.3,2);}},
+   {id:'vi3',n:'วาร์ปเงา',c:1,t:'none',price:60,d:(h,l)=>`หายตัว 1 รอบ · ตีครั้งต่อไปติดคริแน่นอน${l>=3?' · +1 แสง':''}`,run:async(h,t,l)=>{SFX.dark();playFx('blinkOut',h,{palette:FXPAL.shadow});addSt(h,'stealth',1,1);h.critNext=true;if(l>=3)gain(1);await sleep(350);}},
+   {id:'vi4',n:'ลูกแก้วมืด',c:3,t:'enemy',price:90,d:(h,l)=>`ตี ${L3(l,[240,280,320])}% · ถ้าเก็บได้ ได้แสงคืน 2`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[2.4,2.8,3.2]),{sfx:'dark',proj:'fireball',projPal:FXPAL.shadow,fx:'darkBoom'});if(t.hp<=0){gain(2);floatTxt(h,'🏮+2','info');}}},
+   {id:'vi5',n:'สังหารด้วยเวท',c:5,t:'enemy',price:140,d:(h,l)=>`ตีเป้าเดียว ${L3(l,[450,520,600])}% ทะลุโล่`,run:async(h,t,l)=>{SFX.charge();say('ไวโอเล็ต: ...เงียบซะ');playFx('curse',t,{palette:FXPAL.shadow});if(FX.on)await sleep(300);await hitE(h,t,L3(l,[4.5,5.2,6]),{sfx:'dark',fx:'soulDrain',pierce:1});shake();}},
+  ]};
+HEROES.bastion={name:'บาสติออน',role:'suptank',spr:'bastion',pal:{a:'#7a8a6a',y:'#ffd34e',b:'#3a6fd8'},hp:92,atk:5,price:200,
+  blurb:'ผู้พิทักษ์หินแห่งป้อมโล่ ร่างใหญ่ ใจดี ชอบยืนบังเพื่อนทุกคน',
+  quote:'ข้าไม่ได้ตีแรงหรอก แต่ตราบใดที่ข้ายังยืนอยู่ ไม่มีใครในทีมต้องล้ม',
+  skills:[
+   {id:'bs1',n:'ทุบปกป้อง',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,110,120])}% + เกราะเพื่อนที่เลือดน้อยสุด ${L3(l,[5,7,9])} · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.1,1.2]),{fx:'groundSlam'});const w=lowestHero();if(w)addBarrier(w,L3(l,[5,7,9]));gain(1);}},
+   {id:'bs2',n:'กอดคุ้มกัน',c:2,t:'ally',price:0,d:(h,l)=>`เกราะเพื่อน ${L3(l,[18,24,30])} + ยั่วยุตัวเอง 1 รอบ`,run:async(h,t,l)=>{SFX.shield();playFx('shieldBlock',t);addBarrier(t,L3(l,[18,24,30]));addSt(h,'taunt',1,1,true);await sleep(300);}},
+   {id:'bs3',n:'คำรามปลุกใจ',c:2,t:'none',price:70,d:(h,l)=>`ทั้งทีมป้องกัน +${L3(l,[20,25,30])}% และ ATK +15% 2 รอบ + ยั่วยุ`,run:async(h,t,l)=>{SFX.song();playFx('parry',h);liveH().forEach(x=>{addSt(x,'defUp',L3(l,[.2,.25,.3]),2,true);addSt(x,'atkUp',.15,2,true);floatTxt(x,'🛡️⚔️↑','info');});addSt(h,'taunt',1,1,true);await sleep(450);}},
+   {id:'bs4',n:'กำแพงหิน',c:3,t:'none',price:90,d:(h,l)=>`ทั้งทีมรับดาเมจ -${L3(l,[40,50,60])}% รอบนี้ + ยั่วยุ + ฮีลตัวเอง 15`,run:async(h,t,l)=>{SFX.shield();playFx('groundSlam',h);shake();G.wall=Math.max(G.wall,L3(l,[.4,.5,.6]));addSt(h,'taunt',1,1,true);await healHero(h,15,true);say('บาสติออนตั้งกำแพงหินปกป้องทุกคน!');}},
+   {id:'bs5',n:'ผู้พิทักษ์นิรันดร์',c:4,t:'none',price:130,d:(h,l)=>`เกราะทั้งทีม ${L3(l,[20,26,32])} + ฟื้นฟู 5/รอบ 2 รอบ + ล้างพิษ + ยั่วยุ`,run:async(h,t,l)=>{SFX.holy();say('บาสติออน: ทุกคน มาอยู่หลังข้า!');for(const x of liveH()){cleanse(x);playFx('divineShield',x,{palette:FXPAL.holy,life:1});addBarrier(x,L3(l,[20,26,32]));addSt(x,'regen',5,2,true);}addSt(h,'taunt',1,1,true);await sleep(500);}},
+  ]};
+// each part-2 chapter cleared unlocks one of these heroes (stage index -> hero)
+const UNLOCK_AT={7:'muay',8:'hunter',9:'violet',10:'blaze',11:'bastion',12:'jungle',13:'fairy',14:'kaira',15:'chrono'};
+Object.entries(UNLOCK_AT).forEach(([i,id])=>HEROES[id].unlockAt=+i);
+const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren','pharaoh','vamp','jack','aegis','chef','muay','hunter','violet','blaze','bastion','jungle','fairy','kaira','chrono'];
+function heroLocked(d){return (d.p2&&!G.p2)||(d.unlockAt!=null&&!(G.stage>d.unlockAt));}
+function lockText(d){return d.p2?'🔒 ปลดล็อกเมื่อจบภาค 1 (บทที่ 7)':`🔒 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} (ภาค 2)`;}
 const GUARD={id:'guard',n:'ตั้งรับ',c:0,t:'none',d:()=>'รับดาเมจครึ่งเดียวรอบนี้ · +1 แสง',run:async h=>{SFX.shield();h.guard=true;playFx('shieldBlock',h);gain(1);floatTxt(h,'🛡️ ตั้งรับ','info');say(`${h.name}ตั้งรับ`);await sleep(250);}};
 const POTION={id:'potion',n:'ยาฟื้นฟู',c:0,t:'ally',potion:1,d:()=>'ฮีลเพื่อน 30 HP (ใช้ยา 1 ขวด)',run:async(h,t)=>{await healHero(t,30);say(`${h.name}ใช้ยาฟื้นฟูกับ${t.name}`);}};
 const skillCost=lv=>lv===1?60:130; // upgrade price to lv2 / lv3
@@ -874,9 +916,25 @@ const EN={
     ai:e=>{const hurt=G.enemies.find(o=>o!==e&&o.hp>0&&o.hp<o.maxHp*.7);
       if(hurt&&Math.random()<.55)return I.heal(30,'แสงสมาน');
       return wpick([[5,()=>I.atk(e.atk,'ลำแสงร้อน')],[4,()=>I.aoe(e.atk*.6,'บทสวดแผดเผา')]]);}},
+  panther:{name:'เสือดำป่าลึก',spr:'wolf',pal:{d:'#1a2a1a',l:'#3a6a3a',R:'#ffde59'},hp:36,atk:8,gold:20,
+    ai:e=>wpick([[5,()=>I.multi(e.atk*.6,2,'ตะปบสองจังหวะ')],[4,()=>I.atk(e.atk*1.1,'กัดคอ')],[1,()=>I.def(12,'ซุ่มในพุ่มไม้')]])},
+  treant:{name:'ต้นไม้ยักษ์คลั่ง',spr:'golem',pal:{d:'#3a2a14',l:'#5aa040',R:'#ffde59'},hp:600,atk:18,big:true,gold:150,nova:40,novaName:'รากไม้ถล่ม',
+    ai:e=>[()=>I.atk(e.atk*1.1,'กิ่งฟาด'),()=>I.venom(e.atk*.6,9,'สปอร์พิษ'),()=>I.def(34,'เปลือกไม้หนา'),()=>I.aoe(e.atk*.6,'รากไม้แทง'),()=>I.charge('ดูดพลังป่า')][e.turn%5]()},
+  emberfly:{name:'ผีเสื้อเปลว',spr:'bat',pal:{d:'#a04020',R:'#fff07a'},hp:24,atk:7,gold:16,
+    ai:e=>wpick([[5,()=>I.multi(e.atk*.55,2,'ปีกเปลว')],[3,()=>I.atk(e.atk,'ฝุ่นไฟ')],[2,()=>I.drain(e.atk*.5,'ดูดแสงดอกไม้')]])},
+  wisp:{name:'ภูตเปลวแดด',spr:'slime',pal:{d:'#c05010',l:'#ffb040',R:'#fff3c4'},hp:32,atk:7,gold:16,
+    ai:e=>wpick([[5,()=>I.atk(e.atk,'พ่นไฟ')],[3,()=>I.aoe(e.atk*.5,'ไฟลุกลาม')],[2,()=>I.def(12,'หดเปลว')]])},
+  ninja:{name:'นินจาเงาจันทร์',spr:'yuki',pal:{d:'#101018',r:'#5be08a'},hp:34,atk:10,gold:24,
+    ai:e=>wpick([[5,()=>I.multi(e.atk*.45,3,'ดาวกระจาย')],[4,()=>I.atk(e.atk*1.25,'ฟันลับ')],[1,()=>I.def(12,'คาถาแยกร่าง')]])},
+  kage:{name:'คาเงะ หัวหน้านินจา',spr:'yuki',pal:{d:'#0a0a14',r:'#ff3355'},hp:580,atk:19,big:true,gold:150,nova:42,novaName:'พันเงาสังหาร',
+    ai:e=>[()=>I.multi(e.atk*.5,3,'ดาบเงาสามสาย'),()=>I.venom(e.atk*.7,9,'คุไนอาบพิษ'),()=>I.def(30,'แยกร่าง'),()=>I.aoe(e.atk*.6,'ระเบิดควันพิษ'),()=>I.charge('รวมเงาจันทร์')][e.turn%5]()},
+  cogbot:{name:'หุ่นฟันเฟือง',spr:'golem',pal:{d:'#6a4a20',l:'#d0a050',R:'#7fd0ff'},hp:50,atk:9,gold:26,
+    ai:e=>[()=>I.atk(e.atk,'หมัดเฟือง'),()=>I.def(18,'ล็อกเกราะ'),()=>I.aoe(e.atk*.55,'ไอน้ำร้อน')][e.turn%3]()},
+  warden:{name:'ผู้คุมหอนาฬิกา',spr:'golem',pal:{d:'#4a3a20',l:'#f0d080',R:'#7fd0ff'},hp:660,atk:19,big:true,gold:160,nova:44,novaName:'ระฆังหยุดกาล',
+    ai:e=>[()=>I.atk(e.atk*1.2,'ลูกตุ้มเหวี่ยง'),()=>I.drain(e.atk*.8,'ขโมยเวลา'),()=>I.def(36,'หมุนเฟืองป้องกัน'),()=>I.aoe(e.atk*.65,'คลื่นเวลา'),()=>I.charge('ไขลานเต็มรอบ')][e.turn%5]()},
   flare:{name:'เปลวสุริยะดำ',spr:'ghost',pal:{l:'#ff8a2c',R:'#2a0800'},hp:80,atk:14,gold:0,boss2:true,
     ai:e=>wpick([[6,()=>I.atk(e.atk,'เปลวไฟ')],[4,()=>I.aoe(e.atk*.5,'ระเบิดเปลว')]])},
-  sol:{name:'อัสราห์ สุริยะดำ',spr:'sol',pal:{d:'#1a0a10',R:'#ff8a2c',y:'#ffd34e',w:'#fff3c4'},hp:900,atk:19,big:true,boss:'sol',gold:0,nova:44,novaName:'สุริยคราสแผดเผา',summon:'flare',phaseAtk:4,phaseSay:'อัสราห์ลุกโชนเป็นร่างที่สอง! เปลวสุริยะดำปรากฏตัว!',
+  sol:{name:'อัสราห์ สุริยะดำ',spr:'sol',pal:{d:'#1a0a10',R:'#ff8a2c',y:'#ffd34e',w:'#fff3c4'},hp:1000,atk:20,big:true,boss:'sol',gold:0,nova:46,novaName:'สุริยคราสแผดเผา',summon:'flare',phaseAtk:4,phaseSay:'อัสราห์ลุกโชนเป็นร่างที่สอง! เปลวสุริยะดำปรากฏตัว!',
     ai:e=>e.phase2
       ?[()=>I.multi(e.atk*.6,3,'ลูกไฟสามสาย'),()=>I.aoe(e.atk*.75,'เปลวสุริยะ'),()=>I.venom(e.atk*.8,10,'แสงกัดกร่อน'),()=>I.drain(e.atk,'กลืนแสงตะเกียง'),()=>I.charge('สุริยคราส')][e.turn%5]()
       :[()=>I.atk(e.atk*1.2,'ลำแสงร้อน'),()=>I.aoe(e.atk*.65,'คลื่นความร้อน'),()=>I.venom(e.atk*.7,8,'แสงกัดกร่อน'),()=>I.def(40,'โคโรนา'),()=>I.charge('สุริยคราส')][e.turn%5]()},
@@ -955,8 +1013,24 @@ const STAGES=[
  {name:'บทที่ 12 · ป้อมโล่ศักดิ์สิทธิ์',bg:'linear-gradient(#1a1830,#4a4a6a 55%,#8a8060)',
   waves:[['lknight','lpriest'],['lknight','lpriest','lknight']],
   pre:[['aegis','หยุดก่อน! ข้าไลออส ผู้กล้าโล่แห่งป้อมนี้ เพื่อนอัศวินของข้าถูกแสงสุริยะดำครอบงำ'],['aegis','ข้าจะยืนรับดาบแทนพวกเจ้า ขอแค่ช่วยปลุกพวกเขาให้ตื่น'],['kairo','คนถือโล่ด้วยกัน ข้าเข้าใจดี ลุยกันเลย!']],
-  post:[['aegis','โล่ของข้ามีไว้ปกป้อง ไม่ใช่ทำร้าย... ขอบใจที่ช่วยให้ข้าไม่ต้องฟาดใส่เพื่อนตัวเอง'],['aegis','จากนี้ไปโล่ของข้าเป็นของพวกเจ้า'],['noa','ทางขึ้นมหาวิหารอยู่ข้างหน้า เศษสุริยะดำอยู่ที่นั่น']]},
- {name:'บทที่ 13 · มหาวิหารสุริยะดำ',bg:'linear-gradient(#000,#3a1000 50%,#8a3000)',
+  post:[['aegis','โล่ของข้ามีไว้ปกป้อง ไม่ใช่ทำร้าย... ขอบใจที่ช่วยให้ข้าไม่ต้องฟาดใส่เพื่อนตัวเอง'],['aegis','จากนี้ไปโล่ของข้าเป็นของพวกเจ้า'],['noa','เศษสุริยะดำอยู่ที่มหาวิหารทางเหนือ แต่ทางไปต้องผ่านป่าดึกดำบรรพ์ก่อน']]},
+ {name:'บทที่ 13 · ป่าดึกดำบรรพ์',bg:'linear-gradient(#06140a,#123a1a 55%,#0a200e)',
+  waves:[['panther','panther'],['panther','treant','panther']],
+  pre:[['jungle','หยุดก่อน! ป่านี้เป็นถิ่นข้า... แต่ตอนนี้ต้นไม้ยักษ์ใจกลางป่าคลั่งเพราะแสงร้อนนั่น'],['jungle','ช่วยข้าสงบมันที แล้วข้าจะสอนวิธีฟาร์มเหรียญให้'],['mint','ฟาร์มเหรียญ? ข้าสนใจแล้ว!']],
+  post:[['jungle','ป่ากลับมาเงียบแล้ว... ข้าจะไปด้วย ให้ข้าเก็บคิลสุดท้ายนะ เหรียญจะออกมาเป็นสองเท่า!']]},
+ {name:'บทที่ 14 · ทุ่งดอกไม้แฟรี่',bg:'linear-gradient(#2a0a20,#6a2a4a 55%,#a05030)',
+  waves:[['wisp','emberfly','wisp'],['emberfly','wisp','emberfly','wisp']],
+  pre:[['fairy','ช่วยด้วย! แสงสุริยะดำเผาทุ่งดอกไม้ของลูมิ ภูตเปลวแดดเต็มไปหมดเลย!'],['noa','ตัวเล็กแต่มาเป็นฝูง ใช้ท่าตีทุกตัวจะคุ้มที่สุด']],
+  post:[['fairy','ดอกไม้รอดแล้ว! ลูมิขอไปด้วยนะ จะโปรยผงแฟรี่ให้ทุกคนเอง']]},
+ {name:'บทที่ 15 · ถ้ำเงาจันทร์',bg:'linear-gradient(#04040c,#141430 55%,#0a0a1a)',
+  waves:[['ninja','ninja'],['ninja','kage','ninja']],
+  pre:[['kaira','...พวกเจ้ามาถึงถิ่นเผ่าเงาจันทร์แล้ว คาเงะหัวหน้าเผ่าถูกสุริยะดำครอบงำ'],['kaira','ข้าเคยเป็นหนึ่งในพวกมัน ข้าจะไม่ขอให้ช่วย... แต่ถ้าจะช่วย ข้าก็ไม่ห้าม'],['kairo','เป็นวิธีขอความช่วยเหลือที่แปลกที่สุดที่ข้าเคยได้ยิน']],
+  post:[['kaira','คาเงะหลับไปแล้ว... ขอบใจ ข้าจะตามไปในเงา คอยเก็บตัวที่หนีให้พวกเจ้าเอง']]},
+ {name:'บทที่ 16 · หอนาฬิกาแห่งกาลเวลา',bg:'linear-gradient(#141008,#3a2a14 55%,#2a2010)',
+  waves:[['cogbot','cogbot'],['cogbot','warden']],
+  pre:[['chrono','ในที่สุดก็มาถึงจนได้ ฉันรอพวกเธอที่นี่มาหลายรอบเวลาแล้ว'],['chrono','ผู้คุมหอนาฬิกาจะหยุดเวลาไม่ให้ใครผ่านไปมหาวิหาร ต้องพังมันก่อน'],['noa','หลายรอบเวลา...? เธอมาจากไหนกันแน่']],
+  post:[['chrono','ทางไปมหาวิหารเปิดแล้ว คราวนี้ฉันจะไปด้วย จะได้ไม่ต้องย้อนเวลามาแก้อีก'],['noa','เศษสุริยะดำอยู่ข้างหน้านี้แล้ว... ทุกคน พร้อมไหม']]},
+ {name:'บทที่ 17 · มหาวิหารสุริยะดำ',bg:'linear-gradient(#000,#3a1000 50%,#8a3000)',
   waves:[['lknight','lpriest','lknight'],['sol']],
   pre:[['sol','ข้าคือ อัสราห์ เศษเสี้ยวของดวงอาทิตย์ที่ถูกขังมาสิบปี'],['sol','สิบปีในความมืดสอนให้ข้ารู้จักความเกลียดชัง บัดนี้ข้าจะเผาทุกสิ่งที่เคยปล่อยให้ข้าถูกขัง!'],['kairo','เจ้าไม่ผิดที่โกรธ แต่การเผาโลกไม่ได้ทำให้สิบปีนั้นหายไปหรอก'],['pharaoh','ข้าหลับมาสามพันปี ยังไม่เคยโกรธใครได้ขนาดนี้เลย'],['mint','งั้นเรามาช่วยให้มันสงบลงกันเถอะ!']],
   phase:[['sol','แสงของข้า... จะไม่มีวันดับอีก! เปลวสุริยะ จงลุกโชน!'],['noa','มันเรียกเปลวไฟมาช่วย! อย่าปล่อยให้มันชาร์จพลังสำเร็จ!']],
@@ -969,7 +1043,7 @@ const P2_INTRO=[
  ['noa','ครั้งนี้ศัตรูไม่ได้มาจากความมืด... แต่มาจากแสงที่มากเกินไป'],
  ['mint','แสงมากเกินไปก็ไหม้ได้นะ เรื่องนี้ข้ารู้ดีที่สุด'],
  ['kairo','ข่าวว่ามีคนแปลกๆ ตื่นขึ้นมาทางใต้ ทั้งฟาโรห์ แวมไพร์ คาวบอย อัศวินถือโล่ แล้วก็เชฟ... ไปตามหาพวกเขากันเถอะ'],
- ['nar','🌄 <b>ปลดล็อกภาค 2!</b> ศัตรูแข็งแกร่งขึ้นมาก · ฮีโร่ใหม่ 5 คนพร้อมให้จ้าง · อาวุธระดับตำนานวางขายแล้ว'],
+ ['nar','🌄 <b>ปลดล็อกภาค 2!</b> ศัตรูแข็งแกร่งขึ้นมาก · ฮีโร่ใหม่ 5 คนพร้อมให้จ้าง · อาวุธระดับตำนานวางขายแล้ว · และทุกบทที่ผ่านในภาค 2 จะปลดล็อกฮีโร่ใหม่อีก 1 คน'],
 ];
 const UPS=[
  {n:'❤️ หัวใจเหล็ก',d:'ฮีโร่ทุกคน HP สูงสุด +10',f:()=>owned().forEach(h=>{h.maxHp+=10;h.hp+=10;})},
@@ -1195,7 +1269,8 @@ async function dmgEnemy(e,base,o={}){
   if(e.boss&&!e.phase2&&e.hp>0&&e.hp<=e.maxHp/2){e.phase2=true;G.pendingPhase=e;}
   if(e.hp<=0){SFX.die();playFx('dissolve',e);e.charged=false;e.stun=false;e.st={};
     if(e.gold){const gg=e.gold*(src&&src.isHero&&HEROES[src.id].farm?2:1);G.gold+=gg;G.stats.goldEarned+=gg;floatTxt(e,`+💰${gg}`+(gg>e.gold?' ฟาร์มแตก!':''),'gold');}
-    say(`${e.name} สลายกลายเป็นแสง ✨`);gain(1);}
+    say(`${e.name} สลายกลายเป็นแสง ✨`);gain(1);
+    if(src&&src.id==='kaira'&&src.hp>0){gain(2);addSt(src,'stealth',1,1,true);floatTxt(src,'🌙 ล่าในเงา! 🏮+2','info');}}
   updateUnit(e);renderTop();
   await sleep(240);return d;
 }
@@ -1301,6 +1376,7 @@ async function runStage(i,retry=false){
   const bonus=60+25*i;G.gold+=bonus;G.stats.goldEarned+=bonus;renderTop();
   await banner(i===STAGES.length-1||i===P1_LAST?'🌅 ชัยชนะ!':`✨ ผ่านบท! +💰${bonus}`);
   await talk(st.post);
+  const nu=UNLOCK_AT[i];if(nu&&!G.roster[nu].owned){const d=HEROES[nu];await banner(`🔓 ปลดล็อก ${d.name}!`);await talk([['nar',`🔓 <b>ปลดล็อกฮีโร่ใหม่: ${d.name}</b> (${ROLES[d.role].n}) จ้างได้ที่ค่ายพักแล้ว`],[nu,d.quote]]);}
   if(i===STAGES.length-1){showEnding(true);return;}
   if(i===P1_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p2=true;G.gold+=200;G.stage=i+1;saveGame();showEnding(false);return;}
   // rest: fighters recover 40%, those resting in camp recover fully
@@ -1360,10 +1436,10 @@ function campTeam(){
 function campRecruit(){
   const list=HERO_ORDER.map(id=>G.roster[id]).filter(h=>!h.owned);
   if(!list.length)return '<div class="sect">🎉 ผู้ร่วมทางทุกคนเข้าทีมแล้ว!</div>';
-  return `<div class="sect">🤝 จ้างผู้ร่วมทางด้วยเหรียญ จ้างแล้วอยู่ด้วยกันตลอดการเดินทาง</div><div class="grid">${list.map(h=>{const d=HEROES[h.id],lock=d.p2&&!G.p2;
+  return `<div class="sect">🤝 จ้างผู้ร่วมทางด้วยเหรียญ จ้างแล้วอยู่ด้วยกันตลอดการเดินทาง</div><div class="grid">${list.map(h=>{const d=HEROES[h.id],lock=heroLocked(d);
    return `<div class="hcard">${sprImg(h.spr,h.pal,64)}<div class="info"><div class="nm">${h.name} ${roleTag(h.role)}</div>
    <div class="st">${d.blurb}<br>${hpLine(h)}<br>สกิลเริ่มต้น: ${d.skills.filter(s=>s.price===0).map(s=>s.n).join(', ')}${passiveLine(d)}<br><i>${ROLES[h.role].d}</i></div>
-   <div class="bt">${lock?'<span class="lockTag">🔒 ปลดล็อกเมื่อจบภาค 1 (บทที่ 7)</span>':`<button class="btn sm gold" data-act="hire" data-id="${h.id}" ${G.gold<d.price?'disabled':''}>จ้าง 💰${d.price}</button>`}</div></div></div>`;}).join('')}</div>`;
+   <div class="bt">${lock?`<span class="lockTag">${lockText(d)}</span>`:`<button class="btn sm gold" data-act="hire" data-id="${h.id}" ${G.gold<d.price?'disabled':''}>จ้าง 💰${d.price}</button>`}</div></div></div>`;}).join('')}</div>`;
 }
 function campSkills(){
   const o=owned();if(!o.find(h=>h.id===G.campHero))G.campHero=o[0].id;
@@ -1484,7 +1560,7 @@ function toTitle(){
 makeStars();
 $('#titleLantern').innerHTML=sprImg('lantern',{},100);
 $('#titleParty').innerHTML=HERO_ORDER.map(k=>sprImg(HEROES[k].spr,HEROES[k].pal,56)).join('');
-$('#howRoles').innerHTML=HERO_ORDER.map(id=>{const d=HEROES[id];return `<li><b>${d.name}</b> ${roleTag(d.role)} ${ROLES[d.role].d}${d.price?` · จ้าง 💰${d.price}`:' · <i>อยู่ในทีมตั้งแต่เริ่ม</i>'}${d.p2?' · 🔒 <b>ปลดล็อกภาค 2</b>':''}${d.passive?`<br>&nbsp;&nbsp;${d.passive.name}: ${d.passive.d}`:''}</li>`;}).join('');
+$('#howRoles').innerHTML=HERO_ORDER.map(id=>{const d=HEROES[id];return `<li><b>${d.name}</b> ${roleTag(d.role)} ${ROLES[d.role].d}${d.price?` · จ้าง 💰${d.price}`:' · <i>อยู่ในทีมตั้งแต่เริ่ม</i>'}${d.p2?' · 🔒 <b>ปลดล็อกภาค 2</b>':''}${d.unlockAt!=null?` · 🔒 <b>ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()}</b>`:''}${d.passive?`<br>&nbsp;&nbsp;${d.passive.name}: ${d.passive.d}`:''}</li>`;}).join('');
 G={heroes:[],enemies:[],combo:{}};toTitle();
 </script>
 </body>
