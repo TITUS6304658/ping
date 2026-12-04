@@ -776,17 +776,17 @@ const EN={
     ai:e=>wpick([[5,()=>I.venom(e.atk*.8,3+Math.floor(G.stage/3),'หางพิษ')],[4,()=>I.atk(e.atk,'ก้ามหนีบ')],[1,()=>I.def(10,'มุดทราย')]])},
   mummy:{name:'มัมมี่คลั่ง',spr:'mummy',pal:{w:'#d8cfa8',l:'#9a8f6a',R:'#3aff8a'},hp:40,atk:7,gold:20,
     ai:e=>[()=>I.atk(e.atk,'ตะปบ'),()=>I.multi(e.atk*.55,3,'ผ้าพันรัด'),()=>I.def(14,'พันผ้าหนา')][e.turn%3]()},
-  anubis:{name:'อนูบิส ผู้คุมสุสาน',spr:'anubis',pal:{d:'#1a1a2a',R:'#ffd34e',y:'#e0b040',b:'#2f5fbf',w:'#f0ead8'},hp:560,atk:17,big:true,gold:130,nova:40,novaName:'ตาชั่งวิญญาณ',
+  anubis:{name:'อนูบิส ผู้คุมสุสาน',spr:'anubis',pal:{d:'#1a1a2a',R:'#ffd34e',y:'#e0b040',b:'#2f5fbf',w:'#f0ead8'},hp:470,atk:16,big:true,gold:130,nova:36,novaName:'ตาชั่งวิญญาณ',
     ai:e=>[()=>I.atk(e.atk*1.2,'คทาพิพากษา'),()=>I.venom(e.atk*.7,8,'คำสาปสุสาน'),()=>I.def(30,'ผนึกทราย'),()=>I.aoe(e.atk*.6,'พายุทราย'),()=>I.charge('ชั่งน้ำหนักหัวใจ')][e.turn%5]()},
   bloodbat:{name:'ค้างคาวโลหิต',spr:'bat',pal:{d:'#5a1020',R:'#ffde59'},hp:22,atk:6,gold:14,
     ai:e=>wpick([[5,()=>I.leech(e.atk,'ดูดเลือด')],[5,()=>I.multi(e.atk*.6,2,'โฉบฉก')]])},
   bloodknight:{name:'อัศวินโลหิต',spr:'knight',pal:{d:'#3a0a14',l:'#8a2030',R:'#ffde59'},hp:50,atk:9,gold:26,
     ai:e=>[()=>I.atk(e.atk,'ฟันดาบ'),()=>I.leech(e.atk*.8,'ดาบดูดเลือด'),()=>I.def(16,'ยกโล่'),()=>I.atk(e.atk*1.5,'ฟันหนัก')][e.turn%4]()},
-  gargoyle:{name:'การ์กอยล์โลหิต',spr:'golem',pal:{d:'#4a3a44',l:'#a08890',R:'#ff2040'},hp:620,atk:18,big:true,gold:140,nova:42,novaName:'ปีกหินถล่ม',
+  gargoyle:{name:'การ์กอยล์โลหิต',spr:'golem',pal:{d:'#4a3a44',l:'#a08890',R:'#ff2040'},hp:520,atk:17,big:true,gold:140,nova:38,novaName:'ปีกหินถล่ม',
     ai:e=>[()=>I.atk(e.atk*1.1,'กรงเล็บหิน'),()=>I.leech(e.atk*.9,'ดูดเลือด'),()=>I.def(32,'กลายเป็นหิน'),()=>I.aoe(e.atk*.65,'กรีดร้อง'),()=>I.charge('กางปีกหิน')][e.turn%5]()},
   outlaw:{name:'โจรทรายแดง',spr:'jack',pal:{g:'#3a2a1a',o:'#6a4a3a',r:'#2a2a2a',d:'#c0c0d0',b:'#2a2a3a',s:'#d8a070'},hp:34,atk:8,gold:22,
     ai:e=>wpick([[5,()=>I.multi(e.atk*.6,2,'ยิงสองนัด')],[4,()=>I.atk(e.atk*1.1,'ยิงเล็ง')],[1,()=>I.def(12,'หลบหลังถัง')]])},
-  bigjoe:{name:'บิ๊กโจ ราชาโจรทราย',spr:'jack',pal:{g:'#5a1a1a',o:'#8a2a2a',r:'#ffd34e',d:'#ffd34e',b:'#2a1a1a',s:'#d8a070'},hp:650,atk:18,big:true,gold:150,nova:44,novaName:'รัวหมดแม็ก',
+  bigjoe:{name:'บิ๊กโจ ราชาโจรทราย',spr:'jack',pal:{g:'#5a1a1a',o:'#8a2a2a',r:'#ffd34e',d:'#ffd34e',b:'#2a1a1a',s:'#d8a070'},hp:560,atk:17,big:true,gold:150,nova:40,novaName:'รัวหมดแม็ก',
     ai:e=>[()=>I.multi(e.atk*.55,3,'ปืนกลแสง'),()=>I.atk(e.atk*1.3,'ลูกซองระเบิด'),()=>I.def(30,'โล่เหล็กรถไฟ'),()=>I.aoe(e.atk*.6,'ระเบิดไดนาไมต์'),()=>I.charge('บรรจุกระสุนแสง')][e.turn%5]()},
   lknight:{name:'อัศวินแสงคลั่ง',spr:'knight',pal:{d:'#c8c0a0',l:'#fff3c4',R:'#ff8a2c'},hp:48,atk:9,gold:28,
     ai:e=>[()=>I.atk(e.atk,'ดาบแสง'),()=>I.def(18,'โล่แสง'),()=>I.atk(e.atk*1.5,'ฟันพิพากษา'),()=>I.aoe(e.atk*.5,'แสงแผดเผา')][e.turn%4]()},
@@ -794,9 +794,9 @@ const EN={
     ai:e=>{const hurt=G.enemies.find(o=>o!==e&&o.hp>0&&o.hp<o.maxHp*.7);
       if(hurt&&Math.random()<.55)return I.heal(30,'แสงสมาน');
       return wpick([[5,()=>I.atk(e.atk,'ลำแสงร้อน')],[4,()=>I.aoe(e.atk*.6,'บทสวดแผดเผา')]]);}},
-  flare:{name:'เปลวสุริยะดำ',spr:'ghost',pal:{l:'#ff8a2c',R:'#2a0800'},hp:90,atk:16,gold:0,boss2:true,
+  flare:{name:'เปลวสุริยะดำ',spr:'ghost',pal:{l:'#ff8a2c',R:'#2a0800'},hp:80,atk:14,gold:0,boss2:true,
     ai:e=>wpick([[6,()=>I.atk(e.atk,'เปลวไฟ')],[4,()=>I.aoe(e.atk*.5,'ระเบิดเปลว')]])},
-  sol:{name:'อัสราห์ สุริยะดำ',spr:'sol',pal:{d:'#1a0a10',R:'#ff8a2c',y:'#ffd34e',w:'#fff3c4'},hp:1100,atk:20,big:true,boss:'sol',gold:0,nova:48,novaName:'สุริยคราสแผดเผา',summon:'flare',phaseAtk:4,phaseSay:'อัสราห์ลุกโชนเป็นร่างที่สอง! เปลวสุริยะดำปรากฏตัว!',
+  sol:{name:'อัสราห์ สุริยะดำ',spr:'sol',pal:{d:'#1a0a10',R:'#ff8a2c',y:'#ffd34e',w:'#fff3c4'},hp:900,atk:19,big:true,boss:'sol',gold:0,nova:44,novaName:'สุริยคราสแผดเผา',summon:'flare',phaseAtk:4,phaseSay:'อัสราห์ลุกโชนเป็นร่างที่สอง! เปลวสุริยะดำปรากฏตัว!',
     ai:e=>e.phase2
       ?[()=>I.multi(e.atk*.6,3,'ลูกไฟสามสาย'),()=>I.aoe(e.atk*.75,'เปลวสุริยะ'),()=>I.venom(e.atk*.8,10,'แสงกัดกร่อน'),()=>I.drain(e.atk,'กลืนแสงตะเกียง'),()=>I.charge('สุริยคราส')][e.turn%5]()
       :[()=>I.atk(e.atk*1.2,'ลำแสงร้อน'),()=>I.aoe(e.atk*.65,'คลื่นความร้อน'),()=>I.venom(e.atk*.7,8,'แสงกัดกร่อน'),()=>I.def(40,'โคโรนา'),()=>I.charge('สุริยคราส')][e.turn%5]()},
@@ -1029,7 +1029,7 @@ function gain(n){G.light=Math.max(0,Math.min(G.maxLight,G.light+n));renderTop();
 function spawn(keys){fxClearAll();$('#enemies').innerHTML='';G.enemies=[];keys.forEach(k=>addEnemy(k));}
 function addEnemy(k){
   const d=EN[k],s=G.stage,boss=!!d.big||d.boss2,ps=1+(G.heroes.length-3)*.18;
-  const p2=s>P1_LAST,hp=Math.round((boss?d.hp:d.hp*(1+.15*s)*(p2?1.25:1))*ps),atk=boss?d.atk:d.atk+Math.floor(s*.7)+(p2?2:0);
+  const p2=s>P1_LAST,hp=Math.round((boss?d.hp:d.hp*(1+.15*s)*(p2?1.12:1))*ps),atk=boss?d.atk:d.atk+Math.floor(s*.7)+(p2?1:0);
   const dup=G.enemies.filter(e=>e.key===k).length;
   const e={key:k,name:d.name+(dup?' '+String.fromCharCode(65+dup):''),spr:d.spr,pal:d.pal,big:d.big,boss:d.boss,nova:d.nova,novaName:d.novaName,gold:d.gold,
     hp,maxHp:hp,atk,block:0,st:{},stun:false,charged:false,turn:boss?0:Math.floor(Math.random()*2),intent:null};
@@ -1188,7 +1188,7 @@ async function enemyAct(e){
     case'def':say(`${e.name} ${lbl}`);await fx(e,'holyfx');break;
     case'heal':{const t=G.enemies.filter(x=>x.hp>0).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];say(`${e.name} ใช้ ${lbl} รักษา${t.name}`);SFX.heal();const b=t.hp;t.hp=Math.min(t.maxHp,t.hp+i.n);fx(t,'healfx');playFx('heal',t);floatTxt(t,`+${t.hp-b}`,'heal');updateUnit(t);break;}
     case'drain':{const t=pickHero();say(`${e.name} ใช้ ${lbl}! แสงตะเกียงลดลง 2`);await anim(e,'lunge',220);playFx('soulDrain',t,{life:1.2});await dmgHero(t,i.dmg,e,{single:1});gain(-2);break;}
-    case'venom':{const t=pickHero();say(`${e.name} ใช้ ${lbl} ใส่${t.name} (ติดพิษ!)`);await anim(e,'lunge',220);playFx('claw',t,{flip:true,dx:26,palette:FXPAL.poison});await dmgHero(t,i.dmg,e,{single:1});if(t.hp>0&&!(e.st.blind)){addSt(t,'poison',i.p,3);}break;}
+    case'venom':{const t=pickHero();say(`${e.name} ใช้ ${lbl} ใส่${t.name} (ติดพิษ!)`);await anim(e,'lunge',220);playFx('claw',t,{flip:true,dx:26,palette:FXPAL.poison});await dmgHero(t,i.dmg,e,{single:1});if(t.hp>0){const c=t.st.poison;t.st.poison={v:Math.max(i.p,c?c.v:0),r:3};floatTxt(t,'☠️ ติดพิษ','info');updateUnit(t);}break;}
     case'leech':{const t=pickHero();say(`${e.name} ใช้ ${lbl} ใส่${t.name}`);await anim(e,'lunge',220);playFx('soulDrain',t,{life:1,palette:FXPAL.blood});const d=await dmgHero(t,i.dmg,e,{single:1});if(d>0&&e.hp>0){const b=e.hp;e.hp=Math.min(e.maxHp,e.hp+d);floatTxt(e,`+${e.hp-b}`,'heal');}break;}
     case'charge':say(`⚡ ${e.name} ${lbl}... รอบหน้าจะปล่อยท่าใหญ่!`);SFX.charge();e.charged=true;await fx(e,'firefx');break;
   }
