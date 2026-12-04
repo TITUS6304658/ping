@@ -114,6 +114,11 @@ img.spr{image-rendering:pixelated;display:block}
 .unit.acted{opacity:.6}
 .unit.dead{opacity:.25;filter:grayscale(1)}
 .enemy.dead{opacity:0;pointer-events:none}
+.unit.form{opacity:1;filter:none}
+.unit.form .spr{animation:formBob 1.2s ease-in-out infinite}
+@keyframes formBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.lockTag{font-size:12px;color:#ffb070}
+.wcur{font-size:13px;color:var(--gold)}
 .unit.stealth .spr{opacity:.3}
 .unit.targetable{cursor:pointer;border-color:var(--red);animation:tg .7s infinite}
 .hero.targetable{border-color:var(--green)}
@@ -203,7 +208,7 @@ img.spr{image-rendering:pixelated;display:block}
  <div id="title" class="screen show">
   <div id="titleLantern" class="lantern"></div>
   <h1>ผู้พิทักษ์ตะเกียง<br><span style="font-size:.6em">ราตรีไม่สิ้นสุด</span></h1>
-  <h2>RPG เทิร์นเบส · ฮีโร่ 10 บทบาท 50 สกิล · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
+  <h2>RPG เทิร์นเบส 2 ภาค 13 บท · ฮีโร่ 15 คน 75 สกิล · ระบบอาวุธ · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
   <div class="party" id="titleParty"></div>
   <div class="row">
    <button class="btn gold" id="btnStart">▶ เริ่มการเดินทางใหม่</button>
@@ -236,6 +241,9 @@ img.spr{image-rendering:pixelated;display:block}
      <br>• <b>สกิล &amp; ฝึก</b> เรียนสกิลใหม่ อัปเกรดสกิลได้ถึง ★★★ และฝึกเพิ่ม HP/ATK
      <br>• <b>ร้านค้า</b> ขายยาฟื้นฟู กองไฟ และน้ำมันตะเกียง</li>
     <li>หลังจบแต่ละบทจะได้เลือก <b>พรแห่งแสง</b> 1 จาก 3 อย่าง</li>
+    <li>⚔️ <b>อาวุธ</b>: ซื้อที่แท็บ ⚔️ อาวุธ ในค่ายพัก แล้วสวมให้ฮีโร่คนละ 1 ชิ้น เพิ่ม ATK, HP, คริติคอล, ดูดเลือด, แสงตอนเริ่มบท หรือลดดาเมจที่โดน ยิ่งไปไกล ยิ่งมีอาวุธระดับสูงขาย</li>
+    <li>🌄 <b>ภาค 2</b>: จบ 7 บทแรกแล้วจะปลดล็อกภาค 2 อีก 6 บท ศัตรูแข็งแกร่งขึ้นมาก มีพิษที่ลด HP ฮีโร่ทุกรอบ ปลดล็อกฮีโร่ใหม่ 5 คน (ฟาโรห์ แวมไพร์ คาวบอย ผู้กล้าโล่ เชฟ) และอาวุธระดับตำนาน</li>
+    <li>⚱️ <b>พาสซีฟคืนชีพ</b>: ฟาโรห์ล้มแล้วจะกลายเป็นโลงศพ 1 รอบ ส่วนแวมไพร์จะกลายเป็นค้างคาว 2 รอบ จากนั้นฟื้นคืนชีพพร้อม HP ครึ่งหนึ่ง (ใช้ได้ครั้งละ 1 ครั้งต่อคลื่น)</li>
     <li>💾 <b>เซฟ</b>: เกมเซฟอัตโนมัติทุกครั้งที่ถึงค่ายพัก และกดปุ่ม 💾 ที่ค่ายเพื่อเซฟเองได้อีก 3 ช่อง ส่วน <b>รหัสเซฟ</b> ใช้คัดลอกเก็บไว้หรือย้ายไปเล่นต่อที่เครื่องอื่นได้ (โหลดได้ที่หน้าแรก)</li>
    </ul>
   </div>
@@ -267,6 +275,7 @@ img.spr{image-rendering:pixelated;display:block}
    <button class="btn" data-tab="team">👥 ทีม</button>
    <button class="btn" data-tab="recruit">🤝 จ้างฮีโร่</button>
    <button class="btn" data-tab="skills">📜 สกิล &amp; ฝึก</button>
+   <button class="btn" data-tab="weapons">⚔️ อาวุธ</button>
    <button class="btn" data-tab="shop">🛒 ร้านค้า</button>
   </div>
   <div id="campBody"></div>
@@ -300,7 +309,7 @@ img.spr{image-rendering:pixelated;display:block}
 <div id="saveui" class="overlay"><div id="saveBox"></div></div>
 <div id="upgrade" class="overlay"><h2>✨ เลือกพรแห่งแสง</h2><div class="small">ตะเกียงดูดแสงที่ศัตรูเคยกลืนไว้กลับคืนมา เลือกรับพลังได้ 1 อย่าง</div><div class="ups" id="ups"></div></div>
 <div id="gameover" class="overlay"><h2>🕯️ ตะเกียงดับลงแล้ว...</h2><p>แต่ตราบใดที่ยังมีคนจุดมันขึ้นใหม่ แสงก็ไม่มีวันหายไปจริงๆ</p><div class="row"><button class="btn gold" id="btnRetry">สู้บทนี้อีกครั้ง</button><button class="btn" id="btnRetryCamp">กลับค่าย (ปรับทีม/อัปสกิล)</button><button class="btn" id="btnToTitle">หน้าแรก</button></div></div>
-<div id="ending" class="overlay"><h2>🌅 รุ่งอรุณแรกในรอบสิบปี</h2><div id="endStats"></div><div class="party" id="endParty"></div><p class="small">ขอบคุณที่เล่น “ผู้พิทักษ์ตะเกียง: ราตรีไม่สิ้นสุด”</p><p class="small">เอฟเฟกต์ภาพ: <a href="https://github.com/patch-gg/pixelfx">pixelfx</a> โดย Patch &amp; Hugo Duprez (MIT License)</p><button class="btn gold" id="btnAgain">เล่นอีกครั้ง</button></div>
+<div id="ending" class="overlay"><h2 id="endTitle">🌅 รุ่งอรุณแรกในรอบสิบปี</h2><p id="endNote" style="color:var(--gold)"></p><div id="endStats"></div><div class="party" id="endParty"></div><p class="small">ขอบคุณที่เล่น “ผู้พิทักษ์ตะเกียง: ราตรีไม่สิ้นสุด”</p><p class="small">เอฟเฟกต์ภาพ: <a href="https://github.com/patch-gg/pixelfx">pixelfx</a> โดย Patch &amp; Hugo Duprez (MIT License)</p><div class="row"><button class="btn gold" id="btnPhase2">▶ ไปต่อภาค 2</button><button class="btn" id="btnAgain">กลับหน้าแรก</button></div></div>
 
 <script src="pixelfx.js"></script>
 <script>
@@ -343,6 +352,7 @@ const SFX={
   win:()=>[523,659,784,1046].forEach((f,i)=>beep(f,.18,'square',.05,0,i*.12)),
   lose:()=>[392,330,262,196].forEach((f,i)=>beep(f,.25,'triangle',.06,0,i*.18)),
   type:()=>beep(900+Math.random()*200,.015,'square',.012),
+  gun:()=>{beep(1400,.03,'square',.06,-1200);beep(90,.12,'sawtooth',.05,-40,.02)},
 };
 
 // ============== SPRITES ==============
@@ -358,6 +368,16 @@ morg:["............kk..","...kkkkkk..kRRk.","..kddddddk.kRRk.","..kdwwwwdk..kk..
 pip:["................","................","....kkkkkk......","...kooooook.....","..kaaykaayk.....","..kakkakkak.....","...kssssssk.....","...kssmssk......","..kkoooookk.....",".koobbbbbook....",".kookbbbbkook.f.","..kkkbbbbkkk.kGk","....kbbbbk...kGk","....kgk.kgk..kkk","....kkk.kkk....."],
 haru:["................","....kkkkkk......","...kwwwwwwk.....","..kwwwwwwwwk....","..kwksssskk..k..","...ksesesk..kck.","...kssssskkkck..","....kssmk.kck...","...kbbbbbkkk....","..kbbbwbbbbk....","..ksbbwbbbsk....","...kbbwbbbk.....","...kbbbbbbk.....","....kbk.kbk.....","....kgk.kgk.....","....kkk.kkk....."],
 ren:["................","....kkkkkk...k..","...kGGGGGGk..kg.","..kGGGGGGGGk.k.g","..kGksssskGk.k.g","..kGkseseskk.k.g","...kkssssskkkc.g","....kssmsk..k.g.","...kGGooGGk.k.g.","..kGGGooGGGkkg..","..ksGGGGGGsk.g..","...kGGGGGGk.....","...kGgGGgGk.....","....kgk.kgk.....","....kkk.kkk....."],
+pharaoh:["....kkkkkkkk....","...kybybybybk...","..kybyyyyyybyk..","..kbykssssskybk.","..kybkseseskybk.","..kbykssssskbyk.","..kybkksmskkybk.","...kyyyyyyyyk.y.","..ksyybyybyysky.","..kskwwwwwwkskg.","...kkwwywwwwkkg.","....kwwywwwwk.g.","....kwwwwwwwk.g.","....kssk.kssk.g.","....kyyk.kyyk...","....kkkk.kkkk..."],
+coffin:["......kkkk......",".....kyyyyk.....","....kybyybyk....","....kyssssyk....","....kyseesyk....","....kyssssyk....","....kbyyyybk....","....kybyybyk....","....kyyyyyyk....","....kbyyyybk....","....kybyybyk....","....kyyyyyyk....",".....kbyybk.....","......kkkk......"],
+vamp:["................",".....kkkkkk.....","....kddddddk....","...kddddddddk...","...kdksssskdk...","...kdksRsRskk...","...kddkswsskdk..","..kRRkksssskRRk.",".kRRkddddddkRRk.",".kRkdddRRdddkRk.","kRRkddddddddkRRk","kRk.kddddddk.kRk","kk..kddddddk..kk","....kdddkddk....","....kkkk.kkk...."],
+jack:["................",".....kkkkkk.....","....kggggggk....","..kkggggggggkk..",".kggggggggggggk.","..kkksssssskkk..","....ksesesk.....","....kssmssk.....","...kkrrrrrrkk...","..kookkrrkkook..",".kdkoooooooookdk",".kdksoooooooskdk","...kkbbbbbbkk...","....kbbk.kbbk...","....kggk.kggk...","....kkkk.kkkk..."],
+aegis:[".....kkkkk......","....kcccyck.....","....kcssssck....","....ksesesck....","....kssssssk....",".kkk.kkkkkk.....","kyyyyk.kccck.k..","kybbykkcccccckw.","kbyybkkcccccckw.","kybbyk.kcccckkw.","kyyyyk.kcccckky.",".kkkk..kcccck...",".......kcckcck..",".......kck.kck..","......kkkk.kkkk."],
+chef:["....kkkkkk......","...kwwwwwwk.....","...kwwwwwwk.....","....kwwwwk......","...kkkkkkkk.....","...kssssssk.....","...ksesessk.....","...kssmmssk.....","..kkkwwwwkkk..g.",".kwwwwwrwwwwk.g.",".kswwwwwwwwskkk.",".kwwwwwrwwwwk...","..kwwwwwwwwk....","...kgk..kgk.....","...kkk..kkk....."],
+scorp:["................","..........kk....",".........kyyk...","..........kyk...","...........kyk..","..kk.......kyk..",".kyyk..kkkkyk...","kyRyykkyyyyyk...",".kyykyyyyyyyyk..","..kkkyyyyyyyyyk.","....kykykykykk..","...k.k.k.k.k...."],
+mummy:["................",".....kkkkkk.....","....kwwlwwwk....","....kwRwwRwk....","....kwwwlwwk....","...kkwlwwwwkk...","..kwwkwwlwwkwwk.",".kwlwkwwwwlkwlwk",".kwwk.kwlwwk.kk.","..kk..kwwwwk....","......kwlkwk....",".....kwwk.kwk...",".....kkk..kkk..."],
+anubis:["..k.......k.....",".kdk.....kdk....",".kddk...kddk....","..kddkkkddk.....","..kdddddddk.....","..kdRdddRdk..y..","..kddddddddkky..","...kdddddkk..y..","..kyyyyyyyk..y..",".kdkbybybkdk.y..",".kdkyyyyykdkky..","..k.kwwwwk.k.y..","....kwwwwk...y..","....kdkkdk...y..","...kkk..kkk....."],
+sol:["y......y......y.",".y....kkk....y..","..y.kkdddkk.y...","...kdddddddk....","..kdddRRRdddk...","..kddRRwRRddk...","yykddRwkwRddkyy.","..kddRRwRRddk...","..kdddRRRdddk...","...kdddddddk....","..y.kkdddkk.y...",".y....kkk....y..","y......y......y."],
 slime:["................","................","................","................","......kkkk......","....kkllddkk....","...klldddddkk...","..klddddddddddk.","..kdRRdddddRRdk.",".kddRkddddddRkdk",".kdddddddddddddk",".kddddddkkkddddk",".kdddddddddddddk","..kkkkkkkkkkkkk."],
 wolf:["................","................","..kk............",".kdlk.......kk..",".kdddkkkkkkkdk..","kRddddddddddddk.","kdddddddllddddk.",".kwkkddddlldddk.","..kkkdddddddddk.","....kddddddddk..","....kdkkkkkkdk..","....kdk....kdk..","....kdk....kdk..","....kkk....kkk.."],
 ghost:["................",".....kkkkkk.....","....kllllllk....","...klllllllk....","...klRllRlllk...","...klRllRlllk...","...kllllllllk...","...klllkkllllk..","..kllllllllllk..","..klllllllllk...","..kllllllllllk..","...kllllllllk...","...klk.klk.lk...","....k...k..k...."],
@@ -390,6 +410,8 @@ const ROLES={
   debuffer:{n:'ดีบัฟเฟอร์',c:'#b06bff',d:'สาปให้ศัตรูอ่อนแรง เปราะ และติดพิษ'},
   support:{n:'ซัพพอร์ต',c:'#4fd8d8',d:'สร้างเกราะ ปาระเบิดควันให้ศัตรูตีพลาด และทำลายโล่ศัตรู'},
   hybrid:{n:'อเนกประสงค์',c:'#e8e8ff',d:'ทั้งตี ทั้งฮีล ทั้งสวนกลับ เข้าได้กับทุกทีม'},
+  fightank:{n:'ไฟท์เตอร์แทงค์',c:'#f2c14e',d:'ถึกพอจะยืนแนวหน้า และตีแรงพอจะเป็นตัวหลัก'},
+  vampmage:{n:'เมจดูดเลือด',c:'#ff5a7a',d:'เวทมืดที่ดูดเลือดศัตรูมาฟื้นตัวเอง อยู่รอดได้นานแม้ไม่มีฮีลเลอร์'},
   carry:{n:'แครี่ (นักยิง)',c:'#ffa94d',d:'ยิงไกลแรงที่สุดในทีม ติดคริบ่อย เลือดบาง ต้องมีคนคอยคุ้มกัน'},
 };
 const roleTag=r=>`<span class="role" style="background:${ROLES[r].c}">${ROLES[r].n}</span>`;
@@ -403,6 +425,7 @@ const FXPAL={
   gold:['#3a2000','#8a5a00','#e0a020','#ffd34e','#fff2a0','#ffffff'],
   poison:['#0a1a08','#1e4a14','#3a8a20','#6ad03a','#b0ff70','#eaffd0'],
   blood:['#200008','#5a0018','#a01030','#ff3355','#ff9aa8','#ffffff'],
+  sand:['#1a1208','#5a4020','#a07a3a','#d8b060','#f0dca0','#fff8e0'],
 };
 function fxResize(){
   if(!FX.on)return;const c=$('#fxc');FX.S=innerWidth<=620?1.625:2;
@@ -447,6 +470,7 @@ function fxSync(u){
     fxStatus(u,'rage',!!s.atkUp,'rage');
     fxStatus(u,'bar',u.barrier>0,'forceField');
     fxStatus(u,'regen',!!s.regen,'halo');
+    fxStatus(u,'poison',!!s.poison,'poisoned');
   }else{
     fxStatus(u,'stun',u.stun,'stunned');
     fxStatus(u,'burn',!!s.burn,'burning');
@@ -485,7 +509,38 @@ async function fxProjectile(from,to,name='fireball',pal,ms=320){
 if(FX.on){fxResize();addEventListener('resize',fxResize);requestAnimationFrame(fxLoop);}
 
 // ============== COMBAT HELPERS used by skills ==============
-const atkOf=h=>h.atk*(1+(h.st.atkUp?h.st.atkUp.v:0));
+const WEAPONS={
+ w_dagger:{n:'มีดสั้นเหล็กกล้า',ico:'🗡️',p:80,atk:1,crit:.05,tier:1},
+ w_sword:{n:'ดาบยาวทหาร',ico:'⚔️',p:110,atk:2,tier:1},
+ w_oak:{n:'โล่ไม้โอ๊ก',ico:'🛡️',p:90,hp:15,def:.05,tier:1},
+ w_candle:{n:'คทาเทียนไข',ico:'🕯️',p:100,atk:1,light:1,tier:1},
+ w_yew:{n:'ธนูไม้ยู',ico:'🏹',p:120,atk:1,crit:.08,tier:1},
+ w_axe:{n:'ขวานผลึก',ico:'🪓',p:220,atk:4,tier:2},
+ w_fang:{n:'เขี้ยวหมาป่าเงา',ico:'🦷',p:200,atk:2,steal:.12,tier:2},
+ w_mail:{n:'เกราะอัศวินเงา',ico:'🥋',p:210,hp:30,def:.08,tier:2},
+ w_lute:{n:'พิณสายลม',ico:'🪕',p:230,atk:1,light:1,crit:.05,tier:2},
+ w_bell:{n:'ระฆังสงบ',ico:'🔔',p:240,hp:20,light:1,tier:2},
+ w_ra:{n:'คทาดวงตาแห่งรา',ico:'☀️',p:420,atk:5,light:2,tier:3},
+ w_scythe:{n:'เคียวโลหิต',ico:'🩸',p:400,atk:5,steal:.2,tier:3},
+ w_colt:{n:'ปืนพกสีทอง',ico:'🔫',p:380,atk:4,crit:.15,tier:3},
+ w_aegis:{n:'โล่อีจิส',ico:'🔰',p:450,hp:60,def:.15,tier:3},
+ w_dawn:{n:'ดาบรุ่งอรุณ',ico:'🌅',p:520,atk:7,crit:.08,hp:20,tier:3},
+};
+const WTIER={1:'ธรรมดา',2:'หายาก',3:'ตำนาน'},WTIERC={1:'#c8c0d8',2:'#7fd0ff',3:'#ffd34e'};
+const wOf=h=>(h&&h.wpn&&WEAPONS[h.wpn])||{};
+function wDesc(w){const a=[];if(w.atk)a.push(`ATK +${w.atk}`);if(w.hp)a.push(`HP +${w.hp}`);if(w.crit)a.push(`คริ +${pct(w.crit)}`);if(w.steal)a.push(`ดูดเลือด ${pct(w.steal)}`);if(w.light)a.push(`แสงตอนเริ่มบท +${w.light}`);if(w.def)a.push(`รับดาเมจ -${pct(w.def)}`);return a.join(' · ');}
+const atkOf=h=>(h.atk+(h.isHero?wOf(h).atk||0:0))*(1+(h.st.atkUp?h.st.atkUp.v:0));
+// mummies rise from the sand and claw at enemies (first one at the chosen target)
+async function mummies(h,t,n,mult){
+  await anim(h,'lunge',200);
+  for(let i=0;i<n;i++){const live=liveE();if(!live.length)break;const x=(t&&t.hp>0&&i<2)?t:pick(live);
+    playFx('summon',x,{palette:FXPAL.sand});SFX.dark();await sleep(FX.on?260:60);playFx('claw',x,{dx:-20,palette:FXPAL.sand});await dmgEnemy(x,atkOf(h)*mult,{src:h});}
+}
+async function gunShot(h,t,mult,o={}){
+  SFX.gun();anim(h,'lunge',120);playFx('hitSpark',t,{dx:-10,dy:-14});playFx('zap',t,{palette:FXPAL.gold});
+  return dmgEnemy(t,atkOf(h)*mult,{src:h,...o});
+}
+function cleanse(x){if(x.st.poison){delete x.st.poison;floatTxt(x,'✨ ล้างพิษ','info');updateUnit(x);}}
 const liveE=()=>G.enemies.filter(e=>e.hp>0);
 const liveH=()=>G.heroes.filter(h=>h.hp>0);
 function shake(){$('#field').classList.add('shake');setTimeout(()=>$('#field').classList.remove('shake'),380);}
@@ -505,7 +560,7 @@ async function aoeE(h,mult,o={}){
   for(const e of liveE()){if(o.fx)playFx(o.fx,e,o.fxo||{});dmgEnemy(e,atkOf(h)*mult,{noCombo:1,src:h,...o});if(o.each)o.each(e);}
   await sleep(560);G.enemies.forEach(updateUnit);
 }
-const ST_LABEL={atkUp:'⚔️↑ พลังโจมตี',defUp:'🛡️↑ ป้องกัน',weak:'🥀 อ่อนแรง',vuln:'💔 เปราะ',poison:'☠️ พิษ',burn:'🔥 ติดไฟ',regen:'🌿 ฟื้นฟู',blind:'🌫️ ตาพร่า',stealth:'👻 ล่องหน',taunt:'🎯 ยั่วยุ',counter:'🔁 สวนกลับ'};
+const ST_LABEL={absorb:'🌀 ดูดกลืน',atkUp:'⚔️↑ พลังโจมตี',defUp:'🛡️↑ ป้องกัน',weak:'🥀 อ่อนแรง',vuln:'💔 เปราะ',poison:'☠️ พิษ',burn:'🔥 ติดไฟ',regen:'🌿 ฟื้นฟู',blind:'🌫️ ตาพร่า',stealth:'👻 ล่องหน',taunt:'🎯 ยั่วยุ',counter:'🔁 สวนกลับ'};
 function addSt(u,k,v,r,quiet){
   if(!u||u.hp<=0)return;const c=u.st[k];
   u.st[k]=k==='poison'?{v:(c?c.v:0)+v,r:Math.max(r,c?c.r:0)}:{v:Math.max(v,c?c.v:0),r:Math.max(r,c?c.r:0)};
@@ -550,7 +605,7 @@ const HEROES={
    {id:'n2',n:'ฟื้นฟู',c:2,t:'ally',price:0,d:(h,l)=>`ฮีลเพื่อน ${L3(l,[24,32,40])} HP`,run:async(h,t,l)=>{await anim(h,'lunge',150);await healHero(t,L3(l,[24,32,40]));}},
    {id:'n3',n:'ดอกไม้ฟื้นใจ',c:2,t:'none',price:70,d:(h,l)=>`ทั้งทีมฟื้น ${L3(l,[5,7,9])} HP ทุกรอบ นาน 3 รอบ`,run:async(h,t,l)=>{SFX.heal();liveH().forEach(x=>{playFx('bloom',x);addSt(x,'regen',L3(l,[5,7,9]),3,true);floatTxt(x,'🌿','info');});await sleep(500);}},
    {id:'n4',n:'ม่านแสง',c:3,t:'none',price:90,d:(h,l)=>`เกราะทั้งทีม ${L3(l,[10,14,18])}`,run:async(h,t,l)=>{SFX.shield();liveH().forEach(x=>addBarrier(x,L3(l,[10,14,18])));await sleep(400);}},
-   {id:'n5',n:'พรรุ่งอรุณ',c:4,t:'none',price:100,d:(h,l)=>`ฮีลทั้งทีม ${L3(l,[14,18,24])} + ชุบชีวิตคนที่ล้ม (${L3(l,[25,35,50])}%)`,run:async(h,t,l)=>{say('แสงรุ่งอรุณโอบกอดทุกคน!');SFX.heal();for(const x of G.heroes){if(x.hp<=0){x.hp=Math.round(x.maxHp*L3(l,[.25,.35,.5]));x.st={};updateUnit(x);playFx('resurrection',x);floatTxt(x,'✨ ฟื้นคืนชีพ!','info');}else{playFx('heal',x);healHero(x,L3(l,[14,18,24]),true);}}await sleep(600);}},
+   {id:'n5',n:'พรรุ่งอรุณ',c:4,t:'none',price:100,d:(h,l)=>`ฮีลทั้งทีม ${L3(l,[14,18,24])} + ชุบชีวิตคนที่ล้ม (${L3(l,[25,35,50])}%)`,run:async(h,t,l)=>{say('แสงรุ่งอรุณโอบกอดทุกคน!');SFX.heal();for(const x of G.heroes){if(x.hp<=0){reviveHero(x,Math.round(x.maxHp*L3(l,[.25,.35,.5])));}else{playFx('heal',x);healHero(x,L3(l,[14,18,24]),true);}}await sleep(600);}},
  ]},
  barak:{name:'บารัค',role:'fighter',spr:'barak',pal:{o:'#7a4a2a',r:'#d83030'},hp:64,atk:8,price:140,
   blurb:'นักสู้รับจ้างร่างยักษ์ ถือขวานใหญ่ ใจดีกว่าหน้าตา',
@@ -580,7 +635,7 @@ const HEROES={
    {id:'l2',n:'เพลงกล้าหาญ',c:2,t:'none',price:0,d:(h,l)=>`ทั้งทีม ATK +${L3(l,[25,35,45])}% นาน 2 รอบ`,run:async(h,t,l)=>{SFX.song();say('ลีร่าร้องเพลงกล้าหาญ!');liveH().forEach(x=>addSt(x,'atkUp',L3(l,[.25,.35,.45]),2,true));liveH().forEach(x=>floatTxt(x,'⚔️↑','info'));await sleep(500);}},
    {id:'l3',n:'เพลงจุดไฟ',c:0,t:'none',price:70,d:(h,l)=>`เติมแสงตะเกียง +${L3(l,[2,3,4])}`,run:async(h,t,l)=>{SFX.song();playFx('collect',h,{palette:FXPAL.gold});gain(L3(l,[2,3,4]));floatTxt(h,`🏮+${L3(l,[2,3,4])}`,'info');await sleep(400);}},
    {id:'l4',n:'เพลงคุ้มภัย',c:2,t:'none',price:80,d:(h,l)=>`ทั้งทีมรับดาเมจ -${L3(l,[25,30,35])}% นาน 2 รอบ`,run:async(h,t,l)=>{SFX.song();liveH().forEach(x=>{addSt(x,'defUp',L3(l,[.25,.3,.35]),2,true);floatTxt(x,'🛡️↑','info');});await sleep(500);}},
-   {id:'l5',n:'บทเพลงสุดท้าย',c:5,t:'none',price:130,d:(h,l)=>`ทั้งทีม ATK +40% และป้องกัน +30% 2 รอบ · ฮีล ${L3(l,[10,15,20])} · ล้างดีบัฟ`,run:async(h,t,l)=>{SFX.song();say('บทเพลงสุดท้ายดังก้องไปทั่วสนาม!');playFx('healAoe',G.heroes[Math.min(1,G.heroes.length-1)]);for(const x of liveH()){addSt(x,'atkUp',.4,2,true);addSt(x,'defUp',.3,2,true);healHero(x,L3(l,[10,15,20]),true);}await sleep(600);}},
+   {id:'l5',n:'บทเพลงสุดท้าย',c:5,t:'none',price:130,d:(h,l)=>`ทั้งทีม ATK +40% และป้องกัน +30% 2 รอบ · ฮีล ${L3(l,[10,15,20])} · ล้างดีบัฟ`,run:async(h,t,l)=>{SFX.song();say('บทเพลงสุดท้ายดังก้องไปทั่วสนาม!');playFx('healAoe',G.heroes[Math.min(1,G.heroes.length-1)]);for(const x of liveH()){cleanse(x);addSt(x,'atkUp',.4,2,true);addSt(x,'defUp',.3,2,true);healHero(x,L3(l,[10,15,20]),true);}await sleep(600);}},
  ]},
  morg:{name:'มอร์ก',role:'debuffer',spr:'morg',pal:{d:'#2e5a3a',l:'#5aa070',w:'#e8e0c8'},hp:46,atk:5,price:150,
   blurb:'หมอผีสวมหน้ากากกะโหลก คำสาปของเขาได้ผลดีกับพวกเงา',
@@ -623,7 +678,59 @@ HEROES.ren={name:'เรน',role:'carry',spr:'ren',pal:{G:'#2f6a3a',o:'#8a5a30'
    {id:'r4',n:'ฝนธนู',c:3,t:'none',price:90,d:(h,l)=>`ตีทุกตัว ${L3(l,[90,110,130])}%`,run:async(h,t,l)=>{say('เรนยิงธนูขึ้นฟ้า... ฝนธนูโปรยลงมา!');const es=liveE();await aoeE(h,L3(l,[.9,1.1,1.3]),{fxAll:'starFall',fxAllAt:es[Math.floor(es.length/2)],fx:'hitSpark'});}},
    {id:'r5',n:'ยิงสังหาร',c:5,t:'enemy',price:130,d:(h,l)=>`ตีเป้าเดียว ${L3(l,[400,480,560])}% · ถ้าศัตรูตาย ได้แสงคืน 3`,run:async(h,t,l)=>{SFX.charge();say('เรนง้างคันธนูจนสุดแรง...');await sleep(250);await hitE(h,t,L3(l,[4,4.8,5.6]),{proj:'arrow',projPal:FXPAL.gold,fx:'crit',fxo:{dx:-20}});shake();if(t.hp<=0){gain(3);floatTxt(h,'🏮+3','info');}}},
   ]};
-const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren'];
+HEROES.pharaoh={name:'ราเมสห์',role:'fightank',spr:'pharaoh',pal:{s:'#c98a5a',b:'#2f5fbf',y:'#f2c14e',w:'#f0ead8',g:'#b08a3a'},hp:72,atk:7,price:220,p2:true,
+  passive:{form:'coffin',r:1,name:'⚱️ โลงศพนิรันดร์',d:'เมื่อล้ม จะกลายเป็นโลงศพ 1 รอบ แล้วฟื้นคืนชีพพร้อม HP 50% (1 ครั้งต่อคลื่น)'},
+  blurb:'ฟาโรห์ผู้หลับใหลมาสามพันปี ตื่นเพราะแสงแผดเผาของสุริยะดำ',
+  quote:'ความตายเป็นแค่การงีบหลับสำหรับข้า ถ้าเห็นข้านอนในโลงกลางสนามรบ ก็ไม่ต้องตกใจไป',
+  skills:[
+   {id:'ph1',n:'คทาสุริยา',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[110,125,140])}% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.1,1.25,1.4]),{sfx:'holy',fx:'blunt',fxo:{palette:FXPAL.gold,dy:-10}});gain(1);}},
+   {id:'ph2',n:'เรียกมัมมี่',c:2,t:'enemy',price:0,d:(h,l)=>`มัมมี่ ${L3(l,[2,2,3])} ตัวโผล่จากทรายรุมโจมตี ตัวละ ${L3(l,[75,85,95])}% (สร้างคอมโบ)`,run:async(h,t,l)=>{say('ราเมสห์: ตื่นเถิด ผู้รับใช้ของข้า!');await mummies(h,t,L3(l,[2,2,3]),L3(l,[.75,.85,.95]));}},
+   {id:'ph3',n:'ผ้าพันศพ',c:2,t:'none',price:70,d:(h,l)=>`เกราะตัวเอง ${L3(l,[15,22,30])} + ยั่วยุ + สวนกลับ 80% รอบนี้`,run:async(h,t,l)=>{SFX.shield();playFx('shieldBlock',h,{palette:FXPAL.sand});addBarrier(h,L3(l,[15,22,30]));addSt(h,'taunt',1,1,true);addSt(h,'counter',.8,1);await sleep(350);}},
+   {id:'ph4',n:'คำสาปฟาโรห์',c:3,t:'enemy',price:100,d:(h,l)=>`ตี 80% + เปราะ ${L3(l,[30,40,50])}% 2 รอบ + พิษ ${L3(l,[5,7,9])}/รอบ 3 รอบ`,run:async(h,t,l)=>{await hitE(h,t,.8,{sfx:'dark',fx:'curse',fxo:{palette:FXPAL.gold}});addSt(t,'vuln',L3(l,[.3,.4,.5]),2,true);addSt(t,'poison',L3(l,[5,7,9]),3);}},
+   {id:'ph5',n:'กองทัพมัมมี่',c:4,t:'none',price:130,d:(h,l)=>`มัมมี่ทั้งกองทัพตีทุกตัว ${L3(l,[110,130,150])}% + อ่อนแรง 25% 2 รอบ`,run:async(h,t,l)=>{say('ราเมสห์ชูคทา... กองทัพมัมมี่ลุกขึ้นจากผืนทราย!');liveE().forEach(e=>playFx('summon',e,{palette:FXPAL.sand}));if(FX.on)await sleep(400);await aoeE(h,L3(l,[1.1,1.3,1.5]),{sfx:'dark',fx:'claw',fxo:{dx:-20,palette:FXPAL.sand},each:e=>addSt(e,'weak',.25,2,true)});}},
+  ]};
+HEROES.vamp={name:'ลิลิธ',role:'vampmage',spr:'vamp',pal:{d:'#2a1830',R:'#b0203a',s:'#e8dcef',w:'#ffffff'},hp:46,atk:8,price:210,p2:true,
+  passive:{form:'bat',r:2,name:'🦇 ร่างค้างคาว',d:'เมื่อล้ม จะกลายเป็นค้างคาว 2 รอบ แล้วฟื้นคืนชีพพร้อม HP 50% (1 ครั้งต่อคลื่น)'},
+  blurb:'เจ้าปราสาทโลหิต แวมไพร์ที่เกลียดแสงแดด แต่เกลียดสุริยะดำยิ่งกว่า',
+  quote:'ข้าจะช่วยพวกเจ้า แต่ใครเปิดม่านตอนกลางวัน ข้าจะดูดเลือดคนนั้นก่อน',
+  skills:[
+   {id:'v1',n:'กรงเล็บโลหิต',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,115,130])}% ดูดเลือด 30% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.15,1.3]),{sfx:'dark',fx:'claw',fxo:{dx:-20,palette:FXPAL.blood},steal:.3});gain(1);}},
+   {id:'v2',n:'ดูดวิญญาณ',c:2,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[170,200,230])}% ดูดเลือด ${L3(l,[50,60,75])}%`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.7,2,2.3]),{sfx:'dark',fx:'soulDrain',fxo:{life:1.2},wait:300,steal:L3(l,[.5,.6,.75])});}},
+   {id:'v3',n:'ฝูงค้างคาวโลหิต',c:3,t:'none',price:90,d:(h,l)=>`ตีทุกตัว ${L3(l,[90,105,120])}% ดูดเลือด 35%`,run:async(h,t,l)=>{say('ฝูงค้างคาวโลหิตพุ่งออกจากผ้าคลุม!');await aoeE(h,L3(l,[.9,1.05,1.2]),{sfx:'dark',fx:'claw',fxo:{dx:-20,palette:FXPAL.blood},steal:.35});}},
+   {id:'v4',n:'พันธสัญญาเลือด',c:0,t:'none',price:60,d:(h,l)=>`สละ HP 12% → แสง +${L3(l,[2,3,3])} และ ATK ตัวเอง +${L3(l,[20,30,40])}% 2 รอบ`,run:async(h,t,l)=>{const c=Math.min(h.hp-1,Math.round(h.maxHp*.12));h.hp-=c;floatTxt(h,`-${c}`,'hdmg');SFX.dark();playFx('hexSigil',h,{palette:FXPAL.blood,life:1.2});gain(L3(l,[2,3,3]));addSt(h,'atkUp',L3(l,[.2,.3,.4]),2);updateUnit(h);await sleep(400);}},
+   {id:'v5',n:'ราตรีโลหิต',c:5,t:'enemy',price:140,d:(h,l)=>`ตีเป้าเดียว ${L3(l,[320,380,450])}% ดูดเลือด 100% · เพื่อนทุกคนฟื้น HP 25% ของดาเมจ`,run:async(h,t,l)=>{SFX.charge();say('ลิลิธ: ราตรีนี้... เป็นของข้า!');playFx('darkBoom',t,{palette:FXPAL.blood});if(FX.on)await sleep(300);const d=await hitE(h,t,L3(l,[3.2,3.8,4.5]),{sfx:'dark',fx:'soulDrain',steal:1});shake();for(const x of liveH())if(x!==h)healHero(x,d*.25,true);await sleep(300);}},
+  ]};
+HEROES.jack={name:'แจ็ค',role:'carry',spr:'jack',pal:{g:'#7a4a24',o:'#c08a4a',r:'#c0303a',d:'#8a8aa0',b:'#3a4a7a'},hp:44,atk:8,crit:.2,price:190,p2:true,
+  blurb:'คาวบอยปืนคู่จากเมืองฝุ่นแดง ชักปืนเร็วกว่าเงาตัวเอง (คริติคอลพื้นฐาน 20%)',
+  quote:'ปัง ปัง! สองกระบอก สองเท่าของความสนุก ตกลงข้าไปด้วย แต่ค่าเหล้าพวกเจ้าจ่ายนะ',
+  skills:[
+   {id:'j1',n:'ปืนคู่',c:0,t:'enemy',price:0,d:(h,l)=>`ยิง 2 นัด นัดละ ${L3(l,[60,70,80])}% (สร้างคอมโบ) · +1 แสง`,run:async(h,t,l)=>{for(let i=0;i<2&&t.hp>0;i++){await gunShot(h,t,L3(l,[.6,.7,.8]));}gain(1);}},
+   {id:'j2',n:'รัวลูกโม่',c:2,t:'none',price:0,d:(h,l)=>`ยิง 6 นัดใส่ศัตรูแบบสุ่ม นัดละ ${L3(l,[40,45,50])}%`,run:async(h,t,l)=>{say('แจ็ครัวปืนทั้งสองกระบอกจนลูกโม่หมด!');for(let i=0;i<6;i++){const e=liveE();if(!e.length)break;await gunShot(h,pick(e),L3(l,[.4,.45,.5]),{noCombo:1});}}},
+   {id:'j3',n:'ชักปืนเร็ว',c:1,t:'enemy',price:60,d:(h,l)=>`ยิง ${L3(l,[130,150,170])}% · นัดต่อไปติดคริแน่นอน`,run:async(h,t,l)=>{await gunShot(h,t,L3(l,[1.3,1.5,1.7]));h.critNext=true;floatTxt(h,'🎯 เล็งไว้แล้ว','info');}},
+   {id:'j4',n:'ยิงปลดอาวุธ',c:2,t:'enemy',price:80,d:(h,l)=>`ยิง 90% + เป้าอ่อนแรง ${L3(l,[35,45,55])}% 2 รอบ`,run:async(h,t,l)=>{await gunShot(h,t,.9);addSt(t,'weak',L3(l,[.35,.45,.55]),2);}},
+   {id:'j5',n:'พิพากษาสองกระบอก',c:4,t:'enemy',price:130,d:(h,l)=>`ยิง 2 นัดหนัก นัดละ ${L3(l,[200,240,280])}% · โอกาสคริ +30%`,run:async(h,t,l)=>{SFX.charge();say('แจ็ค: ถึงเวลาพิพากษาแล้ว...');await sleep(250);h._cb=.3;for(let i=0;i<2&&t.hp>0;i++){await gunShot(h,t,L3(l,[2,2.4,2.8]));shake();}h._cb=0;}},
+  ]};
+HEROES.aegis={name:'ไลออส',role:'tank',spr:'aegis',pal:{c:'#dfe6f5',y:'#ffd34e',b:'#3a6fd8'},hp:84,atk:6,price:200,p2:true,
+  blurb:'ผู้กล้าโล่แห่งป้อมศักดิ์สิทธิ์ โล่ของเขาไม่เคยถอยแม้แต่ก้าวเดียว',
+  quote:'โล่ของข้ามีไว้ปกป้อง ยืนอยู่ข้างหลังข้าไว้ ไม่มีอะไรผ่านไปถึงพวกเจ้าได้',
+  skills:[
+   {id:'a1',n:'กระแทกโล่',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,115,130])}% + เกราะตัวเอง ${L3(l,[4,6,8])} · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.15,1.3]),{fx:'blunt',fxo:{dy:-10}});addBarrier(h,L3(l,[4,6,8]));gain(1);}},
+   {id:'a2',n:'โล่สแมช',c:2,t:'enemy',price:0,d:(h,l)=>`ทุ่มโล่ใส่ ${L3(l,[150,180,210])}% + มึน 1 เทิร์น`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.5,1.8,2.1]),{fx:'groundSlam'});playFx('shieldBlock',t);shake();stunE(t);}},
+   {id:'a3',n:'โล่ศักดิ์สิทธิ์',c:3,t:'none',price:90,d:(h,l)=>`เกราะทั้งทีม ${L3(l,[14,19,25])} + ยั่วยุ 1 รอบ`,run:async(h,t,l)=>{SFX.holy();say('ไลออสชูโล่ แสงศักดิ์สิทธิ์โอบล้อมทุกคน!');liveH().forEach(x=>{playFx('divineShield',x,{palette:FXPAL.holy,life:1.2});addBarrier(x,L3(l,[14,19,25]));});addSt(h,'taunt',1,1,true);await sleep(450);}},
+   {id:'a4',n:'โล่ดูดกลืน',c:2,t:'none',price:80,d:(h,l)=>`ยั่วยุ 1 รอบ · ดาเมจที่โดนลดลง ${L3(l,[50,60,70])}% และสะท้อนส่วนที่ดูดไว้กลับใส่ผู้โจมตี`,run:async(h,t,l)=>{SFX.shield();playFx('forceField',h,{palette:FXPAL.shadow,life:1.2});addSt(h,'taunt',1,1,true);addSt(h,'absorb',L3(l,[.5,.6,.7]),1);await sleep(350);}},
+   {id:'a5',n:'ป้อมปราการสวรรค์',c:4,t:'none',price:130,d:(h,l)=>`ทั้งทีมป้องกัน +${L3(l,[30,40,50])}% 2 รอบ + ฮีล ${L3(l,[10,14,18])} + ยั่วยุ`,run:async(h,t,l)=>{SFX.holy();playFx('healAoe',G.heroes[Math.min(1,G.heroes.length-1)],{palette:FXPAL.holy});for(const x of liveH()){addSt(x,'defUp',L3(l,[.3,.4,.5]),2,true);healHero(x,L3(l,[10,14,18]),true);floatTxt(x,'🛡️↑','info');}addSt(h,'taunt',1,1,true);await sleep(500);}},
+  ]};
+HEROES.chef={name:'โบโบ้',role:'healer',spr:'chef',pal:{r:'#e0663a',g:'#9a9ab0'},hp:56,atk:5,price:160,p2:true,
+  blurb:'เชฟตัวกลมแห่งเมืองฝุ่นแดง เชื่อว่าอาหารอร่อยรักษาได้ทุกโรค',
+  quote:'กินให้อิ่มก่อนค่อยไปสู้! ใครไม่กินผักห้ามออกจากค่ายนะ',
+  skills:[
+   {id:'c1',n:'ฟาดกระทะ',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,120,140])}% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.2,1.4]),{fx:'blunt',fxo:{dy:-10}});gain(1);}},
+   {id:'c2',n:'ซุปร้อนๆ',c:2,t:'ally',price:0,d:(h,l)=>`ฮีลเพื่อน ${L3(l,[20,27,34])} + ฟื้นฟู ${L3(l,[4,6,8])}/รอบ 2 รอบ`,run:async(h,t,l)=>{await anim(h,'lunge',150);await healHero(t,L3(l,[20,27,34]));addSt(t,'regen',L3(l,[4,6,8]),2);}},
+   {id:'c3',n:'พริกเผ็ดจี๊ด',c:2,t:'none',price:70,d:(h,l)=>`ทั้งทีม ATK +${L3(l,[20,30,40])}% 2 รอบ`,run:async(h,t,l)=>{SFX.fire();say('โบโบ้แจกพริกเผ็ดจี๊ด! ทุกคนหูแดงตาแดงพร้อมลุย!');liveH().forEach(x=>{playFx('pillar',x,{life:.6});addSt(x,'atkUp',L3(l,[.2,.3,.4]),2,true);floatTxt(x,'🌶️⚔️↑','info');});await sleep(500);}},
+   {id:'c4',n:'ยาต้มแก้พิษ',c:1,t:'none',price:50,d:(h,l)=>`ล้างพิษทั้งทีม + ฮีล ${L3(l,[6,9,12])}`,run:async(h,t,l)=>{SFX.heal();for(const x of liveH()){cleanse(x);playFx('bloom',x);healHero(x,L3(l,[6,9,12]),true);}await sleep(450);}},
+   {id:'c5',n:'งานเลี้ยงใหญ่',c:4,t:'none',price:120,d:(h,l)=>`ฮีลทั้งทีม ${L3(l,[18,24,30])} + ฟื้นฟู 5/รอบ 2 รอบ + ล้างพิษ${l>=3?' + ได้ยาฟื้นฟู 1 ขวด':''}`,run:async(h,t,l)=>{say('โบโบ้: งานเลี้ยงพร้อมแล้ว! กินให้เต็มที่!');SFX.song();playFx('healAoe',G.heroes[Math.min(1,G.heroes.length-1)]);for(const x of liveH()){cleanse(x);healHero(x,L3(l,[18,24,30]),true);addSt(x,'regen',5,2,true);}if(l>=3){G.potions++;renderTop();}await sleep(600);}},
+  ]};
+const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren','pharaoh','vamp','jack','aegis','chef'];
 const GUARD={id:'guard',n:'ตั้งรับ',c:0,t:'none',d:()=>'รับดาเมจครึ่งเดียวรอบนี้ · +1 แสง',run:async h=>{SFX.shield();h.guard=true;playFx('shieldBlock',h);gain(1);floatTxt(h,'🛡️ ตั้งรับ','info');say(`${h.name}ตั้งรับ`);await sleep(250);}};
 const POTION={id:'potion',n:'ยาฟื้นฟู',c:0,t:'ally',potion:1,d:()=>'ฮีลเพื่อน 30 HP (ใช้ยา 1 ขวด)',run:async(h,t)=>{await healHero(t,30);say(`${h.name}ใช้ยาฟื้นฟูกับ${t.name}`);}};
 const skillCost=lv=>lv===1?60:130; // upgrade price to lv2 / lv3
@@ -638,6 +745,8 @@ const I={
   heal:(n,l)=>({type:'heal',n,label:l}),
   drain:(d,l)=>({type:'drain',dmg:Math.round(d),label:l}),
   charge:(l)=>({type:'charge',label:l}),
+  venom:(d,p,l)=>({type:'venom',dmg:Math.round(d),p:Math.round(p),label:l}),
+  leech:(d,l)=>({type:'leech',dmg:Math.round(d),label:l}),
 };
 const EN={
   slime:{name:'เงาหยด',spr:'slime',pal:{d:'#3b2a6b',l:'#7a5fd0',R:'#ff4d8d'},hp:16,atk:4,gold:6,
@@ -658,10 +767,39 @@ const EN={
     ai:e=>{const hurt=G.enemies.find(o=>o!==e&&o.hp>0&&o.hp<o.maxHp*.7);
       if(hurt&&Math.random()<.6)return I.heal(14,'บทสวดสมาน');
       return wpick([[5,()=>I.atk(e.atk,'คาถาเงา')],[4,()=>I.aoe(e.atk*.6,'เสียงระฆังร้าว')]]);}},
-  mora:{name:'โมรา ราชันราตรี',spr:'mora',pal:{d:'#2a1650',l:'#7a4fd0',R:'#ff3355'},hp:300,atk:12,big:true,boss:'mora',gold:0,nova:28,novaName:'ราตรีกลืนกิน',
+  mora:{name:'โมรา ราชันราตรี',spr:'mora',pal:{d:'#2a1650',l:'#7a4fd0',R:'#ff3355'},hp:300,atk:12,big:true,boss:'mora',gold:0,nova:28,novaName:'ราตรีกลืนกิน',summon:'shade',phaseAtk:3,phaseSay:'โมราเข้าสู่ร่างที่สอง! เงาราตรีปรากฏตัว!',
     ai:e=>e.phase2
       ?[()=>I.multi(e.atk*.75,2,'ดาบเงาคู่'),()=>I.aoe(e.atk*.8,'คลื่นมืด'),()=>I.drain(e.atk,'ดูดแสงตะเกียง'),()=>I.charge('เรียกราตรี')][e.turn%4]()
       :[()=>I.atk(e.atk*1.2,'คทาราตรี'),()=>I.aoe(e.atk*.7,'คลื่นมืด'),()=>I.drain(e.atk*.8,'ดูดแสงตะเกียง'),()=>I.def(18,'ม่านเงา'),()=>I.charge('เรียกราตรี')][e.turn%5]()},
+  // ---- ภาค 2
+  scorp:{name:'แมงป่องทรายแผด',spr:'scorp',pal:{y:'#c8902a',R:'#ff3355'},hp:30,atk:6,gold:18,
+    ai:e=>wpick([[5,()=>I.venom(e.atk*.8,3+Math.floor(G.stage/3),'หางพิษ')],[4,()=>I.atk(e.atk,'ก้ามหนีบ')],[1,()=>I.def(10,'มุดทราย')]])},
+  mummy:{name:'มัมมี่คลั่ง',spr:'mummy',pal:{w:'#d8cfa8',l:'#9a8f6a',R:'#3aff8a'},hp:40,atk:7,gold:20,
+    ai:e=>[()=>I.atk(e.atk,'ตะปบ'),()=>I.multi(e.atk*.55,3,'ผ้าพันรัด'),()=>I.def(14,'พันผ้าหนา')][e.turn%3]()},
+  anubis:{name:'อนูบิส ผู้คุมสุสาน',spr:'anubis',pal:{d:'#1a1a2a',R:'#ffd34e',y:'#e0b040',b:'#2f5fbf',w:'#f0ead8'},hp:560,atk:17,big:true,gold:130,nova:40,novaName:'ตาชั่งวิญญาณ',
+    ai:e=>[()=>I.atk(e.atk*1.2,'คทาพิพากษา'),()=>I.venom(e.atk*.7,8,'คำสาปสุสาน'),()=>I.def(30,'ผนึกทราย'),()=>I.aoe(e.atk*.6,'พายุทราย'),()=>I.charge('ชั่งน้ำหนักหัวใจ')][e.turn%5]()},
+  bloodbat:{name:'ค้างคาวโลหิต',spr:'bat',pal:{d:'#5a1020',R:'#ffde59'},hp:22,atk:6,gold:14,
+    ai:e=>wpick([[5,()=>I.leech(e.atk,'ดูดเลือด')],[5,()=>I.multi(e.atk*.6,2,'โฉบฉก')]])},
+  bloodknight:{name:'อัศวินโลหิต',spr:'knight',pal:{d:'#3a0a14',l:'#8a2030',R:'#ffde59'},hp:50,atk:9,gold:26,
+    ai:e=>[()=>I.atk(e.atk,'ฟันดาบ'),()=>I.leech(e.atk*.8,'ดาบดูดเลือด'),()=>I.def(16,'ยกโล่'),()=>I.atk(e.atk*1.5,'ฟันหนัก')][e.turn%4]()},
+  gargoyle:{name:'การ์กอยล์โลหิต',spr:'golem',pal:{d:'#4a3a44',l:'#a08890',R:'#ff2040'},hp:620,atk:18,big:true,gold:140,nova:42,novaName:'ปีกหินถล่ม',
+    ai:e=>[()=>I.atk(e.atk*1.1,'กรงเล็บหิน'),()=>I.leech(e.atk*.9,'ดูดเลือด'),()=>I.def(32,'กลายเป็นหิน'),()=>I.aoe(e.atk*.65,'กรีดร้อง'),()=>I.charge('กางปีกหิน')][e.turn%5]()},
+  outlaw:{name:'โจรทรายแดง',spr:'jack',pal:{g:'#3a2a1a',o:'#6a4a3a',r:'#2a2a2a',d:'#c0c0d0',b:'#2a2a3a',s:'#d8a070'},hp:34,atk:8,gold:22,
+    ai:e=>wpick([[5,()=>I.multi(e.atk*.6,2,'ยิงสองนัด')],[4,()=>I.atk(e.atk*1.1,'ยิงเล็ง')],[1,()=>I.def(12,'หลบหลังถัง')]])},
+  bigjoe:{name:'บิ๊กโจ ราชาโจรทราย',spr:'jack',pal:{g:'#5a1a1a',o:'#8a2a2a',r:'#ffd34e',d:'#ffd34e',b:'#2a1a1a',s:'#d8a070'},hp:650,atk:18,big:true,gold:150,nova:44,novaName:'รัวหมดแม็ก',
+    ai:e=>[()=>I.multi(e.atk*.55,3,'ปืนกลแสง'),()=>I.atk(e.atk*1.3,'ลูกซองระเบิด'),()=>I.def(30,'โล่เหล็กรถไฟ'),()=>I.aoe(e.atk*.6,'ระเบิดไดนาไมต์'),()=>I.charge('บรรจุกระสุนแสง')][e.turn%5]()},
+  lknight:{name:'อัศวินแสงคลั่ง',spr:'knight',pal:{d:'#c8c0a0',l:'#fff3c4',R:'#ff8a2c'},hp:48,atk:9,gold:28,
+    ai:e=>[()=>I.atk(e.atk,'ดาบแสง'),()=>I.def(18,'โล่แสง'),()=>I.atk(e.atk*1.5,'ฟันพิพากษา'),()=>I.aoe(e.atk*.5,'แสงแผดเผา')][e.turn%4]()},
+  lpriest:{name:'นักบวชแสงคลั่ง',spr:'cultist',pal:{d:'#d8d0b0',l:'#fff3c4',R:'#ff8a2c'},hp:32,atk:6,gold:24,
+    ai:e=>{const hurt=G.enemies.find(o=>o!==e&&o.hp>0&&o.hp<o.maxHp*.7);
+      if(hurt&&Math.random()<.55)return I.heal(30,'แสงสมาน');
+      return wpick([[5,()=>I.atk(e.atk,'ลำแสงร้อน')],[4,()=>I.aoe(e.atk*.6,'บทสวดแผดเผา')]]);}},
+  flare:{name:'เปลวสุริยะดำ',spr:'ghost',pal:{l:'#ff8a2c',R:'#2a0800'},hp:90,atk:16,gold:0,boss2:true,
+    ai:e=>wpick([[6,()=>I.atk(e.atk,'เปลวไฟ')],[4,()=>I.aoe(e.atk*.5,'ระเบิดเปลว')]])},
+  sol:{name:'อัสราห์ สุริยะดำ',spr:'sol',pal:{d:'#1a0a10',R:'#ff8a2c',y:'#ffd34e',w:'#fff3c4'},hp:1100,atk:20,big:true,boss:'sol',gold:0,nova:48,novaName:'สุริยคราสแผดเผา',summon:'flare',phaseAtk:4,phaseSay:'อัสราห์ลุกโชนเป็นร่างที่สอง! เปลวสุริยะดำปรากฏตัว!',
+    ai:e=>e.phase2
+      ?[()=>I.multi(e.atk*.6,3,'ลูกไฟสามสาย'),()=>I.aoe(e.atk*.75,'เปลวสุริยะ'),()=>I.venom(e.atk*.8,10,'แสงกัดกร่อน'),()=>I.drain(e.atk,'กลืนแสงตะเกียง'),()=>I.charge('สุริยคราส')][e.turn%5]()
+      :[()=>I.atk(e.atk*1.2,'ลำแสงร้อน'),()=>I.aoe(e.atk*.65,'คลื่นความร้อน'),()=>I.venom(e.atk*.7,8,'แสงกัดกร่อน'),()=>I.def(40,'โคโรนา'),()=>I.charge('สุริยคราส')][e.turn%5]()},
 };
 
 // ============== STORY ==============
@@ -672,6 +810,9 @@ const WHO={
   golem:{name:'โกเลมผลึก',spr:'golem',pal:EN.golem.pal,color:'#9ff3ff'},
   knight:{name:'อัศวินเงา',spr:'knight',pal:EN.knight.pal,color:'#9c9cc8'},
   cultist:{name:'นักบวชลัทธิ',spr:'cultist',pal:EN.cultist.pal,color:'#ff7a96'},
+  sol:{name:'อัสราห์',spr:'sol',pal:EN.sol.pal,color:'#ff8a2c'},
+  anubis:{name:'อนูบิส',spr:'anubis',pal:EN.anubis.pal,color:'#e0b040'},
+  bigjoe:{name:'บิ๊กโจ',spr:'jack',pal:EN.bigjoe.pal,color:'#ff7a5a'},
 };
 HERO_ORDER.forEach(id=>{const d=HEROES[id];WHO[id]={name:d.name,spr:d.spr,pal:d.pal,color:ROLES[d.role].c};});
 const INTRO=[
@@ -714,6 +855,41 @@ const STAGES=[
   pre:[['mora','ผู้พิทักษ์ตะเกียง... ข้าก็เคยเป็นเหมือนพวกเจ้า'],['mora','ข้าเฝ้าดูสุริยะริบหรี่ลงทุกปี วันหนึ่งมันจะดับลงเอง และทุกคนจะต้องเจ็บปวด'],['mora','ข้าจึงขังมันไว้ ในที่ที่ไม่มีอะไรแตะต้องได้ แม้แต่กาลเวลา'],['noa','แสงที่ถูกขังไว้ไม่ได้ส่องให้ใครเลย... ก็ไม่ต่างอะไรกับแสงที่ดับไปแล้ว'],['kairo','แสงไม่ได้อยู่ได้เพราะไม่มีวันดับ มันอยู่ได้เพราะมีคนคอยจุดใหม่เสมอ'],['mint','และวันนี้ พวกเราจะเป็นคนจุดมันเอง!'],['mora','งั้นก็พิสูจน์ให้ข้าเห็นสิ!']],
   phase:[['mora','พอกันที! ราตรี... จงลุกขึ้น! กลืนกินพวกมันซะ!'],['noa','เขาเรียกเงามาช่วย! ระวัง เขาจะดุร้ายขึ้นกว่าเดิม!']],
   post:[['mora','ตะเกียงของพวกเจ้า... สว่างกว่าที่ข้าเคยถือเสียอีก...'],['noa','ก็เพราะพวกเราไม่ได้ถือมันคนเดียวยังไงล่ะ'],['nar','กรงแห่งราตรีแตกสลาย ตะเกียงสุริยะค่อยๆ ลอยกลับขึ้นสู่ท้องฟ้า'],['nar','และเป็นครั้งแรกในรอบสิบปี ที่ดวงอาทิตย์ขึ้นเหนือเอลฟาเรน'],['nar','ว่ากันว่าหลังจากวันนั้น ชายชราคนหนึ่งจุดเทียนเล่มเล็กๆ ไว้ที่หมู่บ้านเงียบงันทุกคืน'],['nar','และเป็นครั้งแรก... ที่เขาไม่กลัวว่ามันจะดับ'],['mint','...แล้วตอนนี้ใครจะถือตะเกียงกลับบ้าน'],['kairo','ข้าถือโล่อยู่'],['noa','ฮ่าๆ ไปกันเถอะ กลับบ้านกัน']]},
+ // ===== ภาค 2 · สุริยะดำ =====
+ {name:'บทที่ 8 · ทะเลทรายแสงแผด',bg:'linear-gradient(#2a1206,#6a3a14 55%,#a0642a)',
+  waves:[['scorp','scorp'],['scorp','mummy','scorp']],
+  pre:[['jack','เฮ้ พวกนักเดินทาง! ระวังแมงป่องนั่นหน่อย พิษของมันแรงกว่าเหล้าที่บาร์ข้าอีก'],['noa','พิษจะลด HP ทุกรอบจนกว่าจะหมดฤทธิ์ ต้องคอยฮีลไว้ให้ดี'],['mint','ร้อนจะตายอยู่แล้ว... นี่หรือดวงอาทิตย์ที่เราอุตส่าห์พากลับมา']],
+  post:[['jack','ฝีมือไม่เลวนี่! ข้าชื่อแจ็ค ถ้าจ่ายค่าจ้างดีๆ ข้าไปด้วยก็ได้นะ'],['jack','ส่วนมัมมี่พวกนั้นเดินมาจากสุสานฟาโรห์ทางทิศตะวันออก ระวังตัวด้วยล่ะ']]},
+ {name:'บทที่ 9 · สุสานฟาโรห์',bg:'linear-gradient(#140c04,#3a2a10 55%,#5a4018)',
+  waves:[['mummy','mummy'],['anubis']],
+  pre:[['pharaoh','ผู้ใดบังอาจรบกวนนิทราของราเมสห์... อ้อ ผู้พิทักษ์ตะเกียงนี่เอง'],['pharaoh','ข้าเพิ่งตื่นเพราะแสงร้อนแผดนั่น ผู้คุมสุสานของข้าก็คลั่งไปแล้ว'],['anubis','ผู้บุกรุก... หัวใจของพวกเจ้า... ต้องถูกชั่งน้ำหนัก!'],['kairo','เวลามันชาร์จพลัง ตั้งรับหรือทำให้มันมึน เหมือนเดิม!']],
+  post:[['pharaoh','สงบลงแล้ว ผู้รับใช้ผู้ซื่อสัตย์ของข้า... ขอบใจพวกเจ้า'],['pharaoh','ข้าจะร่วมทางด้วย ถ้าเห็นข้านอนในโลงกลางสนามรบ ไม่ต้องตกใจ ข้าแค่งีบอยู่']]},
+ {name:'บทที่ 10 · ปราสาทโลหิต',bg:'linear-gradient(#12030a,#3a0a1a 55%,#200510)',
+  waves:[['bloodbat','bloodknight','bloodbat'],['bloodbat','gargoyle','bloodbat']],
+  pre:[['vamp','แขกยามวิกาลเหรอ... ดีจัง ปราสาทนี้เงียบมานานแล้ว'],['vamp','แสงร้อนนั่นทำให้ผู้รับใช้ของข้าคลั่ง ส่วนข้าก็ออกไปข้างนอกไม่ได้ ผิวจะไหม้'],['mint','แวมไพร์ขอให้ผู้พิทักษ์แสงช่วย... โลกนี้แปลกขึ้นทุกวัน'],['noa','พวกมันดูดเลือดฟื้นตัวเองได้ รีบจัดการทีละตัวนะ!']],
+  post:[['vamp','ขอบใจ ข้าจะตามไปด้วย ถ้าข้าตาย ข้าก็แค่กลายเป็นค้างคาวสักพัก ไม่ต้องห่วง'],['vamp','แต่ห้ามใครเปิดม่านตอนกลางวันเด็ดขาด']]},
+ {name:'บทที่ 11 · เมืองฝุ่นแดง',bg:'linear-gradient(#200a06,#5a2010 55%,#8a3a1a)',
+  waves:[['outlaw','outlaw'],['outlaw','bigjoe','outlaw']],
+  pre:[['jack','นี่บ้านเกิดข้าเอง! แก๊งบิ๊กโจยึดเมืองไว้ เพราะเศษสุริยะดำทำให้ปืนของมันยิงเป็นแสง'],['bigjoe','แจ็ค! ยังกล้ากลับมาอีกเหรอ คราวนี้ข้ามีปืนกลแสงแล้วนะ!'],['jack','ข้ามีเพื่อน และเพื่อนข้ามีตะเกียง ตาเจ้าแล้วโจ']],
+  post:[['jack','ฮ่า! บิ๊กโจไปนอนพักยาวแล้ว เมืองนี้กลับมาสงบซะที'],['chef','ขอบคุณมากจ้า! ทุกคนผอมกันจัง มากินข้าวที่ร้านโบโบ้ก่อน แล้วโบโบ้จะตามไปทำอาหารให้ทุกมื้อเลย!']]},
+ {name:'บทที่ 12 · ป้อมโล่ศักดิ์สิทธิ์',bg:'linear-gradient(#1a1830,#4a4a6a 55%,#8a8060)',
+  waves:[['lknight','lpriest'],['lknight','lpriest','lknight']],
+  pre:[['aegis','หยุดก่อน! ข้าไลออส ผู้กล้าโล่แห่งป้อมนี้ เพื่อนอัศวินของข้าถูกแสงสุริยะดำครอบงำ'],['aegis','ข้าจะยืนรับดาบแทนพวกเจ้า ขอแค่ช่วยปลุกพวกเขาให้ตื่น'],['kairo','คนถือโล่ด้วยกัน ข้าเข้าใจดี ลุยกันเลย!']],
+  post:[['aegis','โล่ของข้ามีไว้ปกป้อง ไม่ใช่ทำร้าย... ขอบใจที่ช่วยให้ข้าไม่ต้องฟาดใส่เพื่อนตัวเอง'],['aegis','จากนี้ไปโล่ของข้าเป็นของพวกเจ้า'],['noa','ทางขึ้นมหาวิหารอยู่ข้างหน้า เศษสุริยะดำอยู่ที่นั่น']]},
+ {name:'บทที่ 13 · มหาวิหารสุริยะดำ',bg:'linear-gradient(#000,#3a1000 50%,#8a3000)',
+  waves:[['lknight','lpriest','lknight'],['sol']],
+  pre:[['sol','ข้าคือ อัสราห์ เศษเสี้ยวของดวงอาทิตย์ที่ถูกขังมาสิบปี'],['sol','สิบปีในความมืดสอนให้ข้ารู้จักความเกลียดชัง บัดนี้ข้าจะเผาทุกสิ่งที่เคยปล่อยให้ข้าถูกขัง!'],['kairo','เจ้าไม่ผิดที่โกรธ แต่การเผาโลกไม่ได้ทำให้สิบปีนั้นหายไปหรอก'],['pharaoh','ข้าหลับมาสามพันปี ยังไม่เคยโกรธใครได้ขนาดนี้เลย'],['mint','งั้นเรามาช่วยให้มันสงบลงกันเถอะ!']],
+  phase:[['sol','แสงของข้า... จะไม่มีวันดับอีก! เปลวสุริยะ จงลุกโชน!'],['noa','มันเรียกเปลวไฟมาช่วย! อย่าปล่อยให้มันชาร์จพลังสำเร็จ!']],
+  post:[['sol','ทำไม... แสงตะเกียงเล็กๆ นั่นถึงอุ่นกว่าข้า...'],['noa','เพราะมันไม่ได้ส่องเพื่อแก้แค้น มันส่องเพื่อให้คนเห็นทางกลับบ้าน'],['nar','เศษสุริยะดำค่อยๆ เย็นลง แล้วลอยกลับขึ้นไปประสานรอยร้าวบนดวงอาทิตย์'],['nar','นับจากวันนั้น ดวงอาทิตย์ของเอลฟาเรนก็ไม่เคยร้อนหรือมืดเกินไปอีกเลย'],['pharaoh','ดีล่ะ ข้าจะกลับไปนอนต่ออีกสักพันปี'],['vamp','ข้าก็จะไปนอนกลางวันเหมือนกัน'],['chef','ก่อนแยกย้าย กินข้าวด้วยกันก่อนนะ! โบโบ้ทำไว้เต็มโต๊ะแล้ว!'],['kairo','...แล้วใครจะถือตะเกียงไปที่โต๊ะอาหาร'],['aegis','ข้าถือโล่อยู่'],['kairo','นั่นมันมุกข้านะ!']]},
+];
+const P1_LAST=6;
+const P2_INTRO=[
+ ['nar','หนึ่งปีหลังรุ่งอรุณแรก ดวงอาทิตย์ที่ถูกขังมาสิบปีกลับมาไม่เหมือนเดิม บนผิวของมันมีรอยร้าวสีดำ'],
+ ['nar','จากรอยร้าวนั้น เศษ <b>สุริยะดำ</b> ร่วงลงสู่ทะเลทรายทางใต้ แสงของมันแผดเผา และปลุกสิ่งที่ควรหลับใหลให้ตื่นขึ้น'],
+ ['noa','ครั้งนี้ศัตรูไม่ได้มาจากความมืด... แต่มาจากแสงที่มากเกินไป'],
+ ['mint','แสงมากเกินไปก็ไหม้ได้นะ เรื่องนี้ข้ารู้ดีที่สุด'],
+ ['kairo','ข่าวว่ามีคนแปลกๆ ตื่นขึ้นมาทางใต้ ทั้งฟาโรห์ แวมไพร์ คาวบอย อัศวินถือโล่ แล้วก็เชฟ... ไปตามหาพวกเขากันเถอะ'],
+ ['nar','🌄 <b>ปลดล็อกภาค 2!</b> ศัตรูแข็งแกร่งขึ้นมาก · ฮีโร่ใหม่ 5 คนพร้อมให้จ้าง · อาวุธระดับตำนานวางขายแล้ว'],
 ];
 const UPS=[
  {n:'❤️ หัวใจเหล็ก',d:'ฮีโร่ทุกคน HP สูงสุด +10',f:()=>owned().forEach(h=>{h.maxHp+=10;h.hp+=10;})},
@@ -731,23 +907,23 @@ const UPS=[
 let G={};
 function makeHero(id){
   const d=HEROES[id],sk={};d.skills.forEach(s=>sk[s.id]=s.price===0?1:0);
-  return {id,owned:d.price===0,name:d.name,role:d.role,spr:d.spr,pal:d.pal,crit:d.crit||0,isHero:true,hp:d.hp,maxHp:d.hp,atk:d.atk,sk,train:0,st:{},barrier:0};
+  return {id,owned:d.price===0,name:d.name,role:d.role,spr:d.spr,pal:d.pal,crit:d.crit||0,isHero:true,hp:d.hp,maxHp:d.hp,atk:d.atk,sk,train:0,st:{},barrier:0,wpn:null,form:null};
 }
 function newGame(){
   const roster={};HERO_ORDER.forEach(id=>roster[id]=makeHero(id));
   G={stage:0,roster,party:['kairo','mint','noa'],heroes:[],enemies:[],gold:150,light:3,maxLight:10,potions:3,oil:0,
      up:{light:0,combo:0,crit:.05},round:0,actIdx:-1,busy:true,targeting:null,wall:0,combo:{t:null,n:0},inBattle:false,
-     stats:{dmg:0,turns:0,retries:0,goldEarned:0},campTab:'team',campHero:'kairo'};
+     stats:{dmg:0,turns:0,retries:0,goldEarned:0},campTab:'team',campHero:'kairo',wpns:[],p2:false};
 }
 const owned=()=>HERO_ORDER.map(id=>G.roster[id]).filter(h=>h.owned);
 function snapshot(){
-  return JSON.stringify({stage:G.stage,gold:G.gold,potions:G.potions,maxLight:G.maxLight,up:G.up,party:G.party,oil:G.oil,stats:G.stats,
-    roster:HERO_ORDER.map(id=>{const h=G.roster[id];return {id,owned:h.owned,hp:h.hp,maxHp:h.maxHp,atk:h.atk,sk:h.sk,train:h.train};})});
+  return JSON.stringify({stage:G.stage,gold:G.gold,potions:G.potions,maxLight:G.maxLight,up:G.up,party:G.party,oil:G.oil,stats:G.stats,wpns:G.wpns,p2:G.p2,
+    roster:HERO_ORDER.map(id=>{const h=G.roster[id];return {id,owned:h.owned,hp:h.hp,maxHp:h.maxHp,atk:h.atk,sk:h.sk,train:h.train,wpn:h.wpn};})});
 }
 function restore(s){
   s=JSON.parse(s);
-  Object.assign(G,{stage:s.stage,gold:s.gold,potions:s.potions,maxLight:s.maxLight,up:s.up,party:s.party,oil:s.oil||0,stats:s.stats});
-  s.roster.forEach(r=>{const h=G.roster[r.id];if(!h)return;const sk={...h.sk,...(r.sk||{})};Object.assign(h,r,{sk,st:{},barrier:0});});
+  Object.assign(G,{stage:s.stage,gold:s.gold,potions:s.potions,maxLight:s.maxLight,up:s.up,party:s.party,oil:s.oil||0,stats:s.stats,wpns:(s.wpns||[]).filter(w=>WEAPONS[w]),p2:!!s.p2||s.stage>P1_LAST});
+  s.roster.forEach(r=>{const h=G.roster[r.id];if(!h)return;const sk={...h.sk,...(r.sk||{})};Object.assign(h,r,{sk,st:{},barrier:0,form:null,reviveUsed:false,wpn:WEAPONS[r.wpn]?r.wpn:null});});
   G.party=(G.party||[]).filter(id=>G.roster[id]);
 }
 function saveGame(){try{localStorage.setItem('lanternSave',snapshot());}catch(e){}}
@@ -777,6 +953,7 @@ function intentTxt(e){
     case'atk':return[`⚔️ ${dm(i.dmg)}`,0];case'multi':return[`⚔️ ${dm(i.dmg)}×${i.n}`,0];
     case'aoe':return[`💥 ${dm(i.dmg)} ทุกคน`,0];case'def':return['🛡️ ตั้งรับ',0];
     case'heal':return['💚 ฮีลพวก',0];case'drain':return[`🌑 ${dm(i.dmg)} ดูดแสง`,0];
+    case'venom':return[`☠️ ${dm(i.dmg)} +พิษ ${i.p}`,0];case'leech':return[`🩸 ${dm(i.dmg)} ดูดเลือด`,0];
     case'charge':return['⚡ ชาร์จพลัง!',1];case'nova':return[`☄️ ${dm(i.dmg)} ทุกคน!!`,1];}
   return['',0];
 }
@@ -786,9 +963,9 @@ function updateUnit(u){
   el.querySelector('.bfill').style.width=Math.min(100,(u.barrier||0)/u.maxHp*100)+'%';
   el.querySelector('.bar span').textContent=`${Math.max(0,u.hp)}/${u.maxHp}`+(u.barrier>0?` +${u.barrier}`:'');
   el.querySelector('.uname').textContent=u.name+(u.isHero?` · ⚔${Math.round(atkOf(u))}`:'');
-  el.classList.toggle('dead',u.hp<=0);
+  el.classList.toggle('dead',u.hp<=0&&!u.form);el.classList.toggle('form',!!u.form);
   const s=u.st||{},st=[];const r=k=>s[k]?`${s[k].r}`:'';
-  if(u.isHero){if(u.guard)st.push('🛡️');if(s.taunt)st.push('🎯');if(s.atkUp)st.push('⚔️↑'+r('atkUp'));if(s.defUp)st.push('🛡️↑'+r('defUp'));if(s.stealth)st.push('👻');if(s.regen)st.push('🌿'+r('regen'));if(s.counter)st.push('🔁');}
+  if(u.isHero){if(u.guard&&u.hp>0)st.push('🛡️');if(s.taunt)st.push('🎯');if(s.atkUp)st.push('⚔️↑'+r('atkUp'));if(s.defUp)st.push('🛡️↑'+r('defUp'));if(s.stealth)st.push('👻');if(s.regen)st.push('🌿'+r('regen'));if(s.counter)st.push('🔁');if(s.absorb)st.push('🌀');if(s.poison)st.push('☠️'+s.poison.v);if(u.form)st.push((u.form.k==='coffin'?'⚱️':'🦇')+' ฟื้นใน '+u.form.r);}
   else{if(u.block>0)st.push('🛡️'+u.block);if(s.burn)st.push('🔥'+r('burn'));if(s.poison)st.push('☠️'+s.poison.v);if(s.weak)st.push('🥀'+r('weak'));if(s.vuln)st.push('💔'+r('vuln'));if(s.blind)st.push('🌫️');if(G.combo.t===u&&G.combo.n>0)st.push('⛓️x'+(G.combo.n+1));
     const [t,danger]=intentTxt(u);const ie=el.querySelector('.intent');ie.textContent=t;ie.classList.toggle('danger',!!danger);ie.title=u.intent&&u.intent.label||'';}
   el.querySelector('.status').textContent=st.join(' ');
@@ -852,7 +1029,7 @@ function gain(n){G.light=Math.max(0,Math.min(G.maxLight,G.light+n));renderTop();
 function spawn(keys){fxClearAll();$('#enemies').innerHTML='';G.enemies=[];keys.forEach(k=>addEnemy(k));}
 function addEnemy(k){
   const d=EN[k],s=G.stage,boss=!!d.big||d.boss2,ps=1+(G.heroes.length-3)*.18;
-  const hp=Math.round((boss?d.hp:d.hp*(1+.15*s))*ps),atk=boss?d.atk:d.atk+Math.floor(s*.7);
+  const p2=s>P1_LAST,hp=Math.round((boss?d.hp:d.hp*(1+.15*s)*(p2?1.25:1))*ps),atk=boss?d.atk:d.atk+Math.floor(s*.7)+(p2?2:0);
   const dup=G.enemies.filter(e=>e.key===k).length;
   const e={key:k,name:d.name+(dup?' '+String.fromCharCode(65+dup):''),spr:d.spr,pal:d.pal,big:d.big,boss:d.boss,nova:d.nova,novaName:d.novaName,gold:d.gold,
     hp,maxHp:hp,atk,block:0,st:{},stun:false,charged:false,turn:boss?0:Math.floor(Math.random()*2),intent:null};
@@ -904,17 +1081,17 @@ async function postAction(){
   if(G.pendingPhase){
     const e=G.pendingPhase;G.pendingPhase=null;await sleep(400);
     await talk(STAGES[G.stage].phase||[]);
-    e.atk+=3;e.turn=0;e.charged=false;e.stun=false;e.intent=I.def(12,'ม่านเงา');e.block=12;e.st={};
+    const d=EN[e.key];e.atk+=d.phaseAtk||3;e.turn=0;e.charged=false;e.stun=false;e.intent=I.def(12,'ม่านเงา');e.block=12;e.st={};
     shake();SFX.charge();
-    for(let i=0;i<2&&G.enemies.filter(x=>x.hp>0).length<4;i++){const n=addEnemy('shade');rollIntent(n);updateUnit(n);playFx('summon',n);}
-    say('โมราเข้าสู่ร่างที่สอง! เงาราตรีปรากฏตัว!');renderAll();
+    for(let i=0;i<2&&G.enemies.filter(x=>x.hp>0).length<4;i++){const n=addEnemy(d.summon||'shade');rollIntent(n);updateUnit(n);playFx('summon',n);}
+    say(d.phaseSay||'บอสเข้าสู่ร่างที่สอง!');renderAll();
   }
   return checkEnd();
 }
 function checkEnd(){
   if(G.ended)return true;
   if(G.enemies.every(e=>e.hp<=0)){G.ended=true;G.busy=true;renderAll();setTimeout(()=>G.resolve('win'),700);return true;}
-  if(G.heroes.every(h=>h.hp<=0)){G.ended=true;G.busy=true;renderAll();setTimeout(()=>G.resolve('lose'),900);return true;}
+  if(G.heroes.every(h=>h.hp<=0&&!h.form)){G.ended=true;G.busy=true;renderAll();setTimeout(()=>G.resolve('lose'),900);return true;}
   return false;
 }
 async function dmgEnemy(e,base,o={}){
@@ -923,7 +1100,7 @@ async function dmgEnemy(e,base,o={}){
   if(!o.noCombo&&!o.dot){if(G.combo.t===e)G.combo.n++;else G.combo={t:e,n:0};cn=G.combo.n;mult+=cn*(.25+G.up.combo);}
   if(e.st.vuln&&!o.dot)mult*=1+e.st.vuln.v;
   let crit=false;
-  if(src&&!o.dot){crit=src.critNext||Math.random()<G.up.crit+(src.crit||0);if(src.critNext&&!o.keepCrit)src.critNext=false;}
+  if(src&&!o.dot){crit=src.critNext||Math.random()<G.up.crit+(src.crit||0)+(wOf(src).crit||0)+(src._cb||0);if(src.critNext&&!o.keepCrit)src.critNext=false;}
   if(crit)mult*=1.6;
   let d=Math.max(1,Math.round(base*mult*(o.dot?1:rnd(.9,1.1))));
   if(e.block>0&&!o.pierce&&!o.dot){const b=Math.min(e.block,d);e.block-=b;d-=b;if(b)floatTxt(e,`🛡️-${b}`,'info');}
@@ -932,8 +1109,8 @@ async function dmgEnemy(e,base,o={}){
   if(o.fx&&typeof o.fx==='string'&&o.fx.endsWith('fx'))fx(e,o.fx);anim(e,'hurt',300);
   floatTxt(e,d>0?(crit?`💥${d}!`:`${d}`):'บล็อก!',o.dot?(o.dot==='poison'?'heal':'dmg'):(crit?'crit':'dmg'));
   if(cn>0)floatTxt(e,`คอมโบ x${cn+1}!`,'combo');
-  if(o.steal&&src&&d>0)healHero(src,d*o.steal,true);
-  if(e.boss==='mora'&&!e.phase2&&e.hp>0&&e.hp<=e.maxHp/2){e.phase2=true;G.pendingPhase=e;}
+  if(src&&d>0&&!o.dot){const st=(o.steal||0)+(wOf(src).steal||0);if(st)healHero(src,d*st,true);}
+  if(e.boss&&!e.phase2&&e.hp>0&&e.hp<=e.maxHp/2){e.phase2=true;G.pendingPhase=e;}
   if(e.hp<=0){SFX.die();playFx('dissolve',e);e.charged=false;e.stun=false;e.st={};
     if(e.gold){G.gold+=e.gold;G.stats.goldEarned+=e.gold;floatTxt(e,`+💰${e.gold}`,'gold');}
     say(`${e.name} สลายกลายเป็นแสง ✨`);gain(1);}
@@ -943,7 +1120,7 @@ async function dmgEnemy(e,base,o={}){
 function pickHero(){
   const alive=liveH(),vis=alive.filter(h=>!h.st.stealth),pool=vis.length?vis:alive;
   const t=pool.find(h=>h.st.taunt);if(t)return t;
-  return wpick(pool.map(h=>[h.role==='tank'?1.8:h.role==='fighter'?1.3:1,()=>h]));
+  return wpick(pool.map(h=>[h.role==='tank'?1.8:h.role==='fightank'?1.6:h.role==='fighter'?1.3:1,()=>h]));
 }
 async function dmgHero(h,base,src,o={}){
   if(!h||h.hp<=0)return;
@@ -952,10 +1129,34 @@ async function dmgHero(h,base,src,o={}){
   if(h.guard)d*=.5;if(G.wall)d*=1-G.wall;if(h.st.defUp)d*=1-h.st.defUp.v;
   d=Math.max(1,Math.round(d*rnd(.9,1.1)));
   if(h.barrier>0){const b=Math.min(h.barrier,d);h.barrier-=b;d-=b;floatTxt(h,`🔰-${b}`,'info');}
+  const wd=wOf(h).def;if(wd&&d>0)d=Math.max(1,Math.round(d*(1-wd)));
+  let ab=0;if(h.st.absorb&&d>0){ab=Math.round(d*h.st.absorb.v);d-=ab;floatTxt(h,`🌀-${ab}`,'info');}
+  const dealt=Math.min(h.hp,d);
   if(d>0){h.hp=Math.max(0,h.hp-d);SFX.hurt();anim(h,'hurt',300);floatTxt(h,`-${d}`,'hdmg');}
-  if(h.hp<=0){floatTxt(h,'💀 ล้ม!','info');SFX.die();h.st={};h.barrier=0;}
+  if(h.hp<=0)heroDown(h);
   updateUnit(h);
+  if(ab>0&&src&&src.hp>0){playFx('parry',src);await dmgEnemy(src,ab,{noCombo:1});}
   if(o.single&&h.hp>0&&h.st.counter&&src&&src.hp>0){await sleep(150);playFx('parry',src);floatTxt(h,'🔁 สวนกลับ!','info');await dmgEnemy(src,atkOf(h)*h.st.counter.v,{src:h,noCombo:1});}
+  return dealt;
+}
+function formSpr(h){const k=h.form&&h.form.k;return k==='coffin'?spriteURL('coffin',h.pal):k==='bat'?spriteURL('bat',{d:'#5a1020',R:'#ff3355'}):spriteURL(h.spr,h.pal||{});}
+function heroDown(h){
+  if(h.form)return;floatTxt(h,'💀 ล้ม!','info');SFX.die();h.st={};h.barrier=0;h.hp=0;
+  const P=HEROES[h.id].passive;
+  if(P&&!h.reviveUsed){h.reviveUsed=true;h.form={k:P.form,r:P.r,fresh:true};
+    if(h.el)h.el.querySelector('.spr').src=formSpr(h);playFx(P.form==='coffin'?'summon':'blinkOut',h,P.form==='coffin'?{palette:FXPAL.sand}:{palette:FXPAL.blood});
+    floatTxt(h,P.form==='coffin'?'⚱️ กลายเป็นโลงศพ!':'🦇 กลายเป็นค้างคาว!','info');
+    say(`${h.name}ล้มลง... แต่${P.form==='coffin'?'ร่างกลายเป็นโลงศพทองคำ':'ร่างแตกเป็นค้างคาวโลหิต'} (ฟื้นใน ${P.r} รอบ)`);}
+}
+function reviveHero(h,hp){
+  h.form=null;h.hp=Math.max(1,Math.round(hp));h.st={};h.barrier=0;
+  if(h.el)h.el.querySelector('.spr').src=formSpr(h);
+  playFx('resurrection',h);SFX.heal();floatTxt(h,'✨ ฟื้นคืนชีพ!','info');updateUnit(h);
+}
+async function tickForms(){
+  for(const h of G.heroes){if(!h.form)continue;
+    if(h.form.fresh){h.form.fresh=false;continue;}
+    h.form.r--;if(h.form.r<=0){reviveHero(h,h.maxHp*.5);say(`✨ ${h.name}ฟื้นคืนชีพ!`);await sleep(500);}else updateUnit(h);}
 }
 async function enemyPhase(){
   G.busy=true;renderAll();await sleep(350);
@@ -970,7 +1171,9 @@ async function enemyPhase(){
     if(e.hp>0&&e.st.poison)await dmgEnemy(e,e.st.poison.v,{dot:'poison'});
   }
   for(const h of liveH())if(h.st.regen)await healHero(h,h.st.regen.v,true);
+  for(const h of liveH())if(h.st.poison){const v=h.st.poison.v;h.hp=Math.max(0,h.hp-v);floatTxt(h,`☠️-${v}`,'hdmg');if(h.hp<=0)heroDown(h);updateUnit(h);await sleep(120);}
   for(const u of [...G.heroes,...G.enemies]){for(const k of Object.keys(u.st)){u.st[k].r--;if(u.st[k].r<=0)delete u.st[k];}}
+  await tickForms();
   G.enemies.forEach(updateUnit);G.heroes.forEach(updateUnit);
   if(await postAction())return;
   startRound();
@@ -985,33 +1188,37 @@ async function enemyAct(e){
     case'def':say(`${e.name} ${lbl}`);await fx(e,'holyfx');break;
     case'heal':{const t=G.enemies.filter(x=>x.hp>0).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];say(`${e.name} ใช้ ${lbl} รักษา${t.name}`);SFX.heal();const b=t.hp;t.hp=Math.min(t.maxHp,t.hp+i.n);fx(t,'healfx');playFx('heal',t);floatTxt(t,`+${t.hp-b}`,'heal');updateUnit(t);break;}
     case'drain':{const t=pickHero();say(`${e.name} ใช้ ${lbl}! แสงตะเกียงลดลง 2`);await anim(e,'lunge',220);playFx('soulDrain',t,{life:1.2});await dmgHero(t,i.dmg,e,{single:1});gain(-2);break;}
+    case'venom':{const t=pickHero();say(`${e.name} ใช้ ${lbl} ใส่${t.name} (ติดพิษ!)`);await anim(e,'lunge',220);playFx('claw',t,{flip:true,dx:26,palette:FXPAL.poison});await dmgHero(t,i.dmg,e,{single:1});if(t.hp>0&&!(e.st.blind)){addSt(t,'poison',i.p,3);}break;}
+    case'leech':{const t=pickHero();say(`${e.name} ใช้ ${lbl} ใส่${t.name}`);await anim(e,'lunge',220);playFx('soulDrain',t,{life:1,palette:FXPAL.blood});const d=await dmgHero(t,i.dmg,e,{single:1});if(d>0&&e.hp>0){const b=e.hp;e.hp=Math.min(e.maxHp,e.hp+d);floatTxt(e,`+${e.hp-b}`,'heal');}break;}
     case'charge':say(`⚡ ${e.name} ${lbl}... รอบหน้าจะปล่อยท่าใหญ่!`);SFX.charge();e.charged=true;await fx(e,'firefx');break;
   }
   updateUnit(e);
 }
-function battle(){return new Promise(res=>{G.resolve=res;G.ended=false;G.round=0;startRound();});}
+function battle(){G.heroes.forEach(h=>{if(!h.form)h.reviveUsed=false;});return new Promise(res=>{G.resolve=res;G.ended=false;G.round=0;startRound();});}
 
 // ============== FLOW ==============
 function buildHeroEls(){const c=$('#heroes');c.innerHTML='';G.heroes.forEach(h=>c.appendChild(makeUnitEl(h)));}
 async function runStage(i,retry=false){
   G.stage=i;const st=STAGES[i];setSky(st.bg);show('battle');
   G.heroes=G.party.map(id=>G.roster[id]);
-  G.heroes.forEach(h=>{h.st={};h.barrier=0;h.guard=false;h.critNext=false;h._fx={};});
+  G.heroes.forEach(h=>{h.st={};h.barrier=0;h.guard=false;h.critNext=false;h._fx={};h.form=null;h.reviveUsed=false;h._cb=0;});
   G.inBattle=true;G.busy=true;G.actIdx=-1;buildHeroEls();spawn([]);renderAll();say('');
   if(!retry)await talk(st.pre);
-  G.light=Math.min(G.maxLight,3+G.up.light+(G.oil?3:0));G.oil=0;
+  G.light=Math.min(G.maxLight,3+G.up.light+(G.oil?3:0)+G.heroes.reduce((a,h)=>a+(wOf(h).light||0),0));G.oil=0;
   for(let w=0;w<st.waves.length;w++){
     spawn(st.waves[w]);renderAll();
-    await banner(st.waves.length>1?`คลื่นที่ ${w+1}/${st.waves.length}`:(st.waves[w][0]==='mora'?'⚔️ บอสสุดท้าย ⚔️':'⚔️ บอส ⚔️'));
+    await banner(st.waves.length>1?`คลื่นที่ ${w+1}/${st.waves.length}`:(EN[st.waves[w][0]].boss?'⚔️ บอสสุดท้าย ⚔️':'⚔️ บอส ⚔️'));
     const r=await battle();
     if(r==='lose'){SFX.lose();G.inBattle=false;fxClearAll();overlay('gameover',true);return;}
     SFX.win();
   }
   G.inBattle=false;fxClearAll();
+  G.heroes.forEach(h=>{if(h.form){h.form=null;h.hp=0;}});
   const bonus=60+25*i;G.gold+=bonus;G.stats.goldEarned+=bonus;renderTop();
-  await banner(i===STAGES.length-1?'🌅 ชัยชนะ!':`✨ ผ่านบท! +💰${bonus}`);
+  await banner(i===STAGES.length-1||i===P1_LAST?'🌅 ชัยชนะ!':`✨ ผ่านบท! +💰${bonus}`);
   await talk(st.post);
-  if(i===STAGES.length-1){showEnding();return;}
+  if(i===STAGES.length-1){showEnding(true);return;}
+  if(i===P1_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p2=true;G.gold+=200;G.stage=i+1;saveGame();showEnding(false);return;}
   // rest: fighters recover 40%, those resting in camp recover fully
   owned().forEach(h=>{if(G.party.includes(h.id)){h.hp=h.hp<=0?Math.round(h.maxHp*.4):Math.min(h.maxHp,h.hp+Math.round(h.maxHp*.4));}else h.hp=h.maxHp;});
   await chooseUpgrade();
@@ -1025,9 +1232,12 @@ function chooseUpgrade(){
     overlay('upgrade',true);
   });
 }
-function showEnding(){
-  try{localStorage.removeItem('lanternSave');}catch(e){}
-  setSky('linear-gradient(#ffb36b,#ff7e8a 40%,#5a3a8a)');
+function showEnding(final){
+  if(final){try{localStorage.removeItem('lanternSave');}catch(e){}}
+  $('#endTitle').textContent=final?'☀️ ดวงอาทิตย์ที่สมบูรณ์ · จบภาค 2':'🌅 รุ่งอรุณแรกในรอบสิบปี · จบภาค 1';
+  $('#endNote').innerHTML=final?'ตำนานผู้พิทักษ์ตะเกียงจบบริบูรณ์ ขอบคุณที่เล่นจนจบ!':'🌄 <b>ปลดล็อกภาค 2!</b> ศัตรูแข็งแกร่งขึ้น · ฮีโร่ใหม่ 5 คน · อาวุธระดับตำนาน · ได้รับ 💰200 (เกมเซฟไว้แล้ว)';
+  $('#btnPhase2').style.display=final?'none':'';
+  setSky(final?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':'linear-gradient(#ffb36b,#ff7e8a 40%,#5a3a8a)');
   $('#endStats').innerHTML=`<p>ดาเมจรวม <b style="color:var(--gold)">${G.stats.dmg}</b> · สู้ไปทั้งหมด <b style="color:var(--gold)">${G.stats.turns}</b> รอบ · หาเหรียญได้ <b style="color:var(--gold)">💰${G.stats.goldEarned}</b> · เริ่มบทใหม่ <b style="color:var(--gold)">${G.stats.retries}</b> ครั้ง</p><p class="small">ผู้ร่วมทาง: ${owned().map(h=>h.name).join(' · ')}</p>`;
   $('#endParty').innerHTML=owned().map(h=>sprImg(h.spr,h.pal,64)).join('')+sprImg('lantern',{},64);
   overlay('ending',true);
@@ -1049,9 +1259,11 @@ function renderCamp(){
   if(G.campTab==='team')body.innerHTML=campTeam();
   else if(G.campTab==='recruit')body.innerHTML=campRecruit();
   else if(G.campTab==='skills')body.innerHTML=campSkills();
+  else if(G.campTab==='weapons')body.innerHTML=campWeapons();
   else body.innerHTML=campShop();
 }
-function hpLine(h){return `❤️ ${h.hp}/${h.maxHp} · ⚔️ ATK ${h.atk}${h.crit?` · 🎯 คริ ${pct(h.crit)}`:''}`;}
+function hpLine(h){const w=wOf(h),c=(h.crit||0)+(w.crit||0);return `❤️ ${h.hp}/${h.maxHp} · ⚔️ ATK ${h.atk}${w.atk?`<span style="color:var(--gold)">+${w.atk}</span>`:''}${c?` · 🎯 คริ ${pct(c)}`:''}${h.wpn?`<br>${w.ico} ${w.n}`:''}`;}
+function passiveLine(d){return d.passive?`<br><span style="color:var(--gold)">${d.passive.name}: ${d.passive.d}</span>`:'';}
 function campTeam(){
   const o=owned();
   return `<div class="sect">👥 แตะการ์ดเพื่อเลือกหรือถอดฮีโร่ออกจากทีม (ลงสนามได้สูงสุด <b style="color:var(--gold)">4 คน</b> · ลำดับการเล่นเรียงตามหมายเลข) · คนที่นั่งพักในค่ายจะฟื้น HP เต็มเมื่อจบบท</div>
@@ -1064,16 +1276,16 @@ function campTeam(){
 function campRecruit(){
   const list=HERO_ORDER.map(id=>G.roster[id]).filter(h=>!h.owned);
   if(!list.length)return '<div class="sect">🎉 ผู้ร่วมทางทุกคนเข้าทีมแล้ว!</div>';
-  return `<div class="sect">🤝 จ้างผู้ร่วมทางด้วยเหรียญ จ้างแล้วอยู่ด้วยกันตลอดการเดินทาง</div><div class="grid">${list.map(h=>{const d=HEROES[h.id];
+  return `<div class="sect">🤝 จ้างผู้ร่วมทางด้วยเหรียญ จ้างแล้วอยู่ด้วยกันตลอดการเดินทาง</div><div class="grid">${list.map(h=>{const d=HEROES[h.id],lock=d.p2&&!G.p2;
    return `<div class="hcard">${sprImg(h.spr,h.pal,64)}<div class="info"><div class="nm">${h.name} ${roleTag(h.role)}</div>
-   <div class="st">${d.blurb}<br>${hpLine(h)}<br>สกิลเริ่มต้น: ${d.skills.filter(s=>s.price===0).map(s=>s.n).join(', ')}<br><i>${ROLES[h.role].d}</i></div>
-   <div class="bt"><button class="btn sm gold" data-act="hire" data-id="${h.id}" ${G.gold<d.price?'disabled':''}>จ้าง 💰${d.price}</button></div></div></div>`;}).join('')}</div>`;
+   <div class="st">${d.blurb}<br>${hpLine(h)}<br>สกิลเริ่มต้น: ${d.skills.filter(s=>s.price===0).map(s=>s.n).join(', ')}${passiveLine(d)}<br><i>${ROLES[h.role].d}</i></div>
+   <div class="bt">${lock?'<span class="lockTag">🔒 ปลดล็อกเมื่อจบภาค 1 (บทที่ 7)</span>':`<button class="btn sm gold" data-act="hire" data-id="${h.id}" ${G.gold<d.price?'disabled':''}>จ้าง 💰${d.price}</button>`}</div></div></div>`;}).join('')}</div>`;
 }
 function campSkills(){
   const o=owned();if(!o.find(h=>h.id===G.campHero))G.campHero=o[0].id;
   const h=G.roster[G.campHero],d=HEROES[h.id],tc=trainCost(h);
   return `<div class="chips">${o.map(x=>`<div class="chip ${x.id===h.id?'on':''}" data-act="pickHero" data-id="${x.id}" title="${x.name}">${sprImg(x.spr,x.pal,40)}</div>`).join('')}</div>
-  <div class="hcard" style="margin-bottom:10px">${sprImg(h.spr,h.pal,72)}<div class="info"><div class="nm">${h.name} ${roleTag(h.role)}</div><div class="st">${d.blurb}<br>${hpLine(h)} · ฝึกแล้ว ${h.train} ครั้ง</div>
+  <div class="hcard" style="margin-bottom:10px">${sprImg(h.spr,h.pal,72)}<div class="info"><div class="nm">${h.name} ${roleTag(h.role)}</div><div class="st">${d.blurb}<br>${hpLine(h)} · ฝึกแล้ว ${h.train} ครั้ง${passiveLine(d)}</div>
    <div class="bt"><button class="btn sm" data-act="train" data-id="${h.id}" ${G.gold<tc?'disabled':''}>🏋️ ฝึกฝน: HP +8, ATK +1 (💰${tc})</button></div></div></div>
   ${d.skills.map(s=>{const lv=h.sk[s.id]||0;
     if(!lv)return `<div class="skl locked"><div class="sinfo"><div class="sname">🔒 ${s.n} <span class="small">${s.c?'🏮'.repeat(s.c):'ไม่ใช้แสง'}</span></div><div class="sdesc">${s.d(h,1)}</div></div><button class="btn sm gold" data-act="learn" data-id="${h.id}" data-s="${s.id}" ${G.gold<s.price?'disabled':''}>เรียน 💰${s.price}</button></div>`;
@@ -1081,6 +1293,22 @@ function campSkills(){
     return `<div class="skl"><div class="sinfo"><div class="sname">${s.n} <span class="stars">${'★'.repeat(lv)}${'☆'.repeat(3-lv)}</span> <span class="small">${s.c?'🏮'.repeat(s.c):'ไม่ใช้แสง'}</span></div><div class="sdesc">${s.d(h,lv)}</div>${lv<3?`<div class="snext">▲ เลเวลถัดไป: ${s.d(h,lv+1)}</div>`:''}</div>
      ${lv<3?`<button class="btn sm" data-act="upSkill" data-id="${h.id}" data-s="${s.id}" ${G.gold<up?'disabled':''}>อัปเกรด 💰${up}</button>`:'<span class="small">✨ เลเวลสูงสุด</span>'}</div>`;}).join('')}`;
 }
+function wAvail(w){return w.tier===1||(w.tier===2&&(G.stage>=3||G.p2))||(w.tier===3&&G.p2);}
+function campWeapons(){
+  const o=owned();if(!o.find(h=>h.id===G.campHero))G.campHero=o[0].id;const h=G.roster[G.campHero],cur=wOf(h);
+  const holder=wid=>o.find(x=>x.wpn===wid);
+  const row=(id,w,btn)=>`<div class="shopItem"><div class="ico">${w.ico}</div><div class="sinfo"><b style="color:${WTIERC[w.tier]}">${w.n}</b> <span class="small">[${WTIER[w.tier]}]</span><div class="small">${wDesc(w)}${holder(id)?` · ใช้อยู่: ${holder(id).name}`:''}</div></div>${btn}</div>`;
+  const mine=G.wpns.map(id=>row(id,WEAPONS[id],h.wpn===id?`<button class="btn sm" data-act="wun" data-id="${h.id}">ถอด</button>`:`<button class="btn sm gold" data-act="weq" data-id="${h.id}" data-w="${id}">ให้${h.name}ใช้</button>`)).join('');
+  const shop=Object.entries(WEAPONS).filter(([id,w])=>!G.wpns.includes(id));
+  const lockedN=shop.filter(([id,w])=>!wAvail(w)).length;
+  return `<div class="chips">${o.map(x=>`<div class="chip ${x.id===h.id?'on':''}" data-act="pickHero" data-id="${x.id}" title="${x.name}">${sprImg(x.spr,x.pal,40)}</div>`).join('')}</div>
+  <div class="hcard" style="margin-bottom:10px">${sprImg(h.spr,h.pal,72)}<div class="info"><div class="nm">${h.name} ${roleTag(h.role)}</div><div class="st">${hpLine(h)}</div><div class="wcur">${h.wpn?`ถืออยู่: ${cur.ico} ${cur.n} (${wDesc(cur)})`:'ยังไม่มีอาวุธ'}</div></div></div>
+  <div class="sect">🎒 อาวุธของทีม (ใส่ได้คนละ 1 ชิ้น ถ้าให้คนใหม่ใช้ จะถอดจากคนเดิมให้อัตโนมัติ)</div>${mine||'<p class="small">ยังไม่มีอาวุธ ซื้อจากร้านตีเหล็กด้านล่างได้เลย</p>'}
+  <div class="sect" style="margin-top:12px">⚒️ ร้านตีเหล็ก</div>${shop.filter(([id,w])=>wAvail(w)).map(([id,w])=>row(id,w,`<button class="btn sm gold" data-act="wbuy" data-id="${h.id}" data-w="${id}" ${G.gold<w.p?'disabled':''}>ซื้อ 💰${w.p}</button>`)).join('')||'<p class="small">ซื้อครบทุกชิ้นแล้ว!</p>'}
+  ${lockedN?`<p class="small" style="margin-top:8px">🔒 ยังมีอาวุธอีก ${lockedN} ชิ้นที่จะวางขายเมื่อเดินทางไปไกลขึ้น${G.p2?'':' (อาวุธระดับตำนานขายในภาค 2)'}</p>`:''}`;
+}
+function unequip(h){const w=wOf(h);if(!h.wpn)return;if(w.hp){h.maxHp-=w.hp;h.hp=Math.min(h.hp,h.maxHp);if(h.hp<=0)h.hp=1;}h.wpn=null;}
+function equip(h,wid){const prev=owned().find(x=>x.wpn===wid);if(prev)unequip(prev);unequip(h);h.wpn=wid;const w=WEAPONS[wid];if(w.hp){h.maxHp+=w.hp;h.hp+=w.hp;}}
 const SHOP=[
  {id:'pot',ico:'🧪',n:'ยาฟื้นฟู',d:'ใช้ฮีลเพื่อน 30 HP ระหว่างต่อสู้',p:30,ok:()=>true,f:()=>G.potions++},
  {id:'fire',ico:'🔥',n:'พักรอบกองไฟ',d:'ฟื้น HP เต็มให้ฮีโร่ทุกคน',p:45,ok:()=>owned().some(h=>h.hp<h.maxHp),f:()=>owned().forEach(h=>h.hp=h.maxHp)},
@@ -1101,6 +1329,9 @@ $('#campBody').onclick=async e=>{
   else if(act==='learn'){const s=HEROES[id].skills.find(x=>x.id===b.dataset.s);if(G.gold<s.price)return;G.gold-=s.price;h.sk[s.id]=1;SFX.buy();}
   else if(act==='upSkill'){const lv=h.sk[b.dataset.s],c=skillCost(lv);if(G.gold<c||lv>=3)return;G.gold-=c;h.sk[b.dataset.s]=lv+1;SFX.buy();}
   else if(act==='train'){const c=trainCost(h);if(G.gold<c)return;G.gold-=c;h.train++;h.maxHp+=8;h.hp+=8;h.atk+=1;SFX.buy();}
+  else if(act==='wbuy'){const w=WEAPONS[b.dataset.w];if(!w||G.gold<w.p||G.wpns.includes(b.dataset.w))return;G.gold-=w.p;G.wpns.push(b.dataset.w);if(!h.wpn)equip(h,b.dataset.w);SFX.buy();}
+  else if(act==='weq'){equip(h,b.dataset.w);SFX.shield();}
+  else if(act==='wun'){unequip(h);SFX.sel();}
   else if(act==='buy'){const it=SHOP.find(x=>x.id===id);if(G.gold<it.p||!it.ok())return;G.gold-=it.p;it.f();SFX.buy();}
   renderCamp();saveGame();
 };
@@ -1157,6 +1388,7 @@ $('#btnRetry').onclick=()=>{overlay('gameover',false);restore(G.snap);G.stats.re
 $('#btnRetryCamp').onclick=()=>{overlay('gameover',false);restore(G.snapAtCamp||G.snap);G.stats.retries++;openCamp();};
 $('#btnToTitle').onclick=()=>{overlay('gameover',false);toTitle();};
 $('#btnAgain').onclick=()=>{overlay('ending',false);toTitle();};
+$('#btnPhase2').onclick=async()=>{SFX.sel();overlay('ending',false);setSky('linear-gradient(#2a1206,#6a3a14)');await talk(P2_INTRO);G.campTab='recruit';openCamp();};
 $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'🔊';};
 function toTitle(){
   G.inBattle=false;fxClearAll&&G.heroes&&fxClearAll();setSky('linear-gradient(#0b0718,#1a1035)');show('title');
@@ -1168,7 +1400,7 @@ function toTitle(){
 makeStars();
 $('#titleLantern').innerHTML=sprImg('lantern',{},100);
 $('#titleParty').innerHTML=HERO_ORDER.map(k=>sprImg(HEROES[k].spr,HEROES[k].pal,56)).join('');
-$('#howRoles').innerHTML=HERO_ORDER.map(id=>{const d=HEROES[id];return `<li><b>${d.name}</b> ${roleTag(d.role)} ${ROLES[d.role].d}${d.price?` · จ้าง 💰${d.price}`:' · <i>อยู่ในทีมตั้งแต่เริ่ม</i>'}</li>`;}).join('');
+$('#howRoles').innerHTML=HERO_ORDER.map(id=>{const d=HEROES[id];return `<li><b>${d.name}</b> ${roleTag(d.role)} ${ROLES[d.role].d}${d.price?` · จ้าง 💰${d.price}`:' · <i>อยู่ในทีมตั้งแต่เริ่ม</i>'}${d.p2?' · 🔒 <b>ปลดล็อกภาค 2</b>':''}${d.passive?`<br>&nbsp;&nbsp;${d.passive.name}: ${d.passive.d}`:''}</li>`;}).join('');
 G={heroes:[],enemies:[],combo:{}};toTitle();
 </script>
 </body>
