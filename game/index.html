@@ -1946,7 +1946,7 @@ function formSpr(h){const k=h.form&&h.form.k;return k==='egg'?spriteURL('egg',{}
 function heroDown(h){
   if(h.form)return;if(h.wolf)h.wolf=0;floatTxt(h,'💀 ล้ม!','info');SFX.die();h.st={};h.barrier=0;h.hp=0;
   const P=HEROES[h.id].passive;
-  if(P&&!h.reviveUsed){h.reviveUsed=true;h.form={k:P.form,r:P.r,fresh:true};
+  if(P&&P.form&&!h.reviveUsed){h.reviveUsed=true;h.form={k:P.form,r:P.r,fresh:true};
     if(h.el)h.el.querySelector('.spr').src=formSpr(h);const egg=P.form==='egg';playFx(P.form==='coffin'?'summon':egg?'burning':'blinkOut',h,P.form==='coffin'?{palette:FXPAL.sand}:egg?{life:1.5}:{palette:FXPAL.blood});
     floatTxt(h,egg?'🥚 กลายเป็นไข่ไฟ!':P.form==='coffin'?'⚱️ กลายเป็นโลงศพ!':'🦇 กลายเป็นค้างคาว!','info');
     say(`${h.name}ล้มลง... แต่${egg?'ร่างลุกเป็นไฟแล้วกลายเป็นไข่ฟีนิกซ์':P.form==='coffin'?'ร่างกลายเป็นโลงศพทองคำ':'ร่างแตกเป็นค้างคาวโลหิต'} (ฟื้นใน ${P.r} รอบ)`);return;}
