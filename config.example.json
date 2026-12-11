@@ -1,0 +1,14 @@
+{
+  "product_url": "https://shopee.co.th/product/123456789/987654321",
+  "variations": ["สีดำ", "XL"],
+  "quantity": 1,
+  "start_time": "2026-12-12 00:00:00",
+  "open_before_seconds": 20,
+  "mode": "buy_now",
+  "place_order": false,
+  "payment_method": null,
+  "max_duration_seconds": 120,
+  "retry_interval_ms": 300,
+  "headless": false,
+  "profile_dir": "profile"
+}
