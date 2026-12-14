@@ -17,6 +17,7 @@ function uploadFile($file, $uploadDir, $prefix = '') {
     // ประเภทไฟล์ที่อนุญาต
     $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/jpg'];
     if (!in_array($file['type'], $allowedTypes)) {
+        $GLOBALS['upload_error'] = 'รองรับเฉพาะไฟล์ JPG, PNG หรือ GIF';
         return false;
     }
     
@@ -27,7 +28,7 @@ function uploadFile($file, $uploadDir, $prefix = '') {
     
     // สร้างโฟลเดอร์ถ้าไม่มี
     if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
+        @mkdir($uploadDir, 0755, true);
     }
     
     // ย้ายไฟล์ไปยังโฟลเดอร์ปลายทาง
@@ -35,7 +36,27 @@ function uploadFile($file, $uploadDir, $prefix = '') {
         return $filename;
     }
     
+    $GLOBALS['upload_error'] = 'บันทึกไฟล์ลงเซิร์ฟเวอร์ไม่ได้ (โฟลเดอร์ ' . $uploadDir . ' ไม่มีสิทธิ์เขียน) กรุณาแจ้งผู้ดูแลระบบ';
     return false;
+}
+
+/**
+ * แปลงรหัสข้อผิดพลาดการอัปโหลดเป็นข้อความภาษาไทย
+ */
+function uploadErrorMessage($code) {
+    switch ($code) {
+        case UPLOAD_ERR_INI_SIZE:
+        case UPLOAD_ERR_FORM_SIZE:
+            return 'ไฟล์โลโก้ใหญ่เกินไป (เซิร์ฟเวอร์รับได้ไม่เกิน ' . ini_get('upload_max_filesize') . ') กรุณาเลือกรูปที่เล็กลง';
+        case UPLOAD_ERR_PARTIAL:
+            return 'อัปโหลดโลโก้ไม่สมบูรณ์ กรุณาลองใหม่อีกครั้ง';
+        case UPLOAD_ERR_NO_TMP_DIR:
+        case UPLOAD_ERR_CANT_WRITE:
+        case UPLOAD_ERR_EXTENSION:
+            return 'เซิร์ฟเวอร์บันทึกไฟล์ไม่ได้ (รหัส ' . (int)$code . ') กรุณาแจ้งผู้ดูแลระบบ';
+        default:
+            return 'เกิดข้อผิดพลาดในการอัพโหลดโลโก้ทีม (รหัส ' . (int)$code . ')';
+    }
 }
 
 /**

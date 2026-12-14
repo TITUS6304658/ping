@@ -8,7 +8,10 @@ $error   = '';
 $submissionSuccess = false; // <-- ใช้เปิดป๊อปอัพสำเร็จ
 
 // ประมวลผลเมื่อส่งฟอร์ม
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && !empty($_SERVER['CONTENT_LENGTH'])) {
+    // ข้อมูลที่ส่งมาใหญ่เกิน post_max_size ของเซิร์ฟเวอร์ PHP จะทิ้งข้อมูลทั้งหมด
+    $error = createAlert('ไฟล์ที่อัปโหลดมีขนาดใหญ่เกินไป (เซิร์ฟเวอร์รับได้ไม่เกิน ' . ini_get('post_max_size') . ') กรุณาเลือกรูปที่เล็กลงแล้วลองใหม่', 'error');
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // กันส่งฟอร์มถ้ายังไม่ยอมรับ PDPA (ต้องมี pdpa_consent = "1")
     if (empty($_POST['pdpa_consent']) || $_POST['pdpa_consent'] !== '1') {
@@ -46,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!isset($_FILES['team_logo']) || $_FILES['team_logo']['error'] === UPLOAD_ERR_NO_FILE) {
                 $errors[] = 'ข้อมูลทีม: กรุณาอัพโหลดโลโก้ทีม';
             } elseif ($_FILES['team_logo']['error'] !== UPLOAD_ERR_OK) {
-                $errors[] = 'ข้อมูลทีม: เกิดข้อผิดพลาดในการอัพโหลดโลโก้ทีม';
+                $errors[] = 'ข้อมูลทีม: ' . uploadErrorMessage($_FILES['team_logo']['error']);
             }
             
             // ตรวจสอบสมาชิกหลัก 5 คน (ไม่บังคับรูปตัวละครแล้ว)
@@ -164,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // อัพโหลดโลโก้ทีม (บังคับแล้ว)
             $teamLogo = uploadFile($_FILES['team_logo'], 'uploads/logos/', 'logo_');
             if ($teamLogo === false) {
-                throw new Exception('ไฟล์โลโก้ทีมไม่ถูกต้อง');
+                throw new Exception('ข้อมูลทีม: ' . ($GLOBALS['upload_error'] ?? 'ไฟล์โลโก้ทีมไม่ถูกต้อง'));
             }
             
             $stmt->execute([
@@ -874,6 +877,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           scrollToFirstInvalid();
         }
       });
+
+      // ===== ย่อรูปโลโก้ก่อนอัปโหลด (กันไฟล์ใหญ่เกินที่เซิร์ฟเวอร์รับได้ และแปลงไฟล์ที่ไม่รองรับเป็น JPG) =====
+      (function(){
+        var input = document.getElementById('team_logo');
+        if (!input || !window.URL || !window.DataTransfer) return;
+        var MAX_BYTES = 1024 * 1024, MAX_SIDE = 1024;
+        input.addEventListener('change', function(){
+          var f = input.files && input.files[0];
+          if (!f) return;
+          if (/^image\/(jpeg|png|gif)$/.test(f.type) && f.size <= MAX_BYTES) return; // เล็กพอแล้ว ไม่ต้องย่อ
+          var url = URL.createObjectURL(f), img = new Image();
+          img.onload = function(){
+            var scale = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
+            var c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            c.toBlob(function(blob){
+              if (!blob) return;
+              var nf = new File([blob], f.name.replace(/\.[^.]+$/, '') + '.jpg', {type: 'image/jpeg'});
+              var dt = new DataTransfer(); dt.items.add(nf); input.files = dt.files;
+              var label = input.nextElementSibling;
+              if (label) label.textContent = '✅ ' + nf.name + ' (ย่อขนาดแล้ว ' + Math.round(nf.size / 1024) + ' KB)';
+            }, 'image/jpeg', 0.85);
+          };
+          img.onerror = function(){
+            URL.revokeObjectURL(url);
+            alert('เปิดไฟล์รูปนี้ไม่ได้ (เช่น ไฟล์ HEIC จาก iPhone) กรุณาใช้ไฟล์ JPG หรือ PNG');
+            input.value = '';
+          };
+          img.src = url;
+        });
+      })();
 
       // ===== Success Popup =====
       var PHP_SUCCESS = <?php echo $submissionSuccess ? 'true' : 'false'; ?>;
