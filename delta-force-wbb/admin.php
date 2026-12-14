@@ -256,6 +256,10 @@ if (isset($_GET['delete_team']) && $_GET['delete_team'] !== '') {
             }
         }
 
+        // ลบสมาชิกและโค้ชของทีม (ไม่พึ่ง FOREIGN KEY)
+        $pdo->prepare("DELETE FROM dfm_team_members WHERE team_id = ?")->execute([$teamId]);
+        $pdo->prepare("DELETE FROM dfm_team_advisors WHERE team_id = ?")->execute([$teamId]);
+
         // ลบทีม
         $stmt = $pdo->prepare("DELETE FROM dfm_teams WHERE id = ?");
         $stmt->execute([$teamId]);
