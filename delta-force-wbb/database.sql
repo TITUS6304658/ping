@@ -1,9 +1,9 @@
--- database.sql - สร้างฐานข้อมูลและตาราง
-CREATE DATABASE IF NOT EXISTS etech_pubg;
-USE etech_pubg;
+-- database.sql - ตารางสำหรับ Delta Force Mobile (WBB | DFM Operation)
+-- ใช้ชื่อตารางขึ้นต้นด้วย dfm_ แยกจากข้อมูล VALORANT เดิม (ข้อมูลเดิมไม่ถูกลบ)
+-- วิธีใช้: ใน phpMyAdmin เลือกฐานข้อมูล (เช่น etech_valo) แล้วไปแท็บ Import เลือกไฟล์นี้
 
 -- ตารางข้อมูลทีม
-CREATE TABLE IF NOT EXISTS teams (
+CREATE TABLE IF NOT EXISTS dfm_teams (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) NOT NULL,
     phone VARCHAR(20) NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS teams (
 );
 
 -- ตารางสมาชิกทีม
-CREATE TABLE IF NOT EXISTS team_members (
+CREATE TABLE IF NOT EXISTS dfm_team_members (
     id INT AUTO_INCREMENT PRIMARY KEY,
     team_id INT,
     member_type ENUM('main', 'reserve') NOT NULL,
@@ -26,16 +26,16 @@ CREATE TABLE IF NOT EXISTS team_members (
     game_character VARCHAR(100) NOT NULL,
     character_image VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+    FOREIGN KEY (team_id) REFERENCES dfm_teams(id) ON DELETE CASCADE
 );
 
 -- ตารางอาจารย์ที่ปรึกษา
-CREATE TABLE IF NOT EXISTS team_advisors (
+CREATE TABLE IF NOT EXISTS dfm_team_advisors (
     id INT AUTO_INCREMENT PRIMARY KEY,
     team_id INT,
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
     phone VARCHAR(20) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+    FOREIGN KEY (team_id) REFERENCES dfm_teams(id) ON DELETE CASCADE
 );

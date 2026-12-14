@@ -151,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             
             // บันทึกข้อมูลทีม
-            $stmt = $pdo->prepare("INSERT INTO teams (email, phone, team_name, team_logo) VALUES (?, ?, ?, ?)");
+            $stmt = $pdo->prepare("INSERT INTO dfm_teams (email, phone, team_name, team_logo) VALUES (?, ?, ?, ?)");
             
             // อัพโหลดโลโก้ทีม (บังคับแล้ว)
             $teamLogo = uploadFile($_FILES['team_logo'], 'uploads/logos/', 'logo_');
@@ -170,7 +170,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             // บันทึกสมาชิกหลัก 5 คน (รูปตัวละคร optional)
             $memberStmt = $pdo->prepare("
-                INSERT INTO team_members 
+                INSERT INTO dfm_team_members 
                     (team_id, member_type, first_name, last_name, class_level, age, phone, school, game_character, character_image) 
                 VALUES 
                     (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -243,7 +243,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             // บันทึกอาจารย์ที่ปรึกษา (ไม่บังคับ ถ้ามีข้อมูลค่อยบันทึก)
             if ($advisorHasAny) {
-                $advisorStmt = $pdo->prepare("INSERT INTO team_advisors (team_id, first_name, last_name, phone) VALUES (?, ?, ?, ?)");
+                $advisorStmt = $pdo->prepare("INSERT INTO dfm_team_advisors (team_id, first_name, last_name, phone) VALUES (?, ?, ?, ?)");
                 $advisorStmt->execute([
                     $teamId,
                     $advisorFirst,

@@ -80,9 +80,9 @@ if (isset($_GET['export']) && $_GET['export'] == '1') {
                COUNT(CASE WHEN tm.member_type = 'reserve' THEN 1 END) AS reserve_members,
                ta.first_name AS advisor_first_name,
                ta.last_name  AS advisor_last_name
-        FROM teams t 
-        LEFT JOIN team_members tm ON t.id = tm.team_id 
-        LEFT JOIN team_advisors ta ON t.id = ta.team_id
+        FROM dfm_teams t 
+        LEFT JOIN dfm_team_members tm ON t.id = tm.team_id 
+        LEFT JOIN dfm_team_advisors ta ON t.id = ta.team_id
         GROUP BY t.id 
         ORDER BY t.created_at DESC
     ";
@@ -95,7 +95,7 @@ if (isset($_GET['export']) && $_GET['export'] == '1') {
         $ph = implode(',', array_fill(0, count($teamIds), '?'));
         $sqlMembers = "
             SELECT team_id, member_type, first_name, last_name, class_level, age, phone, school, game_character, character_image, id
-            FROM team_members
+            FROM dfm_team_members
             WHERE team_id IN ($ph)
             ORDER BY member_type, id
         ";
@@ -237,7 +237,7 @@ if (isset($_GET['delete_team']) && $_GET['delete_team'] !== '') {
         $pdo->beginTransaction();
 
         // ลบโลโก้ทีม
-        $stmt = $pdo->prepare("SELECT team_logo FROM teams WHERE id = ?");
+        $stmt = $pdo->prepare("SELECT team_logo FROM dfm_teams WHERE id = ?");
         $stmt->execute([$teamId]);
         $teamRow = $stmt->fetch(PDO::FETCH_ASSOC);
         if ($teamRow && !empty($teamRow['team_logo'])) {
@@ -246,7 +246,7 @@ if (isset($_GET['delete_team']) && $_GET['delete_team'] !== '') {
         }
 
         // ลบรูปตัวละครทั้งหมดของทีม
-        $stmt = $pdo->prepare("SELECT character_image FROM team_members WHERE team_id = ?");
+        $stmt = $pdo->prepare("SELECT character_image FROM dfm_team_members WHERE team_id = ?");
         $stmt->execute([$teamId]);
         $memImgs = $stmt->fetchAll(PDO::FETCH_ASSOC);
         foreach ($memImgs as $mi) {
@@ -257,7 +257,7 @@ if (isset($_GET['delete_team']) && $_GET['delete_team'] !== '') {
         }
 
         // ลบทีม
-        $stmt = $pdo->prepare("DELETE FROM teams WHERE id = ?");
+        $stmt = $pdo->prepare("DELETE FROM dfm_teams WHERE id = ?");
         $stmt->execute([$teamId]);
 
         $pdo->commit();
@@ -276,9 +276,9 @@ $teamsQuery = "
            COUNT(CASE WHEN tm.member_type = 'reserve' THEN 1 END) AS reserve_members,
            ta.first_name AS advisor_first_name,
            ta.last_name  AS advisor_last_name
-    FROM teams t 
-    LEFT JOIN team_members tm ON t.id = tm.team_id 
-    LEFT JOIN team_advisors ta ON t.id = ta.team_id
+    FROM dfm_teams t 
+    LEFT JOIN dfm_team_members tm ON t.id = tm.team_id 
+    LEFT JOIN dfm_team_advisors ta ON t.id = ta.team_id
     GROUP BY t.id 
     ORDER BY t.created_at DESC
 ";
@@ -292,9 +292,9 @@ $statsQuery = "
         COUNT(CASE WHEN tm.member_type = 'main' THEN 1 END)    AS main_members,
         COUNT(CASE WHEN tm.member_type = 'reserve' THEN 1 END) AS reserve_members,
         COUNT(DISTINCT ta.id) AS total_advisors
-    FROM teams t 
-    LEFT JOIN team_members tm ON t.id = tm.team_id 
-    LEFT JOIN team_advisors ta ON t.id = ta.team_id
+    FROM dfm_teams t 
+    LEFT JOIN dfm_team_members tm ON t.id = tm.team_id 
+    LEFT JOIN dfm_team_advisors ta ON t.id = ta.team_id
 ";
 $stats = $pdo->query($statsQuery)->fetch(PDO::FETCH_ASSOC);
 ?>

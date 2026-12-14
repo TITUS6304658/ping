@@ -10,9 +10,9 @@ $teamsQuery = "
            COUNT(CASE WHEN tm.member_type = 'reserve' THEN 1 END) as reserve_members,
            ta.first_name as advisor_first_name,
            ta.last_name as advisor_last_name
-    FROM teams t 
-    LEFT JOIN team_members tm ON t.id = tm.team_id 
-    LEFT JOIN team_advisors ta ON t.id = ta.team_id
+    FROM dfm_teams t 
+    LEFT JOIN dfm_team_members tm ON t.id = tm.team_id 
+    LEFT JOIN dfm_team_advisors ta ON t.id = ta.team_id
     GROUP BY t.id 
     ORDER BY t.created_at DESC
 ";
@@ -27,9 +27,9 @@ $statsQuery = "
         COUNT(CASE WHEN tm.member_type = 'main' THEN 1 END) as main_members,
         COUNT(CASE WHEN tm.member_type = 'reserve' THEN 1 END) as reserve_members,
         COUNT(DISTINCT ta.id) as total_advisors
-    FROM teams t 
-    LEFT JOIN team_members tm ON t.id = tm.team_id 
-    LEFT JOIN team_advisors ta ON t.id = ta.team_id
+    FROM dfm_teams t 
+    LEFT JOIN dfm_team_members tm ON t.id = tm.team_id 
+    LEFT JOIN dfm_team_advisors ta ON t.id = ta.team_id
 ";
 
 $stats = $pdo->query($statsQuery)->fetch(PDO::FETCH_ASSOC);
@@ -470,7 +470,7 @@ $stats = $pdo->query($statsQuery)->fetch(PDO::FETCH_ASSOC);
     <div class="container">
         <div class="header">
             <h1>📊 Dashboard</h1>
-            <p>E-TECH UPRISING SQUAD Tournament</p>
+            <p>Delta Force Mobile White Blue Blood Tournament (WBB | DFM Operation)</p>
             <p>สรุปข้อมูลทีมที่ลงทะเบียน</p>
         </div>
         
@@ -482,14 +482,22 @@ $stats = $pdo->query($statsQuery)->fetch(PDO::FETCH_ASSOC);
             
             <!-- ข้อมูลการแข่งขันและรหัสผ่าน -->
             <div class="competition-info">
-                <img src="img/LINE OA.jpg" alt="ตารางการแข่งขัน" class="competition-image">
+                <a href="https://line.me/ti/g2/rQOBHaVE4Y0PdbHp2G07e1dCcPvbxpmvq3jGQg?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">
+                    <img src="img/line_openchat_qr.png" alt="QR Code LINE OpenChat WBB | DFM Operation" class="competition-image">
+                </a>
                 <div class="password-box">
                     <h4>🔑 ข้อมูลการเข้าร่วมการแข่งขัน</h4>
                     <p>
-                        รหัสผ่านเข้าห้อง: <span class="password-display">eyc168</span>
+                        LINE OpenChat: <strong>WBB | DFM Operation</strong>
+                    </p>
+                    <p>
+                        รหัสผ่านเข้า OpenChat: <span class="password-display">WBB26</span>
+                    </p>
+                    <p>
+                        Discord: <strong>WBB | DFM Operation</strong>
                     </p>
                     <p class="password-note">
-                        กรุณาเก็บรหัสผ่านนี้ไว้สำหรับเข้าร่วมการแข่งขัน
+                        สแกน QR Code หรือกดที่ QR Code เพื่อเข้ากลุ่ม LINE OpenChat
                     </p>
                 </div>
             </div>

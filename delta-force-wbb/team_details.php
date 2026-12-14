@@ -10,7 +10,7 @@ if (!$teamId) {
 }
 
 // ดึงข้อมูลทีม
-$teamQuery = "SELECT * FROM teams WHERE id = ?";
+$teamQuery = "SELECT * FROM dfm_teams WHERE id = ?";
 $team = $pdo->prepare($teamQuery);
 $team->execute([$teamId]);
 $teamData = $team->fetch(PDO::FETCH_ASSOC);
@@ -21,13 +21,13 @@ if (!$teamData) {
 }
 
 // ดึงข้อมูลสมาชิก
-$membersQuery = "SELECT * FROM team_members WHERE team_id = ? ORDER BY member_type, id";
+$membersQuery = "SELECT * FROM dfm_team_members WHERE team_id = ? ORDER BY member_type, id";
 $members = $pdo->prepare($membersQuery);
 $members->execute([$teamId]);
 $membersData = $members->fetchAll(PDO::FETCH_ASSOC);
 
 // ดึงข้อมูลอาจารย์ที่ปรึกษา
-$advisorQuery = "SELECT * FROM team_advisors WHERE team_id = ?";
+$advisorQuery = "SELECT * FROM dfm_team_advisors WHERE team_id = ?";
 $advisor = $pdo->prepare($advisorQuery);
 $advisor->execute([$teamId]);
 $advisorData = $advisor->fetch(PDO::FETCH_ASSOC);
