@@ -1,0 +1,76 @@
+/* theme-external.css - โทนสีน้ำเงินกรมท่า/ขาว สำหรับเว็บรับสมัครโรงเรียนภายนอก
+   (โหลดหลัง styles.css เพื่อให้ต่างจากเว็บ E-TECH ที่เป็นโทนทอง/ม่วง) */
+
+body {
+    background: linear-gradient(135deg, #0b1d3a 0%, #1e3a8a 55%, #0e7490 100%);
+    font-family: 'Kanit', 'Segoe UI', Tahoma, sans-serif;
+}
+
+.header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    border-bottom: 4px solid #38bdf8;
+}
+
+.ext-badge {
+    display: inline-block;
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.accordion-header {
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+}
+.accordion-header:hover {
+    background: linear-gradient(135deg, #1d4ed8, #172554);
+}
+.accordion-section:hover,
+.accordion-content .member-section:hover,
+.member-section:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.15);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
+}
+
+.member-section h4 {
+    color: #1d4ed8;
+    border-bottom-color: #1d4ed8;
+}
+.reserve-member { border-color: #0891b2; }
+.reserve-member h4 {
+    color: #0891b2;
+    border-bottom-color: #0891b2;
+}
+
+.file-input-display { background: #1e3a8a; }
+.file-input-display:hover { background: #172554; }
+
+.submit-btn { background: linear-gradient(45deg, #1d4ed8, #0ea5e9); }
+.dashboard-btn { background: linear-gradient(45deg, #1e3a8a, #3b82f6); }
+
+.form-section { border-left-color: #2563eb; }
+
+/* หน้า admin / รายละเอียดทีม / dashboard */
+.admin-header { background: linear-gradient(45deg, #0f172a, #1e3a8a); }
+.stat-card-admin { background: #1e3a8a; }
+.team-header { background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%); }
+.member-card { border-left-color: #2563eb; }
+.reserve-member-card { border-left-color: #0891b2; }
+.back-btn { background: #1e3a8a; }
+.back-btn:hover { background: #172554; }
+.password-box { border-left-color: #2563eb; }
+.password-display { color: #1d4ed8; border-color: #1d4ed8; }
+.pdpa-btn, .btn.primary { background: #1d4ed8; }
+
+/* ข้อความ label มีเครื่องหมาย * อยู่แล้ว ไม่ต้องให้ CSS เติมซ้ำ */
+.form-group label:has(+ input[required]):after { content: ""; }
