@@ -382,10 +382,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && !empty($_SERVER['C
                             <div class="form-group">
                                 <label for="team_logo">อัพโหลดโลโก้ทีม: *</label>
                                 <div class="file-input-wrapper">
-                                    <input type="file" name="team_logo" id="team_logo" accept="image/*" required>
-                                    <label for="team_logo" class="file-input-display">เลือกไฟล์โลโก้ทีม</label>
+                                    <input type="file" name="team_logo" id="team_logo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+                                    <label for="team_logo" class="file-input-display">เลือกไฟล์โลโก้ทีม (.jpg / .jpeg / .png)</label>
                                 </div>
-                                <div class="help-text">กรุณาเลือกไฟล์รูปภาพสำหรับโลโก้ทีม (บังคับ)</div>
+                                <div class="help-text">รองรับเฉพาะไฟล์ .jpg, .jpeg และ .png เท่านั้น (บังคับ)</div>
                                 <div class="error-text"></div>
                             </div>
                         </div>
@@ -886,7 +886,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && !empty($_SERVER['C
         input.addEventListener('change', function(){
           var f = input.files && input.files[0];
           if (!f) return;
-          if (/^image\/(jpeg|png|gif)$/.test(f.type) && f.size <= MAX_BYTES) return; // เล็กพอแล้ว ไม่ต้องย่อ
+          // รับเฉพาะ .jpg .jpeg .png
+          if (!/\.(jpe?g|png)$/i.test(f.name) || !/^image\/(jpeg|png)$/.test(f.type)) {
+            alert('รองรับเฉพาะไฟล์รูป .jpg, .jpeg และ .png เท่านั้น\nไฟล์ที่เลือก: ' + f.name);
+            input.value = '';
+            input.dispatchEvent(new Event('change'));
+            return;
+          }
+          if (f.size <= MAX_BYTES) return; // เล็กพอแล้ว ไม่ต้องย่อ
           var url = URL.createObjectURL(f), img = new Image();
           img.onload = function(){
             var scale = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
@@ -906,7 +913,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && !empty($_SERVER['C
           };
           img.onerror = function(){
             URL.revokeObjectURL(url);
-            alert('เปิดไฟล์รูปนี้ไม่ได้ (เช่น ไฟล์ HEIC จาก iPhone) กรุณาใช้ไฟล์ JPG หรือ PNG');
+            alert('เปิดไฟล์รูปนี้ไม่ได้ กรุณาใช้ไฟล์ .jpg, .jpeg หรือ .png');
             input.value = '';
           };
           img.src = url;

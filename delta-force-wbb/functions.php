@@ -15,14 +15,16 @@ function uploadFile($file, $uploadDir, $prefix = '') {
     }
     
     // ประเภทไฟล์ที่อนุญาต
-    $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/jpg'];
-    if (!in_array($file['type'], $allowedTypes)) {
-        $GLOBALS['upload_error'] = 'รองรับเฉพาะไฟล์ JPG, PNG หรือ GIF';
+    // รับเฉพาะ .jpg .jpeg .png (ตรวจทั้งนามสกุลไฟล์และชนิดไฟล์)
+    $allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/pjpeg'];
+    $allowedExt   = ['jpg', 'jpeg', 'png'];
+    $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($file['type'], $allowedTypes) || !in_array($extension, $allowedExt)) {
+        $GLOBALS['upload_error'] = 'รองรับเฉพาะไฟล์ .jpg, .jpeg และ .png เท่านั้น';
         return false;
     }
     
     // สร้างชื่อไฟล์ใหม่
-    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
     $filename = $prefix . uniqid() . '.' . $extension;
     $uploadPath = $uploadDir . $filename;
     
