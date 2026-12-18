@@ -473,7 +473,7 @@ $stats = $pdo->query($statsQuery)->fetch(PDO::FETCH_ASSOC);
     <div class="container">
         <div class="header">
             <h1>📊 Dashboard</h1>
-            <p>Delta Force Mobile White Blue Blood Tournament (WBB | DFM Operation)</p>
+            <p>Delta Force Mobile White Blue Blood Tournament (WBB | DFM Detonation)</p>
             <p>🏫 ประเภทโรงเรียนภายนอก</p>
             <p>สรุปข้อมูลทีมที่ลงทะเบียน</p>
         </div>
@@ -487,18 +487,18 @@ $stats = $pdo->query($statsQuery)->fetch(PDO::FETCH_ASSOC);
             <!-- ข้อมูลการแข่งขันและรหัสผ่าน -->
             <div class="competition-info">
                 <a href="https://line.me/ti/g2/rQOBHaVE4Y0PdbHp2G07e1dCcPvbxpmvq3jGQg?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">
-                    <img src="img/line_openchat_qr.png" alt="QR Code LINE OpenChat WBB | DFM Operation" class="competition-image">
+                    <img src="img/line_openchat_qr.png" alt="QR Code LINE OpenChat WBB | DFM Detonation" class="competition-image">
                 </a>
                 <div class="password-box">
                     <h4>🔑 ข้อมูลการเข้าร่วมการแข่งขัน</h4>
                     <p>
-                        LINE OpenChat: <strong>WBB | DFM Operation</strong>
+                        LINE OpenChat: <strong>WBB | DFM Detonation</strong>
                     </p>
                     <p>
                         รหัสผ่านเข้า OpenChat: <span class="password-display">WBB26</span>
                     </p>
                     <p>
-                        Discord: <strong>WBB | DFM Operation</strong>
+                        Discord: <strong>WBB | DFM Detonation</strong>
                     </p>
                     <p class="password-note">
                         สแกน QR Code หรือกดที่ QR Code เพื่อเข้ากลุ่ม LINE OpenChat

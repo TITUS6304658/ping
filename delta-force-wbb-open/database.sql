@@ -1,4 +1,4 @@
--- database.sql - ตารางสำหรับ Delta Force Mobile (WBB | DFM Operation) - รอบโรงเรียนภายนอก
+-- database.sql - ตารางสำหรับ Delta Force Mobile (WBB | DFM Detonation) - รอบโรงเรียนภายนอก
 -- ใช้ชื่อตารางขึ้นต้นด้วย dfm_ext_ แยกจากรอบ E-TECH (dfm_) และข้อมูล VALORANT เดิม
 -- วิธีใช้: ใน phpMyAdmin เลือกฐานข้อมูล (เช่น etech_valo) แล้วไปแท็บ Import เลือกไฟล์นี้
 

@@ -1,4 +1,4 @@
--- database.sql - ตารางสำหรับ Delta Force Mobile (WBB | DFM Operation)
+-- database.sql - ตารางสำหรับ Delta Force Mobile (WBB | DFM Detonation)
 -- ใช้ชื่อตารางขึ้นต้นด้วย dfm_ แยกจากข้อมูล VALORANT เดิม (ข้อมูลเดิมไม่ถูกลบ)
 -- วิธีใช้: ใน phpMyAdmin เลือกฐานข้อมูล (เช่น etech_valo) แล้วไปแท็บ Import เลือกไฟล์นี้
 
