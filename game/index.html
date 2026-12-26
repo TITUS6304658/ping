@@ -33,7 +33,7 @@ img.spr{image-rendering:pixelated;display:block}
 .btn.gold{background:linear-gradient(#ffdf6e,#e8a92a);color:#2a1800;border-color:#fff2b0;font-weight:600}
 .btn.sm{font-size:13px;padding:5px 10px;border-radius:8px;box-shadow:0 2px 0 #120c24}
 /* title */
-#title{align-items:center;justify-content:center;text-align:center;gap:16px;padding:20px}
+#title{align-items:center;justify-content:flex-start;text-align:center;gap:16px;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}#title>:first-child{margin-top:auto}#title>:last-child{margin-bottom:auto}
 #title h1{font-size:clamp(28px,calc(6*var(--vw)),52px);color:var(--gold);text-shadow:0 0 24px #ffb34e88,0 4px 0 #6a3a00;line-height:1.2}
 #title h2{font-size:clamp(15px,calc(3*var(--vw)),20px);color:var(--muted);font-weight:300;max-width:700px}
 #title .lantern{animation:bob 2.4s infinite ease-in-out;filter:drop-shadow(0 0 22px #ffbb44)}
