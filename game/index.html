@@ -100,7 +100,8 @@ img.spr{image-rendering:pixelated;display:block}
 .pip{width:12px;height:16px;border-radius:3px;background:#2d2350;border:1px solid #4a3c80}
 .pip.on{background:linear-gradient(#fff3a0,#ffb52e);border-color:#fff2b0;box-shadow:0 0 6px #ffc84e}
 .iconbtn{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text)}
-#field{flex:1;display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px;gap:10px;min-height:0;position:relative}
+#field{flex:1;display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px;gap:10px;min-height:0;position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-origin:50% 60%}
+#field.cam3d{transform:perspective(700px) rotateX(14deg) scale(1.06)}#field.cam3dL{transform:perspective(700px) rotateY(10deg) rotateX(6deg) scale(1.05)}#field.cam3dR{transform:perspective(700px) rotateY(-10deg) rotateX(6deg) scale(1.05)}
 #heroes{display:grid;grid-template-columns:repeat(2,auto);gap:4px 8px;align-content:center}
 #heroes .unit:nth-child(even){margin-top:34px}
 #enemies{display:flex;flex-wrap:wrap;gap:16px 8px;justify-content:flex-end;max-width:58%;align-content:center}
@@ -279,7 +280,7 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
  <div id="title" class="screen show">
   <div id="titleLantern" class="lantern"></div>
   <h1>ผู้พิทักษ์ตะเกียง<br><span style="font-size:.6em">ราตรีไม่สิ้นสุด</span></h1>
-  <h2>RPG เทิร์นเบส 5 ภาค 35 บท · ฮีโร่ 64 คน 320 สกิล · 📖 เนื้อเรื่องเสริม · 🛡️ ไอเทม MOBA · 🎴 การ์ด & เครื่องราง · 💎 ตู้คริสตัล · 📚 ประวัติเชื่อมโยงทุกตัว · 🗼 หอคอย · 🎰 กาชา · ระบบอาวุธ · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
+  <h2>RPG เทิร์นเบส 6 ภาค 41 บท · ฮีโร่ 72 คน 360 สกิล · เอฟเฟกต์ 3D · 📖 เนื้อเรื่องเสริม · 🛡️ ไอเทม MOBA · 🎴 การ์ด & เครื่องราง · 💎 ตู้คริสตัล · 📚 ประวัติเชื่อมโยงทุกตัว · 🗼 หอคอย · 🎰 กาชา · ระบบอาวุธ · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
   <div class="party" id="titleParty"></div>
   <div class="row">
    <button class="btn gold" id="btnStart">▶ เริ่มการเดินทางใหม่</button>
@@ -320,6 +321,7 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
     <li>⛰️ <b>ภาค 3</b>: จบภาค 2 แล้วไปต่อภาค 3 อีก 6 บทบนแดนเหนือเมฆ ได้ฮีโร่ 3 คนเข้าทีมฟรี (หลิน กังฟู, การ์โรว์ แทงค์ดูดเลือด, เซราฟีน่า นางฟ้า) และปลดล็อกเพิ่มทุกบทที่ผ่าน · ท่าไม้ตาย (สกิลที่ 5) ของทุกคนจะมีฉากคัตอินสุดอลังการ</li>
     <li>⚖️ <b>ภาค 4</b>: จบภาค 3 แล้วลงไปใต้พิภพอีก 6 บท และปลดล็อกระบบใหม่: ความยาก · ไอเทม MOBA · การ์ด/จี้/เครื่องราง · 💎 ตู้คริสตัล · เนื้อเรื่องเสริม</li>
     <li>🌊 <b>ภาค 5</b>: จบภาค 4 แล้วออกทะเลอีก 6 บท ได้พีช ไคไล และกัปตันโรซ่าเข้าทีมฟรี ทุกบทปลดล็อกฮีโร่ใหม่ (หมอ พยาบาล นักบวช นักกล้าม ยักษ์ลูกตุ้ม นักสู้ธาตุน้ำ นักกีฬา) และตู้คริสตัลมี ✦✦ ใหม่ 3 คน (หุ่นยนต์ หมอปีศาจ นางเงือก) · 💧 <b>เปียก</b>: ศัตรูที่เปียกโดนดาเมจจากทุกคนแรงขึ้น 20%</li>
+    <li>🌌 <b>ภาค 6</b>: จบภาค 5 แล้วขึ้นสู่อวกาศอีก 6 บท ได้โคเมท ซิเรียส และโนวาเข้าทีมฟรี ปลดล็อกดร.เวก้า โอไรอัน คิระ และตู้คริสตัลมี ✦✦ ใหม่ 2 คน (เนบิวลา เอคลิปส์) · 🪐 <b>ลอยตัว</b>: ศัตรูโดนแรงขึ้น 15% และตีเบาลง 30% · 🔗 <b>เชื่อม</b>: ดาเมจที่ตัวหนึ่งโดนส่งต่อไปตัวอื่นที่ถูกเชื่อม 35%</li>
     <li>🗼 <b>หอคอย</b>: ไต่ทีละชั้น ยิ่งสูงยิ่งยาก ทุก 5 ชั้นมีบอส ได้ 🎟️ คูปองเป็นรางวัล แพ้ก็ไม่เสียอะไร · 🎰 <b>กาชา</b>: ใช้คูปองสุ่มฮีโร่พิเศษ ✦ (มีแค่ในตู้), อาวุธ, คัมภีร์สกิล ฯลฯ เข้าได้จากปุ่มบนหน้าแรกหรือแท็บในค่ายพัก</li>
     <li>🏷️ <b>ตำแหน่งแบบ MOBA</b>: แทงค์ · ไฟท์เตอร์ · แอสซาซิน · เมจ · แครี่ · ซัพพอร์ต (บางคนเป็นลูกผสม เช่น เมจ/แทงค์) และมีป้าย 🏷️ บอกสไตล์สกิลสั้นๆ ใต้ชื่อทุกคน · สถานะใหม่: 🩸 เลือดไหล (เสียเลือดทุกท้ายรอบ ซ้อนกันได้) · 🃏 ไพ่ในมือ · ✊ ออร่า · 🐺 ร่างหมาป่า</li>
     <li>💾 <b>เซฟ</b>: เกมเซฟอัตโนมัติทุกครั้งที่ถึงค่ายพัก และกดปุ่ม 💾 ที่ค่ายเพื่อเซฟเองได้อีก 3 ช่อง ส่วน <b>รหัสเซฟ</b> ใช้คัดลอกเก็บไว้หรือย้ายไปเล่นต่อที่เครื่องอื่นได้ (โหลดได้ที่หน้าแรก)</li>
@@ -531,6 +533,20 @@ mutant:["...kkk....kkk...","..kGGGk..kGGGk..","..kGRGkkkkGRGk..","...kGGGGGGGGk.
 mecha:["...kkkkkkkkkk...","..kccccccccccck.","..kcRRkccckRRck.","..kccccccccccck.","...kkkcyyckkkk..",".kkcccccccccckk.","kcckcckRRkcckcck","kcck.ckRRkc.kcck","kyyk.cccccc.kyyk","kcck.kccccck.kck",".kk..kcckcck..k.",".....kcck.kcck..","....kccck.kccck.","....kyyyk.kyyyk.","....kkkkk.kkkkk.","................"],
 tentacle:["................",".......kk.......","......kGGk......",".....kGGGGk.....",".....kGkGGk.....","......kGGGk.....",".......kGGk.....","......kGGGk.....",".....kGGGk......",".....kGGk.......",".....kGGGk......","......kGGGk.....",".......kGGk.....","......kGGGGk....","....kkGGGGGGkk..","...kkkkkkkkkkkk."],
 abyssos:["..k...kkkk...k..",".kGk.kGGGGk.kGk.",".kGGkGGGGGGkGGk.","..kGGGyGGyGGGk..","...kGGGGGGGGk...","..kGGkwwwwkGGk..","..kGGGkkkkGGGk..",".kkGGGGGGGGGGkk.","kGGkGGGyyGGGkGGk","kGk.kGGGGGGk.kGk","kGk.kGGGGGGk.kGk","kGGk.kGGGGk.kGGk",".kGGk.kGGk.kGGk.","..kGGkkGGkkGGk..","...kkGGGGGGkk...","....kkkkkkkk...."],
+comet:["....kkkkkkk.....","...kaaaaaaak....","..kawwsssswak...","..kawsekseswk...","..kawssmsssak...","...kaaaaaaak....","..kkwwwwwwwkk...",".kwwkwRRwwkwwk..",".kwwkwwwwwkwwkkk",".kyk.kwwwwk.kccy",".kwk.kwwwwk..kk.","....kwwkwwk.....","....kwwkwwk.....","...kkkk.kkkk....","...kRRk.kRRk....","...kkk...kkk...."],
+sirius:[".....kkkkk......","....kyyyyyk.....","...kbbbbbbbk....","...kbkyyykbk....","...kbsekesbk....","....kbssssk.....","..kkkkbbbkkkk...",".kyyykbybkbbbk..","kyywyykbbkbybbk.","kywwwykbbkbbbbk.","kyywyykbbkbybbk.",".kyyyk.kbbkbbk..","..kkk.kbbkbbk...",".....kbbk.kbbk..",".....kyyk.kyyk..",".....kkk...kkk.."],
+nova:["....kkkkkk......","...kppppppk...y.","..kppyppppk..y..","..kpsssssk..y...","..kpsekesk.y....","...ksssmsk.k....","....kssssk.k....","..kkkcccckkk....",".kspkcpcckpsk...",".kk.kcccck.kk...","....kppppk......","...kppppppk.....","..kppppppppk....","....kskksk......","...kssk.kssk....","...kkk...kkk...."],
+vega:[".......y........","......kyk.......",".....kbbbk......","....kbbybbk.....","...kkkkkkkkk....","....ksssssk.....","....kseksek.kk..","....kssmssk.kwk.","...kkbbbbbkkkok.","..kbbbybbbbkwok.","..ksbbbbbbkokk..","...kbbbybbk.....","...kbbbbbbk.....","...kbbbbbbbk....","...kkkkkkkkk....","................"],
+orion:[".....kkkkk...kk.","....kgggggk.kyyk","....ksssssk.kffk","....ksekesk..kk.","....kssmssk..k..","..kkkkssskkkk.k.",".kssskdddkssskk.",".ksskdfffdkssk..",".kssk.dffd.kk...","..kk..dddd......","......dddd......",".....kddkddk....",".....kddkddk....",".....kssk.ksk...","....kddk..kddk..","....kkk...kkk..."],
+kira:[".y..............","yyy..kkkkk......",".y..kyyyyyk.....","...kyyhhyyyk....","...kysssssyk....","...kysekesyk....","....kssmssk.....","....kkssskk..y..","...kwwwwwwk.yyy.","..kswwywwwskky..","..kk.wwwww..k...","....kwwwwwk.....","....kwwwwwk.....",".....kskksk.....",".....kk..kk.....","................"],
+nebula:[".....kkkkk......","....kpppppk.....","...kpkkkkkpk....","...kkRkkkRkk....","...kpkkkkkpk....","..cckpppppk.....",".ccckkpppkk.....","..cckppppppk..c.","...kpkppppkpkcc.","..kpk.kppk.kkc..","..kk..kppk......","......kppk......",".....kppkppk....",".....kpk.kpk....","....kppk.kppk...","....kkk...kkk..."],
+eclipse:["...k.kkkkk.k....","..kyk.kyk.kyk...","...kkkkkkkkk....","...kdddddddk....","..kddkyyykddk...","..kdkyddyykdk...","..kdksssssk.k...","...kseksesk.....","...kkssmskk.....","..kddkkkkkddk...",".kdddddyddddk...",".kdkdddddddkdk..","..k.kdddddk.k...","...kdddddddk....","..kdddddddddk...","..kkkkkkkkkkk..."],
+starling:["................",".......k........","......kyk.......","......kyk.......",".kkkkkkykkkkkk..","..kyyyyyyyyyk...","...kyykyykyk....","....kyyyyyk.....","....kyyyyyk.....","...kyykkkyyk....","...kyk...kyk....","..kyk.....kyk...","..kk.......kk...","................","................","................"],
+meteor:["................","....kkkkkk......","...kllllllk.....","..kllRlllllk....",".klllllldllk....",".kllddllllllk...",".klllllRlllldk..",".kldlllllllllk..",".kllllkllkllk...","..klllllllllk...","..kllldllllk....","...klllllRk.....","....kkkkkk......","................","................","................"],
+alien:["................",".....kkkkkk.....","....kGGGGGGk....","...kGGGGGGGGk...","...kGkkGGkkGk...","...kGkwGGkwGk...","....kGGGGGGk....",".....kGmmGk.....","..kk.kGGGGk.kk..","..kGkkGGGGkkGk..","...kGkGGGGkGk...","....k.kGGk.k....",".....kGkkGk.....",".....kGk.kGk....","....kGk...kGk...","....kk.....kk..."],
+whale:["................","................","....kkkkkkk.....","..kkbbbbbbbkk...",".kbbbbbbbbbbbk..","kbbwkbbbbbbbbbk.","kbbbbbbbbbbbbbkk","kbbbyyyyyyyybbkb","kbbyyyyyyyyyybbk",".kbbyyyyyyyybbk.","..kkbbbbbbbbkk..","....kkkbkkkk....",".......kbk......","........k.......","................","................"],
+forgeking:["...kk......kk...","..kfk.kkkk.kfk..","..kffkddddkffk..","...kddddddddk...","..kddfkddkfddk..","..kddddkkddddk..","...kddfffffdk...",".kkkddddddddkkk.","kdddkddffddkdddk","kdfdkddddddkdfdk","kddk.kddddk.kddk",".kk..kddddk..kk.",".....kddkddk....","....kddk.kddk...","....kffk.kffk...","....kkk...kkk..."],
+orbis:["...kkk....kkk...","..kpppk..kpppk..","..kpypkkkkpypk..","...kpppppppppk..","..kpppkwwkpppk..",".kppppkyykppppk.",".kpkpppkkpppkpk.","kppkppppppppkppk","kpk.kpppyppk.kpk","kpk.kppyyypk.kpk",".k..kpppyppk..k.","....kppppppk....","...kppkppkppk...","..kppk.kk.kppk..","..kkk......kkk..","................"],
 slime:["................","................","................","................","......kkkk......","....kkllddkk....","...klldddddkk...","..klddddddddddk.","..kdRRdddddRRdk.",".kddRkddddddRkdk",".kdddddddddddddk",".kddddddkkkddddk",".kdddddddddddddk","..kkkkkkkkkkkkk."],
 wolf:["................","................","..kk............",".kdlk.......kk..",".kdddkkkkkkkdk..","kRddddddddddddk.","kdddddddllddddk.",".kwkkddddlldddk.","..kkkdddddddddk.","....kddddddddk..","....kdkkkkkkdk..","....kdk....kdk..","....kdk....kdk..","....kkk....kkk.."],
 ghost:["................",".....kkkkkk.....","....kllllllk....","...klllllllk....","...klRllRlllk...","...klRllRlllk...","...kllllllllk...","...klllkkllllk..","..kllllllllllk..","..klllllllllk...","..kllllllllllk..","...kllllllllk...","...klk.klk.lk...","....k...k..k...."],
@@ -1441,7 +1457,7 @@ const LORE={
  iris:{r:'lantern',s:'ไอริส อัศวินปริซึมแห่งปลายเทียน ลูกศิษย์คนเดียวของฮารุ เธอถือปริซึมสามสีที่ปิ๊ปสร้างจากเศษกระจกของตะเกียงสุริยะ ไอริสเชื่อว่าทีมที่ดีไม่ต้องมีคนเก่งด้านเดียว แต่ต้องมีคนที่พร้อมเป็นทุกอย่างที่ทีมขาด',
   rel:[['haru','อาจารย์สายอเนกประสงค์'],['pip','ผู้สร้างปริซึมสามสี'],['noa','ผู้ที่ให้เศษกระจกตะเกียงมา']]},
 };
-function unlockInfo(d){return d.gacha2?'💎 ได้จากตู้คริสตัลมิติเท่านั้น (หลังจบภาค 3)':d.gacha?'🎰 ได้จากตู้กาชาเท่านั้น':d.p5?'🌊 เข้าร่วมฟรีเมื่อเริ่มภาค 5':d.p4?'⚖️ เข้าร่วมฟรีเมื่อเริ่มภาค 4':d.p3?'⛰️ เข้าร่วมฟรีเมื่อเริ่มภาค 3':d.unlockAt!=null?`🔓 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} · จ้าง 💰${d.price}`:d.p2?`🌄 ปลดล็อกภาค 2 · จ้าง 💰${d.price}`:d.price?`จ้างได้ 💰${d.price}`:'อยู่ในทีมตั้งแต่เริ่ม';}
+function unlockInfo(d){return d.gacha2?'💎 ได้จากตู้คริสตัลมิติเท่านั้น (หลังจบภาค 3)':d.gacha?'🎰 ได้จากตู้กาชาเท่านั้น':d.p6?'🌌 เข้าร่วมฟรีเมื่อเริ่มภาค 6':d.p5?'🌊 เข้าร่วมฟรีเมื่อเริ่มภาค 5':d.p4?'⚖️ เข้าร่วมฟรีเมื่อเริ่มภาค 4':d.p3?'⛰️ เข้าร่วมฟรีเมื่อเริ่มภาค 3':d.unlockAt!=null?`🔓 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} · จ้าง 💰${d.price}`:d.p2?`🌄 ปลดล็อกภาค 2 · จ้าง 💰${d.price}`:d.price?`จ้างได้ 💰${d.price}`:'อยู่ในทีมตั้งแต่เริ่ม';}
 let PF=[];
 function pfGo(x){PF.push(x);pfRender();}
 function pfRender(){const x=PF[PF.length-1];if(!x){overlay('profile',false);return;}x==='codex'?renderCodex():renderProfile(x);overlay('profile',true);$('#profile').scrollTop=0;}
@@ -1871,17 +1887,186 @@ Object.assign(TAGS,{peach:'เวชภัณฑ์สะสม · เฝือ�
 const P5_HEROES=['peach','kailai','rosa'];
 
 // ---- balance pass: per-hero power factor (multiplies ATK, so the ATK shown and skill % stay truthful) ----
-const PW={lin:.72,lupa:.72,drago:0.85,navin:0.71,goki:0.71,ignis:0.7,aether:0.93,marina:0.7,iris:0.7,raiden:0.7,themis:0.7,charos:0.7,violet:1.6,blaze:1.6,yuki:1.6,kaira:1.6,raoul:1.6,ren:1.6,barak:1.49,jack:1.6,scarlet:1.4,marvo:1.6,rio:1.45,kailai:1.25,rosa:1.25,mint:1.15,muay:0.97,stella:1.39,chef:1.6,peach:1.6,phrai:1.39,hunter:1.6,vamp:0.86,mortis:1.16};
-for(const k in PW)HEROES[k].pw=PW[k];
+const PW={lin:.72,lupa:.72,drago:0.85,navin:0.71,goki:0.71,ignis:0.7,aether:0.93,marina:0.7,iris:0.7,raiden:0.7,themis:0.7,charos:0.7,violet:1.6,blaze:1.6,yuki:1.6,kaira:1.6,raoul:1.6,ren:1.6,barak:1.49,jack:1.6,scarlet:1.4,marvo:1.6,rio:1.45,kailai:1.25,rosa:1.25,mint:1.15,muay:0.97,stella:1.39,chef:1.6,peach:1.6,phrai:1.39,hunter:1.6,vamp:0.86,mortis:1.16,vega:1.4,orion:1.2,nebula:1.15,eclipse:1.25};
+for(const k in PW)if(HEROES[k])HEROES[k].pw=PW[k];
+// ============== PART 6 HEROES (cosmos) ==============
+FXPAL.cosmos=['#05030f','#1a1050','#4a3ab0','#8a7aff','#c8c0ff','#ffffff'];
+const addPlanet=(e,n)=>{if(!e||e.hp<=0)return;const c=e.st.planet?e.st.planet.v:0;e.st.planet={v:Math.min(3,c+n),r:3};updateUnit(e);};
+const nextBeat=h=>{h.stk=(h.stk||1)%3+1;updateUnit(h);};
+const perfect=(h,n)=>{const ok=(h.stk||1)===n;if(ok){floatTxt(h,'🎶 Perfect!','info');gain(1);}return ok;};
+async function nebHit(h,t,m,o={}){const d=await hitE(h,t,m,o);if((h.stk||0)>0&&t&&t.hp>0){playFx('blinkOut',t,{palette:FXPAL.cosmos});await dmgEnemy(t,atkOf(h)*m*.5,{src:h,noCombo:1});}return d;}
+
+// ---- Comet: astronaut, zero-G floats enemies, fuel ⛽ for jetpack ----
+HEROES.comet={name:'โคเมท',role:'astrocarry',spr:'comet',pal:{a:'#c8d8f0',w:'#f0f4ff',R:'#ff5a3a',c:'#8a9ab0',y:'#4ae0ff'},hp:62,atk:10,price:0,p6:true,crit:.1,stkIco:'⛽',
+  passive:{name:'🪐 ไร้แรงโน้มถ่วง',d:'ศัตรูที่ลอยตัว 🪐 โดนดาเมจจากทุกคนแรงขึ้น 15% และตีเบาลง 30% · ได้เชื้อเพลิง ⛽ ทุกครั้งที่ตีธรรมดา (สูงสุด 6)'},
+  blurb:'นักบินอวกาศคนแรกของเอลฟาเรน ขึ้นไปซ่อมดาวเทียมแล้วพบว่าดวงดาวกำลังหายไปทีละดวง',quote:'ฮูสตัน... เอ้ย หมู่บ้านปลายเทียน เรามีปัญหาแล้ว!',
+  skills:[
+   {id:'cm1',n:'ยิงบลาสเตอร์',c:0,t:'enemy',price:0,d:(h,l)=>`ยิง ${L3(l,[100,110,125])}% · +1 แสง · +1 ⛽`,run:async(h,t,l)=>{await gunShot(h,t,L3(l,[1,1.1,1.25]));gain(1);addStk(h,1);}},
+   {id:'cm2',n:'คลื่นไร้แรงโน้มถ่วง',c:1,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[60,70,80])}% + ลอยตัว 🪐 2 รอบ`,run:async(h,t,l)=>{FX3D.rings(t,{r:60,ms:900,c:['#4ae0ff','#c8d8ff','#fff']});await hitE(h,t,L3(l,[.6,.7,.8]),{sfx:'zap',fx:'zap'});addSt(t,'float',1,2);}},
+   {id:'cm3',n:'เจ็ทแพ็กพุ่งชน',c:2,t:'enemy',price:90,d:(h,l)=>`ใช้ ⛽ 2: พุ่งชน ${L3(l,[160,180,200])}% + ล่องหน 1 รอบ · ไม่มีเชื้อเพลิง: ${L3(l,[110,120,135])}%`,run:async(h,t,l)=>{
+     const f=(h.stk||0)>=2;if(f){h.stk-=2;updateUnit(h);BFX.burst(h,{c:['#ff8a2c','#ffd34e'],n:24});}await hitE(h,t,f?L3(l,[1.6,1.8,2]):L3(l,[1.1,1.2,1.35]),{fx:'blunt'});if(f)addSt(h,'stealth',1,1);}},
+   {id:'cm4',n:'ทิ้งดิ่งจากวงโคจร',c:3,t:'none',price:110,d:(h,l)=>`ตีทุกตัว ${L3(l,[65,72,80])}% · ตัวที่ลอยตัวโดน x2 แล้วตกลงพื้น (มึน)`,run:async(h,t,l)=>{
+     FX3D.cam(700);const fl=new Set(liveE().filter(e=>e.st.float));await aoeE(h,L3(l,[.65,.72,.8]),{fx:'groundSlam'});for(const e of fl)if(e.hp>0){await dmgEnemy(e,atkOf(h)*L3(l,[.65,.72,.8]),{src:h,noCombo:1});delete e.st.float;stunE(e);}}},
+   {id:'cm5',n:'ดาวเทียมถล่ม',c:5,t:'none',price:170,d:(h,l)=>`ศัตรูทุกตัวลอยตัว แล้วดาวเทียมตกใส่ ${L3(l,[140,155,170])}% +20% ต่อ ⛽ · ใช้ ⛽ ทั้งหมด`,run:async(h,t,l)=>{
+     const n=h.stk||0;h.stk=0;updateUnit(h);say('โคเมท: ปลดล็อกวงโคจร... ดาวเทียมทั้งหมด ทิ้งดิ่ง!');FX3D.warp({ms:1100});FX3D.cam(1400,'cam3dL');await sleep(G.fast?100:500);
+     for(const e of liveE()){addSt(e,'float',1,2,true);FX3D.meteors(e,{n:4,ms:1100});}await sleep(G.fast?150:700);shake();
+     for(const e of liveE()){FX3D.sphere(e,{r:34,ms:800,n:120,c:['#4ae0ff','#ffffff'],ring:false});dmgEnemy(e,atkOf(h)*(L3(l,[1.4,1.55,1.7])+.2*n),{src:h,noCombo:1});}await sleep(500);}},
+  ]};
+
+// ---- Sirius: star knight, ⭐ stars charge constellations ----
+HEROES.sirius={name:'ซิเรียส',role:'startank',spr:'sirius',pal:{y:'#ffd34e',b:'#2a3a8a',w:'#ffffff',s:'#f0c8a0'},hp:96,atk:8,price:0,p6:true,stkIco:'⭐',
+  passive:{name:'⭐ ดาวเหนือไม่ดับ',d:'โดนตีได้ดาว +1 (รอบละครั้ง สูงสุด 6) · ใช้ดาวร่ายกลุ่มดาว: โล่ทั้งทีม / สิงห์คำรามทำให้มึน / จักรราศีพิทักษ์'},
+  onHurt:async(h)=>{if(h._starR!==G.round){h._starR=G.round;if((h.stk||0)<6){h.stk++;updateUnit(h);}}},
+  blurb:'อัศวินผู้เฝ้าดาวเหนือมาพันปี เมื่อดวงดาวเริ่มดับ เขาจึงลงมาขอยืมแสงตะเกียงไปจุดมันใหม่',quote:'ตราบใดที่ดาวเหนือยังอยู่ ไม่มีใครหลงทาง',
+  skills:[
+   {id:'sr1',n:'ดาบดาวตก',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,110,125])}% · +1 แสง · +1 ⭐`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.1,1.25]),{fx:'starFall',fxo:{palette:FXPAL.star}});gain(1);addStk(h,1);}},
+   {id:'sr2',n:'ดาวเหนือยั่วยุ',c:1,t:'none',price:0,d:(h,l)=>`ยั่วยุ 2 รอบ + ลดดาเมจ ${L3(l,[25,30,35])}% · +1 ⭐`,run:async(h,t,l)=>{SFX.shield();playFx('divineShield',h,{palette:FXPAL.star});addSt(h,'taunt',1,2);addSt(h,'defUp',L3(l,[.25,.3,.35]),2);addStk(h,1);}},
+   {id:'sr3',n:'กลุ่มดาวโล่',c:2,t:'none',price:90,d:(h,l)=>`ใช้ ⭐ สูงสุด 3: ทั้งทีมได้เกราะ ${L3(l,[10,13,16])} + 6 ต่อดาว`,run:async(h,t,l)=>{
+     const n=Math.min(3,h.stk||0);h.stk-=n;updateUnit(h);SFX.shield();FX3D.rings(h,{r:90,ms:1000,c:['#ffd34e','#fff','#7fc8ff']});for(const x of liveH()){playFx('forceField',x,{palette:FXPAL.star});addBarrier(x,L3(l,[10,13,16])+6*n);}await sleep(300);}},
+   {id:'sr4',n:'กลุ่มดาวสิงห์คำราม',c:2,t:'enemy',price:90,d:(h,l)=>`ตี ${L3(l,[125,140,155])}% · มี ⭐ 3 ขึ้นไป: ใช้ 3 ดวงทำให้มึน`,run:async(h,t,l)=>{
+     await hitE(h,t,L3(l,[1.25,1.4,1.55]),{fx:'blunt'});if((h.stk||0)>=3){h.stk-=3;updateUnit(h);stunE(t);FX3D.rings(t,{r:50,ms:700});}}},
+   {id:'sr5',n:'จักรราศีพิทักษ์',c:5,t:'none',price:160,d:(h,l)=>`ใช้ ⭐ ทั้งหมด: ทั้งทีมเกราะ ${L3(l,[14,16,18])}% +4% ต่อดาว · ศัตรูทุกตัว ${L3(l,[90,100,110])}% +15% ต่อดาว · สวนกลับ 60% 2 รอบ`,run:async(h,t,l)=>{
+     const n=h.stk||0;h.stk=0;updateUnit(h);say('ซิเรียส: สิบสองราศี... จงเรียงตัวปกป้องพวกเรา!');FX3D.cam(1300);FX3D.rings(h,{r:150,ms:1600,c:['#ffd34e','#7fc8ff','#ff9ad0']});FX3D.vortex(liveE()[0]||h,{r:130,ms:1500,c:['#ffd34e','#fff','#7fc8ff']});await sleep(G.fast?100:500);
+     for(const x of liveH())addBarrier(x,x.maxHp*(L3(l,[.14,.16,.18])+.04*n));addSt(h,'counter',.6,2);for(const e of liveE()){playFx('starFall',e,{palette:FXPAL.star});dmgEnemy(e,atkOf(h)*(L3(l,[.9,1,1.1])+.15*n),{src:h,noCombo:1});}await sleep(500);}},
+  ]};
+
+// ---- Nova: galaxy dancer, rhythm 🎶 beat 1-2-3; each skill is "Perfect" on its own beat ----
+HEROES.nova={name:'โนวา',role:'dancer',spr:'nova',pal:{p:'#c060ff',y:'#ffd34e',c:'#4ae0ff',s:'#f4d0c0'},hp:56,atk:8,price:0,p6:true,stkIco:'🎶',
+  passive:{name:'🎶 จังหวะจักรวาล',d:'จังหวะวน 1→2→3 ทุกครั้งที่ลงมือ ใช้สกิลตรงจังหวะของมัน = Perfect! ได้ผลเพิ่มและแสง +1 (สปิน=1 · เร่งจังหวะ=2 · ฟินาเล่=3 · ท่าไม้ตายตรงจังหวะ 3 แรง x1.5)'},
+  onWave:h=>{h.stk=1;updateUnit(h);},
+  blurb:'นักเต้นที่เต้นตามเพลงของดวงดาว เธอบอกว่าจักรวาลมีจังหวะ ใครเต้นตามได้จะไม่มีวันล้ม',quote:'หนึ่ง สอง สาม... หมุน! ทุกคนตามจังหวะฉันมา!',
+  skills:[
+   {id:'dn1',n:'สเต็ปดวงดาว',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[90,100,110])}% · +1 แสง · เลื่อนจังหวะ`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.9,1,1.1]),{fx:'starFall',fxo:{palette:FXPAL.cosmos}});gain(1);nextBeat(h);}},
+   {id:'dn2',n:'สปินเยียวยา',c:1,t:'none',price:0,d:(h,l)=>`ฮีลทุกคน ${L3(l,[8,10,12])} + 30% ATK · Perfect (จังหวะ 1): ฮีล x2 + ล้างพิษ`,run:async(h,t,l)=>{
+     const p=perfect(h,1);SFX.song();for(const x of liveH()){playFx('heal',x);if(p)cleanse(x);await healHero(x,(L3(l,[8,10,12])+atkOf(h)*.3)*(p?2:1),true);}nextBeat(h);}},
+   {id:'dn3',n:'ท่าเต้นเร่งจังหวะ',c:2,t:'ally',price:90,d:(h,l)=>`เพื่อน ATK +${L3(l,[20,25,30])}% 2 รอบ · Perfect (จังหวะ 2): ได้เทิร์นพิเศษด้วย`,run:async(h,t,l)=>{
+     const p=perfect(h,2);SFX.zap();playFx('haste',t);addSt(t,'atkUp',L3(l,[.2,.25,.3]),2);if(p&&t!==h){G.extra=t;floatTxt(t,'💃 เต้นต่อ!','info');}nextBeat(h);await sleep(200);}},
+   {id:'dn4',n:'ฟินาเล่ดวงดาว',c:2,t:'none',price:90,d:(h,l)=>`ตีทุกตัว ${L3(l,[55,62,70])}% · Perfect (จังหวะ 3): แรง x1.5 และศัตรูสุ่ม 1 ตัวมึน`,run:async(h,t,l)=>{
+     const p=perfect(h,3);FX3D.rings(liveE()[0]||h,{r:80,ms:900,c:['#c060ff','#4ae0ff','#ffd34e']});await aoeE(h,L3(l,[.55,.62,.7])*(p?1.5:1),{fx:'starFall',fxo:{palette:FXPAL.cosmos}});if(p){const e=pick(liveE());if(e)stunE(e);}nextBeat(h);}},
+   {id:'dn5',n:'บอลรูมแห่งจักรวาล',c:5,t:'none',price:160,d:(h,l)=>`ทั้งทีม ATK +${L3(l,[25,30,35])}% 2 รอบ + ฮีล 20% · ตีทุกตัว ${L3(l,[85,95,105])}% · ใช้ตรงจังหวะ 3: ทุกอย่าง x1.5`,run:async(h,t,l)=>{
+     const p=(h.stk||1)===3,m=p?1.5:1;say(p?'โนวา: Perfect!! จักรวาลทั้งใบ... เต้นไปกับฉัน!':'โนวา: มาเต้นกันเถอะ!');FX3D.cam(1400,'cam3dR');FX3D.vortex(h,{r:170,ms:1800});if(p)boom('stars');await sleep(G.fast?100:500);
+     for(const x of liveH()){addSt(x,'atkUp',L3(l,[.25,.3,.35])*m,2,true);healHero(x,x.maxHp*.2*m,true);}for(const e of liveE()){playFx('starFall',e,{palette:FXPAL.cosmos});dmgEnemy(e,atkOf(h)*L3(l,[.85,.95,1.05])*m,{src:h,noCombo:1});}nextBeat(h);await sleep(500);}},
+  ]};
+
+// ---- Vega: astronomer, marks enemies with planets 🪐 and aligns them ----
+HEROES.vega={name:'ดร.เวก้า',role:'astromage',spr:'vega',pal:{y:'#ffd34e',b:'#2a2a6a',w:'#c8d8f0',o:'#8a7a5a',s:'#f4c9a0'},hp:54,atk:10,price:290,stkIco:'🔭',
+  passive:{name:'🔭 ดาวเรียงตัว',d:'สกิลแปะดาวเคราะห์ 🪐 บนศัตรู (สูงสุด 3 ดวงต่อตัว) · ศัตรูที่มีดาวเคราะห์ 3 ดวงโดนดาเมจจากเวก้าแรงขึ้น 30%'},
+  atkMul:h=>1,
+  blurb:'นักดาราศาสตร์ประจำหอดูดาวเหนือเมฆ คนแรกที่สังเกตว่าดาวดับไปทีละดวงตามรูปแบบเดิมทุกคืน',quote:'ดาวเคราะห์เรียงตัวแล้ว... ถึงเวลาคำนวณจุดจบของเจ้า',
+  skills:[
+   {id:'vg1',n:'กล้องส่องดาว',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[90,100,110])}% + ดาวเคราะห์ 1 ดวง · +1 แสง`,run:async(h,t,l)=>{const b=t.st.planet&&t.st.planet.v>=3?1.3:1;await hitE(h,t,L3(l,[.9,1,1.1])*b,{sfx:'zap',fx:'starFall',fxo:{palette:FXPAL.cosmos}});addPlanet(t,1);gain(1);}},
+   {id:'vg2',n:'ดาวเคราะห์โคจร',c:1,t:'none',price:0,d:(h,l)=>`ศัตรูทุกตัวได้ดาวเคราะห์ 1 ดวง · ${l>=3?'+1 แสง':'เปราะ 10% 1 รอบ'}`,run:async(h,t,l)=>{SFX.zap();for(const e of liveE()){FX3D.sphere(e,{r:16,n:60,ms:700,ring:true,c:['#ffd34e','#fff']});addPlanet(e,1);if(l<3)addSt(e,'vuln',.1,1,true);}if(l>=3)gain(1);await sleep(300);}},
+   {id:'vg3',n:'แรงไทดัล',c:2,t:'enemy',price:90,d:(h,l)=>`ตี ${L3(l,[80,90,100])}% + อ่อนแรง 10% ต่อดาวเคราะห์บนตัวมัน 2 รอบ + ดาวเคราะห์ 1 ดวง`,run:async(h,t,l)=>{
+     addPlanet(t,1);await hitE(h,t,L3(l,[.8,.9,1]),{fx:'curse',fxo:{palette:FXPAL.cosmos}});addSt(t,'weak',.1*(t.st.planet?t.st.planet.v:1),2);}},
+   {id:'vg4',n:'ดาวเรียงตัว',c:3,t:'none',price:110,d:(h,l)=>`ระเบิดดาวเคราะห์ทั้งหมด: ศัตรูแต่ละตัวโดน ${L3(l,[70,80,90])}% ต่อดวง`,run:async(h,t,l)=>{
+     FX3D.rings(h,{r:120,ms:1000});for(const e of liveE()){const n=e.st.planet?e.st.planet.v:0;if(!n)continue;delete e.st.planet;FX3D.sphere(e,{r:20+n*10,n:90,ms:800,ring:false});await dmgEnemy(e,atkOf(h)*L3(l,[.7,.8,.9])*n,{src:h,noCombo:1});}}},
+   {id:'vg5',n:'ซูเปอร์โนวา',c:5,t:'none',price:170,d:(h,l)=>`ศัตรูทุกตัวได้ดาวเคราะห์ +2 แล้วระเบิดทั้งหมด: ${L3(l,[80,90,100])}% ต่อดวง + 100%`,run:async(h,t,l)=>{
+     say('ดร.เวก้า: ดาวทุกดวงเรียงตัวแล้ว... ซูเปอร์โนวา!');FX3D.cam(1400);FX3D.warp({ms:900,c:['#ffd34e','#fff']});await sleep(G.fast?100:400);
+     for(const e of liveE()){addPlanet(e,2);FX3D.sphere(e,{r:60,n:200,ms:1300,c:['#ffd34e','#ffffff']});}await sleep(G.fast?150:900);shake();flash('#fff6c4');
+     for(const e of liveE()){const n=e.st.planet?e.st.planet.v:0;delete e.st.planet;dmgEnemy(e,atkOf(h)*(L3(l,[.8,.9,1])*n+1),{src:h,noCombo:1});}await sleep(500);}},
+  ]};
+
+// ---- Orion: star-forge smith, forges his weapon up to tier 3 mid-battle 🔨 ----
+HEROES.orion={name:'โอไรอัน',role:'forgefighter',spr:'orion',pal:{g:'#3a2a1a',s:'#c8885a',d:'#4a3a5a',f:'#ff8a2c',y:'#ffd34e'},hp:80,atk:9,price:300,stkIco:'🔨',
+  passive:{name:'🔨 ตีดาบกลางสนาม',d:'ระดับอาวุธ 0–3 (รีเซ็ตทุกคลื่น) แต่ละระดับ ATK +12% · ระดับ 2: ตีธรรมดาติดไฟ · ระดับ 3: ท่าหลอมดาวตกกระเด็นโดนตัวอื่น'},
+  atkMul:h=>1+.12*(h.stk||0),onWave:h=>{h.stk=0;updateUnit(h);},
+  blurb:'ช่างตีเหล็กแห่งโรงตีดาว ผู้ตีดาวดวงใหม่ให้ท้องฟ้าทุกพันปี จนวันที่ค้อนของเขาถูกขโมยไป',quote:'ดาบที่ดีไม่ได้ตีเสร็จในร้าน... มันเสร็จกลางสนามรบ!',
+  skills:[
+   {id:'or1',n:'ค้อนอุกกาบาต',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,110,125])}% · +1 แสง · ระดับ 2 ขึ้นไป: ติดไฟ ${L3(l,[5,6,8])}`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.1,1.25]),{sfx:'fire',fx:'blunt',fxo:{palette:FXPAL.fire}});if((h.stk||0)>=2)addSt(t,'burn',L3(l,[5,6,8]),2);gain(1);}},
+   {id:'or2',n:'ตีเหล็กกลางสนาม',c:1,t:'none',price:0,d:(h,l)=>`ระดับอาวุธ +1 (สูงสุด 3) · เกราะ ${L3(l,[10,13,16])}`,run:async(h,t,l)=>{SFX.fire();FX3D.cube(h,{s:30,ms:900,c:'#ffb040'});if((h.stk||0)<3){h.stk++;floatTxt(h,`🔨 อาวุธระดับ ${h.stk}`,'info');}addBarrier(h,L3(l,[10,13,16]));updateUnit(h);await sleep(300);}},
+   {id:'or3',n:'หลอมดาวตก',c:2,t:'enemy',price:90,d:(h,l)=>`ตี ${L3(l,[150,165,180])}% · ระดับ 3: ตัวอื่นโดนสะเก็ด 50%`,run:async(h,t,l)=>{
+     FX3D.meteors(t,{n:3,ms:900});await hitE(h,t,L3(l,[1.5,1.65,1.8]),{fx:'meteor',fxo:{palette:FXPAL.fire}});if((h.stk||0)>=3)for(const e of liveE())if(e!==t)dmgEnemy(e,atkOf(h)*L3(l,[1.5,1.65,1.8])*.5,{src:h,noCombo:1});}},
+   {id:'or4',n:'เกราะดาวฤกษ์',c:2,t:'none',price:90,d:(h,l)=>`ทั้งทีมได้เกราะ ${L3(l,[8,10,12])} + 5 ต่อระดับอาวุธ · ลดดาเมจตัวเอง 25% 2 รอบ`,run:async(h,t,l)=>{
+     SFX.shield();for(const x of liveH()){playFx('shieldBlock',x,{palette:FXPAL.fire});addBarrier(x,L3(l,[8,10,12])+5*(h.stk||0));}addSt(h,'defUp',.25,2);await sleep(300);}},
+   {id:'or5',n:'ดาบดาวฤกษ์',c:5,t:'enemy',price:170,d:(h,l)=>`ตีดาบดาวฤกษ์ (อาวุธระดับ 3 ทันที): เป้าหมาย ${L3(l,[220,250,280])}% · ตัวอื่น ${L3(l,[70,80,90])}%`,run:async(h,t,l)=>{
+     say('โอไรอัน: ค้อนสุดท้าย... ดาบดาวฤกษ์ เสร็จแล้ว!');h.stk=3;updateUnit(h);FX3D.cam(1300,'cam3dL');FX3D.cube(h,{s:70,ms:1200,c:'#ffd34e'});await sleep(G.fast?100:700);
+     BFX.beam(h,t,{w:34,ms:800,c:['#fff','#ffd34e','#ff8a2c']});FX3D.sphere(t,{r:50,n:160,ms:900,c:['#ff8a2c','#fff6c4'],ring:false});shake();await dmgEnemy(t,atkOf(h)*L3(l,[2.2,2.5,2.8]),{src:h});
+     for(const e of liveE())if(e!==t)dmgEnemy(e,atkOf(h)*L3(l,[.7,.8,.9]),{src:h,noCombo:1});await sleep(400);}},
+  ]};
+
+// ---- Kira: wish-star child, random wishes that get better with 🍀 luck ----
+const WISH=[['💗 ฮีลทุกคน',async(h,b)=>{for(const x of liveH())await healHero(x,(14+atkOf(h)*.4)*b,true);}],['🏮 แสง +2',async(h,b)=>gain(b>1?3:2)],['🔰 เกราะทั้งทีม',async(h,b)=>{for(const x of liveH())addBarrier(x,14*b);}],
+  ['⚔️ ATK ทั้งทีม',async(h,b)=>{for(const x of liveH())addSt(x,'atkUp',.2*b,2,true);}],['🌿 ล้างพิษ+ฟื้นฟู',async(h,b)=>{for(const x of liveH()){cleanse(x);addSt(x,'regen',Math.round(6*b),2,true);}}]];
+async function makeWish(h,n,b=1){const pool=shuffle(WISH.slice());for(let i=0;i<n;i++){const w=pool[i];floatTxt(h,'🌠 '+w[0],'info');await w[1](h,b);await sleep(150);}}
+HEROES.kira={name:'คิระ',role:'wishsup',spr:'kira',pal:{y:'#ffd34e',h:'#fff6c4',w:'#f0f0ff',s:'#f4d0c0'},hp:54,atk:7,price:280,stkIco:'🍀',
+  passive:{name:'🌠 ดาวขอพร',d:'คำอธิษฐานสุ่ม 1 จาก 5 อย่าง: ฮีล / แสง / เกราะ / ATK / ล้างพิษ+ฟื้นฟู · โชค 🍀 3 ขึ้นไปได้ 2 พร (สูงสุด 6)'},
+  blurb:'เด็กที่ตกลงมาจากดาวตกดวงสุดท้าย ไม่รู้ว่าตัวเองเป็นใคร รู้แค่ว่าทุกครั้งที่ขอพร พรนั้นเป็นจริง',quote:'ขอให้ทุกคน... ได้กลับบ้านอย่างปลอดภัย! เพี้ยง!',
+  skills:[
+   {id:'kr1',n:'ดาวตกน้อย',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[85,95,105])}% · +1 แสง · +1 🍀`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.85,.95,1.05]),{sfx:'holy',fx:'starFall',fxo:{palette:FXPAL.star}});gain(1);addStk(h,1);}},
+   {id:'kr2',n:'อธิษฐานดวงดาว',c:1,t:'none',price:0,d:(h,l)=>`ขอพรสุ่ม 1 อย่าง (🍀 3 ขึ้นไป: 2 อย่าง)${l>=3?' · ผลแรงขึ้น x1.2':''}`,run:async(h,t,l)=>{SFX.song();BFX.rain({c:['#ffd34e','#fff'],n:16,kind:'star',ms:900});await makeWish(h,(h.stk||0)>=3?2:1,l>=3?1.2:1);}},
+   {id:'kr3',n:'ดาวนำโชค',c:2,t:'ally',price:90,d:(h,l)=>`เพื่อน: ท่าต่อไปคริแน่นอน + ATK +${L3(l,[20,25,30])}% 2 รอบ + ฮีล ${L3(l,[14,18,22])} · +1 🍀`,run:async(h,t,l)=>{
+     SFX.holy();playFx('halo',t,{palette:FXPAL.star});t.critNext=true;addSt(t,'atkUp',L3(l,[.2,.25,.3]),2);await healHero(t,L3(l,[14,18,22]));addStk(h,1);}},
+   {id:'kr4',n:'ฝนดาวตก',c:3,t:'none',price:110,d:(h,l)=>`ดาวตก ${L3(l,[5,6,7])} + 🍀/2 ลูก ลูกละ ${L3(l,[40,44,48])}% ใส่ศัตรูสุ่ม`,run:async(h,t,l)=>{
+     const n=L3(l,[5,6,7])+Math.floor((h.stk||0)/2);BFX.rain({c:['#ffd34e','#fff'],n:n*3,kind:'meteor',ms:1200});for(let i=0;i<n;i++){const e=pick(liveE());if(!e)break;playFx('starFall',e,{palette:FXPAL.star});await dmgEnemy(e,atkOf(h)*L3(l,[.4,.44,.48]),{src:h,noCombo:1});}}},
+   {id:'kr5',n:'ปาฏิหาริย์ดาวดวงสุดท้าย',c:5,t:'none',price:160,d:(h,l)=>`ชุบชีวิตทุกคนที่ล้ม ${L3(l,[35,40,45])}% · ได้พรทั้ง 5 อย่างพร้อมกัน (แรงขึ้นตาม 🍀) · ใช้ 🍀 ทั้งหมด`,run:async(h,t,l)=>{
+     const n=h.stk||0;h.stk=0;updateUnit(h);say('คิระ: ดาวดวงสุดท้าย... ได้โปรดทำให้ทุกพรเป็นจริง!');FX3D.warp({ms:1300,c:['#ffd34e','#fff6c4','#ffffff']});FX3D.cam(1300);await sleep(G.fast?100:500);
+     for(const x of fallen()){reviveHero(x,x.maxHp*L3(l,[.35,.4,.45]));await sleep(150);}boom('stars');await makeWish(h,5,1+.08*n);}},
+  ]};
+
+// ---- Nebula (✦✦): shadow assassin, clone 👥 repeats every hit at 50% ----
+HEROES.nebula={name:'เนบิวลา',role:'mirrorass',spr:'nebula',pal:{p:'#2a1a4a',R:'#ff3355',c:'#c080ff'},hp:52,atk:12,price:0,gacha:true,gacha2:true,crit:.2,stkIco:'👥',
+  passive:{name:'👥 เงาสะท้อนดารา',d:'ขณะมีร่างเงา (นับรอบ 👥) ทุกการโจมตีเป้าเดียวของเนบิวลาจะถูกร่างเงาตีซ้ำ 50% · คริ 20%'},
+  onRound:async h=>{if((h.stk||0)>0){h.stk--;updateUnit(h);if(!h.stk)floatTxt(h,'👥 ร่างเงาสลาย','info');}},
+  blurb:'นักฆ่าที่เกิดจากเงาของเนบิวลา เธอไม่มีเงาของตัวเอง จึงสร้างเงาจากแสงดาวแทน',quote:'เจ้าเห็นข้าคนเดียวใช่ไหม... ผิดแล้วล่ะ',
+  skills:[
+   {id:'nb1',n:'มีดเนบิวลา',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[105,115,130])}% · +1 แสง`,run:async(h,t,l)=>{await nebHit(h,t,L3(l,[1.05,1.15,1.3]),{fx:'dagger'});gain(1);}},
+   {id:'nb2',n:'แยกร่าง',c:2,t:'none',price:0,d:(h,l)=>`สร้างร่างเงา ${L3(l,[2,3,3])} รอบ + ล่องหน 1 รอบ${l>=3?' · +1 แสง':''}`,run:async(h,t,l)=>{SFX.dark();FX3D.cube(h,{s:36,ms:900,c:'#c080ff'});h.stk=L3(l,[2,3,3]);addSt(h,'stealth',1,1);if(l>=3)gain(1);updateUnit(h);await sleep(300);}},
+   {id:'nb3',n:'ฟันมิติคู่',c:2,t:'enemy',price:90,d:(h,l)=>`ฟัน 2 ครั้ง ครั้งละ ${L3(l,[65,72,80])}% · เป้า HP ต่ำกว่าครึ่ง: คริแน่นอน`,run:async(h,t,l)=>{for(let i=0;i<2&&t.hp>0;i++){if(t.hp<t.maxHp/2)h.critNext=true;await nebHit(h,t,L3(l,[.65,.72,.8]),{fx:'spinSlash',fxo:{palette:FXPAL.cosmos}});}}},
+   {id:'nb4',n:'สลับตำแหน่งเงา',c:1,t:'enemy',price:90,d:(h,l)=>`ตี ${L3(l,[80,90,100])}% + เปราะ 20% 2 รอบ · มีร่างเงาอยู่: +1 แสง`,run:async(h,t,l)=>{playFx('blinkOut',h,{palette:FXPAL.cosmos});await nebHit(h,t,L3(l,[.8,.9,1]),{fx:'dagger'});addSt(t,'vuln',.2,2);if((h.stk||0)>0)gain(1);}},
+   {id:'nb5',n:'เงาพันร่างแห่งดาราจักร',c:5,t:'none',price:170,d:(h,l)=>`ร่างเงา 6 ร่างฟันศัตรูสุ่ม ร่างละ ${L3(l,[60,68,76])}% (มีร่างเงาอยู่: +3 ร่าง) · ได้ร่างเงา 2 รอบ`,run:async(h,t,l)=>{
+     const n=6+((h.stk||0)>0?3:0);say('เนบิวลา: นับดาวบนฟ้าให้ได้ก่อน... แล้วค่อยนับข้า');FX3D.cam(1500,'cam3dR');FX3D.vortex(liveE()[0]||h,{r:140,ms:1600,c:['#2a1a4a','#c080ff','#ff3355']});await sleep(G.fast?100:400);
+     for(let i=0;i<n;i++){const e=pick(liveE());if(!e)break;FX3D.cube(e,{s:16,ms:500,c:'#c080ff'});playFx('spinSlash',e,{palette:FXPAL.cosmos});await dmgEnemy(e,atkOf(h)*L3(l,[.6,.68,.76]),{src:h,noCombo:1});await sleep(G.fast?10:60);}h.stk=Math.max(h.stk||0,2);updateUnit(h);}},
+  ]};
+
+// ---- Eclipse (✦✦): gravity queen, links enemies 🔗 so damage echoes between them ----
+HEROES.eclipse={name:'เอคลิปส์',role:'gravmage',spr:'eclipse',pal:{y:'#ffd34e',d:'#1a1030',s:'#e0d0d0'},hp:56,atk:11,price:0,gacha:true,gacha2:true,stkIco:'🌑',
+  passive:{name:'🔗 แรงโน้มถ่วงเชื่อมโยง',d:'ศัตรูที่ถูกเชื่อม 🔗 เมื่อโดนดาเมจจากใครก็ตาม ศัตรูที่ถูกเชื่อมตัวอื่นโดน 35% ของดาเมจนั้นด้วย'},
+  blurb:'ราชินีแห่งสุริยคราส ผู้ปกครองช่วงเวลาที่ดวงอาทิตย์และดวงจันทร์ทับกัน เธอคือคนเดียวที่ทำให้อัสราห์กับนิกซ์อยู่บนฟ้าพร้อมกันได้',quote:'ทุกสิ่งในจักรวาลดึงดูดกัน... รวมถึงความเจ็บปวด',
+  skills:[
+   {id:'ec1',n:'ลูกแก้วสุริยคราส',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[95,105,115])}% + เชื่อม 🔗 2 รอบ · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.95,1.05,1.15]),{sfx:'dark',fx:'curse',fxo:{palette:FXPAL.cosmos}});addSt(t,'link',.35,2);gain(1);}},
+   {id:'ec2',n:'โซ่แรงโน้มถ่วง',c:2,t:'none',price:0,d:(h,l)=>`เชื่อมศัตรูทุกตัว 🔗 ${L3(l,[2,2,3])} รอบ + อ่อนแรง 15%`,run:async(h,t,l)=>{SFX.dark();FX3D.rings(liveE()[0]||h,{r:90,ms:1000,c:['#ffd34e','#1a1030','#c080ff']});for(const e of liveE()){addSt(e,'link',.35,L3(l,[2,2,3]),true);addSt(e,'weak',.15,2,true);}await sleep(400);}},
+   {id:'ec3',n:'บีบอัดมวล',c:2,t:'enemy',price:90,d:(h,l)=>`ตี ${L3(l,[135,150,165])}% · ถ้าเป้าถูกเชื่อม: ส่งต่อ 60% แทน 35%`,run:async(h,t,l)=>{FX3D.sphere(t,{r:30,n:110,ms:800,c:['#1a1030','#ffd34e'],ring:false});await hitE(h,t,L3(l,[1.35,1.5,1.65]),{fx:'darkBoom',linkK:.6});}},
+   {id:'ec4',n:'คราสบังแสง',c:3,t:'none',price:110,d:(h,l)=>`ศัตรูทุกตัวตาพร่า 🌫️ 2 รอบ (ตีพลาด 50%) · ทีมเกราะ ${L3(l,[10,13,16])}`,run:async(h,t,l)=>{
+     BFX.tint('#000',700);for(const e of liveE())addSt(e,'blind',1,2,true);for(const x of liveH())addBarrier(x,L3(l,[10,13,16]));await sleep(400);}},
+   {id:'ec5',n:'สุริยคราสเต็มดวง',c:5,t:'none',price:170,d:(h,l)=>`เชื่อมศัตรูทุกตัว แล้วตีทุกตัว ${L3(l,[105,115,125])}% (ส่งต่อกันเองอีก 35%) · +2 แสง`,run:async(h,t,l)=>{
+     say('เอคลิปส์: ดวงอาทิตย์... จงดับลง');FX3D.cam(1500);BFX.tint('#05030f',900);BFX.hole(liveE()[0]||h,{r:140,ms:1600});FX3D.vortex(liveE()[0]||h,{r:160,ms:1700,c:['#ffd34e','#1a1030','#ffffff']});await sleep(G.fast?100:600);
+     for(const e of liveE())addSt(e,'link',.35,2,true);for(const e of liveE()){playFx('darkBoom',e);await dmgEnemy(e,atkOf(h)*L3(l,[1.05,1.15,1.25]),{src:h,noCombo:1});}gain(2);shake();}},
+  ]};
+
+Object.assign(ST_LABEL,{float:'🪐 ลอยตัว',link:'🔗 เชื่อมแรงโน้มถ่วง',planet:'🪐 ดาวเคราะห์'});
+Object.assign(ROLES,{
+  astrocarry:{n:'แครี่นักบินอวกาศ',c:'#4ae0ff',d:'ทำให้ศัตรูลอยตัว (โดนแรงขึ้น ตีเบาลง) แล้วทิ้งดิ่งใส่ ใช้เชื้อเพลิงพุ่งชน'},
+  startank:{n:'แทงค์กลุ่มดาว',c:'#ffd34e',d:'โดนตีสะสมดาว แล้วร่ายกลุ่มดาวเป็นโล่ทั้งทีมหรือทำให้ศัตรูมึน'},
+  dancer:{n:'ซัพพอร์ตนักเต้น',c:'#c060ff',d:'จังหวะ 1-2-3 ใช้สกิลตรงจังหวะได้ Perfect เพิ่มผลและแสง'},
+  astromage:{n:'เมจดาราศาสตร์',c:'#8a7aff',d:'แปะดาวเคราะห์บนศัตรู แล้วระเบิดทุกดวงพร้อมกัน'},
+  forgefighter:{n:'ไฟท์เตอร์ช่างตีดาว',c:'#ff8a2c',d:'ตีอาวุธอัปเกรดกลางสนามถึงระดับ 3 ยิ่งสู้นานยิ่งแรง'},
+  wishsup:{n:'ซัพพอร์ตดาวขอพร',c:'#fff07a',d:'ขอพรสุ่มที่ช่วยทีมได้ทุกแบบ ยิ่งโชคดียิ่งได้หลายพร ชุบชีวิตทั้งทีม'},
+  mirrorass:{n:'✦✦ แอสซาซินเงาสะท้อน',c:'#c080ff',d:'สร้างร่างเงาที่ตีซ้ำทุกการโจมตี คริบ่อย'},
+  gravmage:{n:'✦✦ เมจแรงโน้มถ่วง',c:'#ffd34e',d:'เชื่อมศัตรูด้วยแรงโน้มถ่วง ดาเมจที่ตัวหนึ่งโดนจะส่งต่อไปตัวอื่น'},
+});
+REG.cosmos='🌌 ดาราจักรเหนือฟากฟ้า';
+Object.assign(LORE,{
+ comet:{r:'cosmos',s:'โคเมทเป็นนักบินอวกาศคนแรกของเอลฟาเรน เขาขึ้นไปซ่อมดาวเทียมที่ปิ๊บสร้าง แล้วพบว่าดวงดาวรอบโลกกำลังหายไปทีละดวง เหมือนมีบางอย่างกินมันอยู่',rel:[['pip','นักประดิษฐ์ที่สร้างชุดอวกาศให้'],['vega','นักดาราศาสตร์ที่คอยนำทางทางวิทยุ'],['kailai','นักโต้คลื่นที่เขาสอนวิธีลอยตัว']]},
+ sirius:{r:'cosmos',s:'ซิเรียสเฝ้าดาวเหนือมาพันปี เขาเคยเป็นองครักษ์ของราชินีแอสตร้าก่อนจันทร์ดำจะมา เมื่อดวงดาวเริ่มดับ เขาจึงลงมาบนโลกเพื่อขอยืมแสงตะเกียงขึ้นไปจุดดาวใหม่',rel:[['astra','ราชินีที่เขาสาบานว่าจะปกป้อง'],['aegis','อัศวินบนโลกที่ถือโล่เหมือนเขา'],['orion','ช่างตีที่สร้างดาบดาวตกให้']]},
+ nova:{r:'cosmos',s:'โนวาเต้นตามเพลงของดวงดาวมาตั้งแต่จำความได้ เธอเชื่อว่าจักรวาลมีจังหวะ และเมื่อดาวดับไปทีละดวง เพลงนั้นก็เริ่มเพี้ยน เธอจึงต้องเต้นให้แรงขึ้นเพื่อให้จังหวะกลับมา',rel:[['lyra','นักร้องที่เธอเต้นประกอบเพลงให้'],['marina','นางเงือกที่ร้องคู่กันได้ทุกเพลง'],['kira','เด็กดาวที่เต้นตามเธอทั้งวัน']]},
+ vega:{r:'cosmos',s:'ดร.เวก้าเป็นนักดาราศาสตร์ประจำหอดูดาวเหนือเมฆ เธอเป็นคนแรกที่สังเกตว่าดาวดับไปตามรูปแบบเดิมทุกคืน และคำนวณได้ว่าอีกเจ็ดคืนดาวดวงสุดท้ายจะหายไป',rel:[['stella','บรรณารักษ์ดวงดาวที่ให้ยืมแผนที่ดาวโบราณ'],['comet','นักบินที่เธอนำทางทางวิทยุ'],['aether','นักปราชญ์ที่เคยเห็นดาวดับมาแล้วทั้งโลก']]},
+ orion:{r:'cosmos',s:'โอไรอันคือช่างตีเหล็กแห่งโรงตีดาว เขาตีดาวดวงใหม่ให้ท้องฟ้าทุกพันปี จนวันที่ออร์บิสขโมยค้อนของเขาไปใช้หลอมดวงดาวให้กลายเป็นอาหาร เขาจึงต้องสู้ด้วยค้อนอันเล็กที่ตีขึ้นใหม่กลางสนาม',rel:[['sirius','อัศวินที่ถือดาบดาวตกที่เขาตี'],['chef','พ่อครัวที่ใช้กระทะเหล็กจากโรงตีของเขา'],['goki','อสูรที่ยืมค้อนเขาไปแล้วไม่คืน']]},
+ kira:{r:'cosmos',s:'คิระตกลงมาจากดาวตกดวงสุดท้าย เด็กคนนี้ไม่รู้ว่าตัวเองเป็นใคร รู้แค่ว่าทุกครั้งที่ขอพร พรนั้นจะเป็นจริง ทุกคนเชื่อว่าคิระคือดาวดวงสุดท้ายที่ออร์บิสยังกินไม่ได้',rel:[['nova','พี่สาวนักเต้นที่คิระเดินตามทั้งวัน'],['noa','นักบวชที่สอนคิระว่าพรที่ดีที่สุดคือพรเพื่อคนอื่น'],['astra','ราชินีดวงดาวที่อาจเป็นแม่ของคิระ']]},
+ nebula:{r:'cosmos',s:'เนบิวลาเกิดจากเงาของกลุ่มแก๊สในอวกาศ เธอไม่มีเงาของตัวเอง จึงสร้างเงาจากแสงดาวแทน เธอเคยเป็นนักฆ่าของออร์บิส จนวันที่ดาวที่เธอใช้สร้างเงาถูกกินจนหมด',rel:[['yoru','นักฆ่ามิติที่เธอนับถือ'],['eclipse','ราชินีที่เธอเคยถูกสั่งให้สังหาร'],['mirage','นักแสดงที่เลียนแบบเงาของเธอได้']]},
+ eclipse:{r:'cosmos',s:'เอคลิปส์คือราชินีแห่งสุริยคราส ผู้ปกครองช่วงเวลาที่ดวงอาทิตย์และดวงจันทร์ทับกัน เธอคือคนเดียวที่ทำให้อัสราห์กับนิกซ์อยู่บนฟ้าพร้อมกันได้ และออร์บิสต้องการพลังของเธอเพื่อกลืนทั้งสองดวง',rel:[['sera','เทวดาที่เคยเฝ้าราชสำนักสุริยคราสของเธอ'],['aether','นักปราชญ์ที่ศึกษาแรงโน้มถ่วงของเธอ'],['nebula','นักฆ่าที่ไว้ชีวิตเธอ']]},
+});
+Object.assign(TAGS,{comet:'ลอยตัว · เชื้อเพลิง · ทิ้งดิ่ง',sirius:'ยั่วยุ · ดาวสะสม · เกราะทีม',nova:'จังหวะ 1-2-3 · Perfect · เทิร์นพิเศษ',vega:'ดาวเคราะห์สะสม · ระเบิด · อ่อนแรง',orion:'อัปเกรดอาวุธ · ติดไฟ · สะเก็ด',kira:'พรสุ่ม · โชคสะสม · ชุบทั้งทีม',nebula:'ร่างเงาตีซ้ำ · คริ · ล่องหน',eclipse:'เชื่อมศัตรู · ดาเมจส่งต่อ · ตาพร่า'});
+const P6_HEROES=['comet','sirius','nova'];
+for(const k in PW)if(HEROES[k])HEROES[k].pw=PW[k];
 
 const P3_HEROES=['lin','garrow','sera'],GACHA_HEROES=['ignis','mortis','astra','goki'];
 
 // each part-2 chapter cleared unlocks one of these heroes (stage index -> hero)
-const UNLOCK_AT={7:'muay',8:'hunter',9:'violet',10:'blaze',11:'bastion',12:'jungle',13:'fairy',14:'kaira',15:'chrono',17:['drago','marvo','silk'],18:['raiden','runar','lupa'],19:['kenji','raoul','scarlet'],20:['stella','mirage','iris'],21:['kalon','vesper'],24:'charos',25:'phrai',29:['navin','abel'],30:'torque',31:'boruk',32:['mika','hana'],33:'rio'};
+const UNLOCK_AT={7:'muay',8:'hunter',9:'violet',10:'blaze',11:'bastion',12:'jungle',13:'fairy',14:'kaira',15:'chrono',17:['drago','marvo','silk'],18:['raiden','runar','lupa'],19:['kenji','raoul','scarlet'],20:['stella','mirage','iris'],21:['kalon','vesper'],24:'charos',25:'phrai',29:['navin','abel'],30:'torque',31:'boruk',32:['mika','hana'],33:'rio',35:'vega',36:'orion',37:'kira'};
 Object.entries(UNLOCK_AT).forEach(([i,id])=>[].concat(id).forEach(x=>HEROES[x].unlockAt=+i));
-const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren','marvo','runar','raoul','silk','mirage','lupa','scarlet','kalon','vesper','iris','themis','charos','phrai','peach','kailai','rosa','navin','abel','torque','boruk','mika','hana','rio','pharaoh','vamp','jack','aegis','chef','muay','hunter','violet','blaze','bastion','jungle','fairy','kaira','chrono','lin','garrow','sera','drago','raiden','kenji','stella','ignis','mortis','astra','goki','kaiser','yoru','aether','alpha9','morus','marina'];
-function heroLocked(d){return d.gacha||(d.p5&&!G.p5)||(d.p4&&!G.p4)||(d.p3&&!G.p3)||(d.p2&&!G.p2)||(d.unlockAt!=null&&!(G.stage>d.unlockAt));}
-function lockText(d){return d.gacha2?'💎 ได้จากตู้คริสตัลมิติเท่านั้น (หลังจบภาค 3)':d.gacha?'🎰 ได้จากตู้กาชาเท่านั้น':d.p5?'🔒 เข้าร่วมฟรีเมื่อจบภาค 4':d.p4?'🔒 เข้าร่วมฟรีเมื่อจบภาค 3':d.p3?'🔒 เข้าร่วมฟรีเมื่อจบภาค 2':d.p2?'🔒 ปลดล็อกเมื่อจบภาค 1 (บทที่ 7)':`🔒 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} (ภาค ${d.unlockAt>P4_LAST?5:d.unlockAt>P3_LAST?4:d.unlockAt>P2_LAST?3:2})`;}
+const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren','marvo','runar','raoul','silk','mirage','lupa','scarlet','kalon','vesper','iris','themis','charos','phrai','peach','kailai','rosa','navin','abel','torque','boruk','mika','hana','rio','comet','sirius','nova','vega','orion','kira','pharaoh','vamp','jack','aegis','chef','muay','hunter','violet','blaze','bastion','jungle','fairy','kaira','chrono','lin','garrow','sera','drago','raiden','kenji','stella','ignis','mortis','astra','goki','kaiser','yoru','aether','alpha9','morus','marina','nebula','eclipse'];
+function heroLocked(d){return d.gacha||(d.p6&&!G.p6)||(d.p5&&!G.p5)||(d.p4&&!G.p4)||(d.p3&&!G.p3)||(d.p2&&!G.p2)||(d.unlockAt!=null&&!(G.stage>d.unlockAt));}
+function lockText(d){return d.gacha2?'💎 ได้จากตู้คริสตัลมิติเท่านั้น (หลังจบภาค 3)':d.gacha?'🎰 ได้จากตู้กาชาเท่านั้น':d.p6?'🔒 เข้าร่วมฟรีเมื่อจบภาค 5':d.p5?'🔒 เข้าร่วมฟรีเมื่อจบภาค 4':d.p4?'🔒 เข้าร่วมฟรีเมื่อจบภาค 3':d.p3?'🔒 เข้าร่วมฟรีเมื่อจบภาค 2':d.p2?'🔒 ปลดล็อกเมื่อจบภาค 1 (บทที่ 7)':`🔒 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} (ภาค ${d.unlockAt>P5_LAST?6:d.unlockAt>P4_LAST?5:d.unlockAt>P3_LAST?4:d.unlockAt>P2_LAST?3:2})`;}
 const GUARD={id:'guard',n:'ตั้งรับ',c:0,t:'none',d:()=>'รับดาเมจครึ่งเดียวรอบนี้ · +1 แสง',run:async h=>{SFX.shield();h.guard=true;playFx('shieldBlock',h);gain(1);floatTxt(h,'🛡️ ตั้งรับ','info');say(`${h.name}ตั้งรับ`);await sleep(250);}};
 const POTION={id:'potion',n:'ยาฟื้นฟู',c:0,t:'ally',potion:1,d:()=>'ฮีลเพื่อน 30 HP (ใช้ยา 1 ขวด)',run:async(h,t)=>{await healHero(t,30);say(`${h.name}ใช้ยาฟื้นฟูกับ${t.name}`);}};
 const skillCost=lv=>lv===1?60:130; // upgrade price to lv2 / lv3
@@ -2279,6 +2464,75 @@ const P5_INTRO=[
  ['nar','✨ <b>ฮีโร่ใหม่ 13 คน:</b> หมอ พยาบาล นักบวช นักกล้าม ยักษ์ลูกตุ้ม นักสู้ธาตุน้ำ นักกีฬา และ ✦✦ ในตู้คริสตัล: หุ่นยนต์ หมอปีศาจ นางเงือก · สถานะใหม่ 💧 เปียก ทำให้ศัตรูโดนแรงขึ้น 20%'],
 ];
 
+// ---- part 6: the shattered galaxy ----
+Object.assign(EN,{
+  starling:{name:'ภูตดาวตก',spr:'starling',pal:{y:'#9fd8ff'},hp:50,atk:14,gold:40,
+    ai:e=>wpick([[5,()=>I.multi(e.atk*.5,2,'พุ่งชนสองครั้ง')],[3,()=>I.atk(e.atk*1.15,'แสงดาวแหลม')],[2,()=>I.drain(e.atk*.6,'ดูดแสงดาว')]])},
+  meteorite:{name:'หินอุกกาบาตมีชีวิต',spr:'meteor',pal:{l:'#7a6a6a',d:'#4a3a3a',R:'#ff8a2c'},hp:74,atk:14,gold:42,
+    ai:e=>[()=>I.atk(e.atk*1.2,'กลิ้งทับ'),()=>I.def(26,'เปลือกหินแข็ง'),()=>I.aoe(e.atk*.55,'ระเบิดสะเก็ด')][e.turn%3]()},
+  nebghost:{name:'ภูตเนบิวลา',spr:'ghost',pal:{l:'#c080ff',R:'#1a0a3a'},hp:52,atk:14,gold:40,
+    ai:e=>wpick([[4,()=>I.drain(e.atk*.7,'หมอกดาวกลืนแสง')],[3,()=>I.venom(e.atk*.7,12,'ฝุ่นดาวพิษ')],[3,()=>I.aoe(e.atk*.55,'คลื่นเนบิวลา')]])},
+  astrobot:{name:'หุ่นสำรวจหลงทาง',spr:'mecha',pal:{c:'#5a6a8a',R:'#4ae0ff',y:'#ffd34e'},hp:66,atk:14,gold:42,
+    ai:e=>[()=>I.multi(e.atk*.4,3,'เลเซอร์สามนัด'),()=>I.def(22,'สนามพลัง'),()=>I.atk(e.atk*1.3,'ก้ามกล')][e.turn%3]()},
+  greyalien:{name:'มนุษย์ต่างดาวเงา',spr:'alien',pal:{G:'#7a8aa0',w:'#000',m:'#2a2a3a'},hp:58,atk:15,gold:44,
+    ai:e=>wpick([[4,()=>I.atk(e.atk*1.15,'ปืนรังสี')],[3,()=>I.leech(e.atk*.8,'ดูดพลังชีวิต')],[3,()=>I.venom(e.atk*.7,12,'รังสีกลายพันธุ์')]])},
+  starwhale:{name:'วาฬดาราจักร',spr:'whale',pal:{b:'#2a3a8a',y:'#7fc8ff',w:'#ffffff'},hp:1080,atk:25,big:true,gold:240,nova:58,novaName:'เพลงวาฬกลืนดาว',
+    ai:e=>[()=>I.aoe(e.atk*.6,'คลื่นเสียงอวกาศ'),()=>I.leech(e.atk*.9,'กลืนดาวตก'),()=>I.def(48,'ดำลงเนบิวลา'),()=>I.atk(e.atk*1.3,'หางฟาด'),()=>I.charge('สูดดวงดาว')][e.turn%5]()},
+  forgeking:{name:'ราชาเตาหลอมคลั่ง',spr:'forgeking',pal:{d:'#3a2a3a',f:'#ff8a2c'},hp:1120,atk:26,big:true,gold:250,nova:60,novaName:'เตาหลอมระเบิด',
+    ai:e=>[()=>I.atk(e.atk*1.3,'ค้อนเตาหลอม'),()=>I.venom(e.atk*.8,14,'เหล็กเหลว'),()=>I.def(50,'เกราะดาวหลอม'),()=>I.aoe(e.atk*.65,'ประกายไฟดาว'),()=>I.charge('เร่งเตาหลอม')][e.turn%5]()},
+  shadoweclipse:{name:'เงาสุริยคราส',spr:'eclipse',pal:{y:'#5a5a7a',d:'#05030a',s:'#4a4a5a'},hp:1100,atk:26,big:true,gold:250,nova:60,novaName:'คราสมืดสนิท',
+    ai:e=>[()=>I.drain(e.atk*.9,'ดับแสง'),()=>I.multi(e.atk*.45,4,'โซ่เงา'),()=>I.leech(e.atk*.9,'ดูดแสงอาทิตย์'),()=>I.aoe(e.atk*.65,'ม่านคราส'),()=>I.charge('บังดวงอาทิตย์')][e.turn%5]()},
+  moonlet:{name:'ดาวบริวาร',spr:'starling',pal:{y:'#c080ff'},hp:130,atk:19,gold:0,boss2:true,
+    ai:e=>wpick([[6,()=>I.atk(e.atk,'โคจรชน')],[4,()=>I.drain(e.atk*.6,'ดูดแสงดาว')]])},
+  orbis:{name:'ออร์บิส ผู้กลืนดวงดาว',spr:'orbis',pal:{p:'#3a1a6a',y:'#ffd34e',w:'#ffffff'},hp:1950,atk:29,big:true,boss:'orbis',gold:0,nova:66,novaName:'กลืนจักรวาล',summon:'moonlet',phaseAtk:5,phaseSay:'ออร์บิสอ้าปากกว้างจนท้องฟ้าฉีก! ดาวบริวารหมุนวนออกมาปกป้องมัน!',
+    ai:e=>e.phase2
+      ?[()=>I.multi(e.atk*.5,4,'ฝนดาวดับ'),()=>I.aoe(e.atk*.8,'หลุมดำกลืนกิน'),()=>I.leech(e.atk*1.1,'กลืนแสง'),()=>I.drain(e.atk,'ดับตะเกียงดวงดาว'),()=>I.charge('อ้าปากกลืนดาว')][e.turn%5]()
+      :[()=>I.atk(e.atk*1.25,'กรงเล็บดวงดาว'),()=>I.aoe(e.atk*.65,'แรงโน้มถ่วงบด'),()=>I.venom(e.atk*.8,14,'ฝุ่นดาวตาย'),()=>I.def(56,'เกราะดาวเคราะห์'),()=>I.charge('สูดแสงดาว')][e.turn%5]()},
+});
+Object.assign(WHO,{
+  orbis:{name:'ออร์บิส',spr:'orbis',pal:EN.orbis.pal,color:'#c080ff'},
+  whale:{name:'วาฬดาราจักร',spr:'whale',pal:EN.starwhale.pal,color:'#7fc8ff'},
+  fking:{name:'ราชาเตาหลอมคลั่ง',spr:'forgeking',pal:EN.forgeking.pal,color:'#ff8a2c'},
+  secl:{name:'เงาสุริยคราส',spr:'eclipse',pal:EN.shadoweclipse.pal,color:'#a0a0c0'},
+});
+STAGES.push(
+ {name:'บทที่ 36 · สถานีลอยฟ้า',th:'orbit',bg:'linear-gradient(#000,#0a0a2a 55%,#1a1a4a)',
+  waves:[['starling','astrobot'],['astrobot','starling','starling']],
+  pre:[['comet','ยินดีต้อนรับสู่สถานีลอยฟ้า! เอ่อ... ที่นี่เคยมีคนอยู่ร้อยคนนะ'],['sirius','ดาวเหนือยังส่องอยู่ แต่ดาวดวงอื่นรอบมันดับไปครึ่งหนึ่งแล้ว'],['nova','จังหวะของจักรวาลเพี้ยนไปหมด... ทุกคนระวังนะ']],
+  post:[['vega','เดี๋ยวก่อน! อย่ายิงฉัน! ฉันเวก้า นักดาราศาสตร์ที่ส่งวิทยุขอความช่วยเหลือเอง'],['vega','ฉันคำนวณแล้ว อีกห้าคืนดาวดวงสุดท้ายจะดับ เราต้องตามรอยดาวที่หายไปให้ทัน'],['nar','🔭 <b>ดร.เวก้า (เมจดาราศาสตร์)</b> พร้อมเข้าร่วมแล้ว (จ้างได้ที่ค่ายพัก)']]},
+ {name:'บทที่ 37 · ทุ่งอุกกาบาต',th:'asteroid',bg:'linear-gradient(#000,#1a0a1a 55%,#2a1a2a)',
+  waves:[['meteorite','starling','meteorite'],['starling','starwhale']],
+  pre:[['vega','รอยดาวที่หายไปพาเรามาที่นี่... ทุ่งอุกกาบาตที่ไม่เคยมีมาก่อน'],['whale','วูววววว... (เสียงวาฬดังก้องไปทั่วอวกาศ)'],['comet','วาฬ!? ในอวกาศ!? แล้วทำไมมันกินดาวตกอยู่!']],
+  post:[['orion','ฮ่า! วาฬตัวนี้กลืนค้อนของข้าไปเมื่อเดือนก่อน ในที่สุดก็ได้คืน'],['orion','ข้าโอไรอัน ช่างตีดาวแห่งโรงตีดาว ออร์บิสยึดโรงตีของข้าไปหลอมดาวเป็นอาหาร ให้ข้าไปด้วย'],['nar','🔨 <b>โอไรอัน (ไฟท์เตอร์ช่างตีดาว)</b> พร้อมเข้าร่วมแล้ว']]},
+ {name:'บทที่ 38 · เนบิวลาแห่งความฝัน',th:'nebula',bg:'linear-gradient(#0a0014,#2a0a3a 55%,#3a1a4a)',
+  waves:[['nebghost','greyalien'],['greyalien','nebghost','greyalien']],
+  pre:[['nova','เนบิวลาตรงนี้... ร้องเพลงได้ด้วย'],['nar','หมอกสีม่วงก่อตัวเป็นรูปร่างของคนที่ทุกคนคิดถึง แล้วยิ้มอย่างน่าขนลุก'],['noa','อย่ามองตามันนะ มันเป็นแค่ภาพลวง']],
+  post:[['kira','...พวกพี่เป็นใครเหรอ คิระหลงทางมาตั้งนานแล้ว'],['astra','เด็กคนนี้... มีแสงของดาวดวงสุดท้ายอยู่ในตัว'],['kira','คิระขอพรได้นะ! ขอให้พวกพี่ชนะ! เพี้ยง!'],['nar','🌠 <b>คิระ (ซัพพอร์ตดาวขอพร)</b> พร้อมเข้าร่วมแล้ว']]},
+ {name:'บทที่ 39 · โรงตีดาว',th:'starforge',bg:'linear-gradient(#140400,#3a1404 55%,#4a2010)',
+  waves:[['meteorite','astrobot','meteorite'],['astrobot','forgeking']],
+  pre:[['orion','โรงตีของข้า... ตอนนี้มันหลอมดาวให้ออร์บิสกินทั้งวันทั้งคืน'],['fking','ช่างตีเก่ากลับมาแล้วเหรอ เตาของเจ้าตอนนี้เป็นของข้า!'],['orion','เตาไม่เคยเป็นของใคร มันเป็นของดาวที่มันให้กำเนิด!']],
+  post:[['orion','เตาดับแล้ว... ดาวที่ถูกหลอมไว้ได้คืนกลับสู่ฟ้า'],['vega','ดูสิ ดาวสามดวงกลับมาส่องแล้ว! แต่ออร์บิสยังกินต่อไม่หยุด'],['sirius','ทางไปบัลลังก์ของมันต้องผ่านช่วงเวลาสุริยคราส และมีเพียงราชินีคราสที่เปิดประตูนั้นได้']]},
+ {name:'บทที่ 40 · ประตูสุริยคราส',th:'eclipse',bg:'linear-gradient(#000,#14101a 55%,#2a2a1a)',
+  waves:[['greyalien','nebghost','starling'],['nebghost','shadoweclipse']],
+  pre:[['secl','ข้าคือเงาของราชินีคราส ตัวจริงถูกออร์บิสขังไว้ ส่วนข้า... เป็นอิสระแล้ว'],['astra','เงาที่หลุดจากเจ้าของ จะกลืนแสงไม่รู้จบ'],['kairo','งั้นเราจะส่องไฟใส่มันจนไม่เหลือที่ซ่อน!']],
+  post:[['secl','ดวงอาทิตย์... กลับมาแล้ว...'],['nar','ประตูสุริยคราสเปิดออก ดวงอาทิตย์อัสราห์และดวงจันทร์นิกซ์ทับกันบนฟ้า แสงสีทองล้อมขอบสีดำ'],['vega','ทางไปบัลลังก์ออร์บิสเปิดแล้ว... นี่คือคืนสุดท้ายของดวงดาว']]},
+ {name:'บทที่ 41 · บัลลังก์ผู้กลืนดวงดาว',th:'orbis',bg:'linear-gradient(#000,#0a0420 50%,#1a0a3a)',
+  waves:[['astrobot','meteorite','greyalien','starling'],['orbis']],
+  pre:[['orbis','ดาวทุกดวงคืออาหาร แสงทุกดวงคือรสชาติ... ตะเกียงของเจ้าคงอร่อยที่สุด'],['kira','อย่ากินดาวอีกเลยนะ! ดาวทุกดวงมีคนรออยู่!'],['orbis','เด็กน้อย... เจ้าเองก็คือดาว และเจ้าคือคำสุดท้ายของข้า'],['kairo','ผ่านตะเกียงของเราไปก่อนเถอะ!']],
+  phase:[['orbis','ข้าจะกลืนจักรวาลทั้งใบ!'],['sirius','ดาวเหนือไม่เคยดับ... และวันนี้ก็เช่นกัน!']],
+  post:[['orbis','แสง... ทำไมมันถึงอิ่ม...'],['nar','ดาวนับล้านที่ถูกกลืนพุ่งออกจากร่างของออร์บิส กลับไปเรียงตัวบนท้องฟ้าเหมือนเดิม'],['kira','ดาวกลับบ้านแล้ว! ทุกพรเป็นจริงหมดเลย!'],['astra','ตะเกียงของพวกเจ้า... ส่องได้ไกลถึงขอบจักรวาลจริงๆ']]},
+);
+const P5_LAST=34;
+const P6_INTRO=[
+ ['nar','หลังทะเลครามคืนแสง เศษตะเกียงสุริยะใต้ทะเลยิงลำแสงขึ้นสู่ฟ้า... และส่องให้เห็นว่าดวงดาวกำลังหายไป'],
+ ['nar','ทุกคืน ดาวดับไปทีละดวง จนท้องฟ้าเหนือเอลฟาเรนเหลือดาวเพียงครึ่งเดียว'],
+ ['comet','ทุกคน! ผมโคเมท นักบินอวกาศ ผมเห็นกับตา... มีบางอย่างกินดวงดาวอยู่!'],
+ ['sirius','ข้าซิเรียส อัศวินดาวเหนือ ราชินีแอสตร้าส่งข้ามาขอยืมแสงตะเกียงขึ้นไปบนฟ้า'],
+ ['nova','และฉันโนวา! จักรวาลเพี้ยนจังหวะไปหมดแล้ว ต้องมีคนเต้นให้มันกลับมา!'],
+ ['nar','🌌 <b>ปลดล็อกภาค 6: ดาราจักรที่แตกสลาย!</b> โคเมท (แครี่นักบินอวกาศ) ซิเรียส (แทงค์กลุ่มดาว) และโนวา (ซัพพอร์ตนักเต้น) เข้าร่วมทีมฟรี'],
+ ['nar','✨ <b>ฮีโร่ใหม่ 8 คน</b> พร้อมเอฟเฟกต์ 3D: ดาวเคราะห์หมุน วงโคจร กาแล็กซี วาร์ป และกล้องเอียงตอนปล่อยท่าไม้ตาย · ✦✦ ใหม่ในตู้คริสตัล: เนบิวลา และเอคลิปส์'],
+];
+
 const P4_INTRO=[
  ['nar','ดวงจันทร์คืนฟ้ามาได้ไม่นาน คืนหนึ่งตะเกียงเขียวของคาลอนก็ดับวูบ'],
  ['kalon','ประตูคุกวิญญาณ... เปิดแล้ว วิญญาณนับหมื่นหนีขึ้นมาบนโลก'],
@@ -2357,17 +2611,17 @@ const UPS=[
 let G={};
 function makeHero(id){
   const d=HEROES[id],sk={};d.skills.forEach(s=>sk[s.id]=s.price===0?1:0);
-  return {id,owned:d.price===0&&!d.p3&&!d.p4&&!d.p5&&!d.gacha,lb:0,name:d.name,role:d.role,spr:d.spr,pal:d.pal,crit:d.crit||0,isHero:true,hp:d.hp,maxHp:d.hp,atk:d.atk,sk,train:0,st:{},barrier:0,wpn:null,form:null,items:[]};
+  return {id,owned:d.price===0&&!d.p3&&!d.p4&&!d.p5&&!d.p6&&!d.gacha,lb:0,name:d.name,role:d.role,spr:d.spr,pal:d.pal,crit:d.crit||0,isHero:true,hp:d.hp,maxHp:d.hp,atk:d.atk,sk,train:0,st:{},barrier:0,wpn:null,form:null,items:[]};
 }
 function newGame(){
   const roster={};HERO_ORDER.forEach(id=>roster[id]=makeHero(id));
   G={stage:0,roster,party:['kairo','mint','noa'],heroes:[],enemies:[],gold:150,light:3,maxLight:10,potions:3,oil:0,
      up:{light:0,combo:0,crit:.05},round:0,actIdx:-1,busy:true,targeting:null,wall:0,combo:{t:null,n:0},inBattle:false,
-     stats:{dmg:0,turns:0,retries:0,goldEarned:0},campTab:'team',campHero:'kairo',wpns:[],p2:false,p3:false,done:false,coupons:3,pity:0,tower:{best:0},mode:null,p4:false,p5:false,gems:0,inv:{},eq:{},diff:0,side:{},pity2:0,tb:{}};
+     stats:{dmg:0,turns:0,retries:0,goldEarned:0},campTab:'team',campHero:'kairo',wpns:[],p2:false,p3:false,done:false,coupons:3,pity:0,tower:{best:0},mode:null,p4:false,p5:false,p6:false,gems:0,inv:{},eq:{},diff:0,side:{},pity2:0,tb:{}};
 }
 const owned=()=>HERO_ORDER.map(id=>G.roster[id]).filter(h=>h.owned);
 function snapshot(){
-  return JSON.stringify({stage:G.stage,gold:G.gold,potions:G.potions,maxLight:G.maxLight,up:G.up,party:G.party,oil:G.oil,stats:G.stats,wpns:G.wpns,p2:G.p2,p3:G.p3,done:G.done,coupons:G.coupons,pity:G.pity,tower:G.tower,p4:G.p4,p5:G.p5,gems:G.gems,inv:G.inv,eq:G.eq,diff:G.diff,side:G.side,pity2:G.pity2,
+  return JSON.stringify({stage:G.stage,gold:G.gold,potions:G.potions,maxLight:G.maxLight,up:G.up,party:G.party,oil:G.oil,stats:G.stats,wpns:G.wpns,p2:G.p2,p3:G.p3,done:G.done,coupons:G.coupons,pity:G.pity,tower:G.tower,p4:G.p4,p5:G.p5,p6:G.p6,gems:G.gems,inv:G.inv,eq:G.eq,diff:G.diff,side:G.side,pity2:G.pity2,
     roster:HERO_ORDER.map(id=>{const h=G.roster[id];return {id,owned:h.owned,hp:h.hp,maxHp:h.maxHp,atk:h.atk,sk:h.sk,train:h.train,wpn:h.wpn,lb:h.lb||0,souls:h.souls||0,items:h.items||[]};})});
 }
 function restore(s){
@@ -2376,12 +2630,14 @@ function restore(s){
   G.gems=s.gems||0;G.inv=s.inv||{};G.eq=s.eq||{};G.diff=s.diff||0;G.side=s.side||{};G.pity2=s.pity2||0;G.p4=!!s.p4||s.stage>P3_LAST;
   if(s.done&&s.p4===undefined){G.done=false;G.p4=true;G.stage=P3_LAST+1;G.gems+=100;G.coupons+=10;}
   else if(s.done&&s.p5===undefined){G.done=false;G.p5=true;G.stage=P4_LAST+1;G.gems+=150;G.coupons+=10;}
-  G.p5=G.p5||!!s.p5||s.stage>P4_LAST;
+  else if(s.done&&s.p6===undefined){G.done=false;G.p6=true;G.stage=P5_LAST+1;G.gems+=200;G.coupons+=10;}
+  G.p5=G.p5||!!s.p5||s.stage>P4_LAST;G.p6=G.p6||!!s.p6||s.stage>P5_LAST;if(G.p6)G.p5=true;
   s.roster.forEach(r=>{const h=G.roster[r.id];if(!h)return;const sk={...h.sk,...(r.sk||{})};Object.assign(h,r,{sk,st:{},barrier:0,form:null,reviveUsed:false,wpn:WEAPONS[r.wpn]?r.wpn:null});});
   G.party=(G.party||[]).filter(id=>G.roster[id]);
   if(G.p3)P3_HEROES.forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
   if(G.p4)P4_HEROES.forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
   if(G.p5)P5_HEROES.forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
+  if(G.p6)P6_HEROES.forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
   owned().forEach(h=>{h.items=(h.items||[]).filter(x=>ITEMS[x]);});recalcTB();
 }
 function saveGame(){try{localStorage.setItem('lanternSave',snapshot());}catch(e){}}
@@ -2424,7 +2680,7 @@ function updateUnit(u){
   el.classList.toggle('dead',u.hp<=0&&!u.form);el.classList.toggle('form',!!u.form);
   const s=u.st||{},st=[];const r=k=>s[k]?`${s[k].r}`:'';
   if(u.isHero){if(u.guard&&u.hp>0)st.push('🛡️');if(s.taunt)st.push('🎯');if(s.atkUp)st.push('⚔️↑'+r('atkUp'));if(s.defUp)st.push('🛡️↑'+r('defUp'));if(s.stealth)st.push('👻');if(s.regen)st.push('🌿'+r('regen'));if(s.counter)st.push('🔁');if(s.absorb)st.push('🌀');if(s.poison)st.push('☠️'+s.poison.v);if(u.form)st.push((u.form.k==='coffin'?'⚱️':u.form.k==='egg'?'🥚':'🦇')+' ฟื้นใน '+u.form.r);if(u.hp>0){if(u.stk)st.push((HEROES[u.id].stkIco||'🔥')+u.stk);if(u.cards&&u.cards.length)st.push('🃏'+u.cards.join(''));if(u.aur)st.push('✊'+u.aur);if(u.wolf)st.push('🐺'+u.wolf);if(u.souls)st.push('💀'+u.souls);if(u.chains!=null)st.push('⛓️'+u.chains);if(u.prism&&u.id==='iris')st.push(PRISM[u.prism].ico);{const bg=HEROES[u.id].badge;if(bg){const b=bg(u);if(b)st.push(b);}}}}
-  else{if(u.block>0)st.push('🛡️'+u.block);if(s.burn)st.push('🔥'+r('burn'));if(s.poison)st.push('☠️'+s.poison.v);if(s.bleed)st.push('🩸'+s.bleed.v);if(s.rift)st.push('🌀'+s.rift.v);if(s.wet)st.push('💧'+r('wet'));if(s.weak)st.push('🥀'+r('weak'));if(s.vuln)st.push('💔'+r('vuln'));if(s.blind)st.push('🌫️');if(G.combo.t===u&&G.combo.n>0)st.push('⛓️x'+(G.combo.n+1));
+  else{if(u.block>0)st.push('🛡️'+u.block);if(s.burn)st.push('🔥'+r('burn'));if(s.poison)st.push('☠️'+s.poison.v);if(s.bleed)st.push('🩸'+s.bleed.v);if(s.rift)st.push('🌀'+s.rift.v);if(s.wet)st.push('💧'+r('wet'));if(s.float)st.push('🪐'+r('float'));if(s.link)st.push('🔗'+r('link'));if(s.planet)st.push('🌑'+s.planet.v);if(s.weak)st.push('🥀'+r('weak'));if(s.vuln)st.push('💔'+r('vuln'));if(s.blind)st.push('🌫️');if(G.combo.t===u&&G.combo.n>0)st.push('⛓️x'+(G.combo.n+1));
     const [t,danger]=intentTxt(u);const ie=el.querySelector('.intent');ie.textContent=t;ie.classList.toggle('danger',!!danger);ie.title=u.intent&&u.intent.label||'';}
   el.querySelector('.status').textContent=st.join(' ');
   el.classList.toggle('stealth',!!(u.isHero&&s.stealth&&u.hp>0));
@@ -2487,8 +2743,8 @@ function gain(n){G.light=Math.max(0,Math.min(G.maxLight,G.light+n));renderTop();
 function spawn(keys){fxClearAll();$('#enemies').innerHTML='';G.enemies=[];keys.forEach(k=>addEnemy(k));}
 function addEnemy(k){
   const tw=G.mode==='tower',d=EN[k],s=tw?G.towerS:G.mode==='side'?G.sideS:G.stage,df=curDiff(),boss=!!d.big||d.boss2,ps=1+(G.heroes.length-3)*.18;
-  const p2=s>P1_LAST,p3=s>P2_LAST,sc=Math.min(s,24);let hp=Math.round((boss?d.hp*(tw?G.towerB:1):d.hp*(1+.15*sc)*(p2?1.12:1)*(p3?1.1:1)*(s>P3_LAST?1.1:1)*(s>P4_LAST?1.08:1)*(tw?G.towerM:1))*ps*df.hp),
-    atk=Math.round(df.atk*(boss?Math.round(d.atk*(tw?Math.max(.7,Math.min(1.4,G.towerB+.2)):1)):Math.round((d.atk+Math.floor(sc*.7)+(p2?1:0)+(p3?1:0)+(s>P3_LAST?1:0)+(s>P4_LAST?1:0))*(tw?G.towerM:1))));
+  const p2=s>P1_LAST,p3=s>P2_LAST,sc=Math.min(s,24);let hp=Math.round((boss?d.hp*(tw?G.towerB:1):d.hp*(1+.15*sc)*(p2?1.12:1)*(p3?1.1:1)*(s>P3_LAST?1.1:1)*(s>P4_LAST?1.08:1)*(s>P5_LAST?1.08:1)*(tw?G.towerM:1))*ps*df.hp),
+    atk=Math.round(df.atk*(boss?Math.round(d.atk*(tw?Math.max(.7,Math.min(1.4,G.towerB+.2)):1)):Math.round((d.atk+Math.floor(sc*.7)+(p2?1:0)+(p3?1:0)+(s>P3_LAST?1:0)+(s>P4_LAST?1:0)+(s>P5_LAST?1:0))*(tw?G.towerM:1))));
   const sb=(!tw&&G.mode!=='side'&&STAGES[s]&&STAGES[s].bal)||[1,1];hp=Math.max(1,Math.round(hp*sb[0]));atk=Math.max(1,Math.round(atk*sb[1]));
   const dup=G.enemies.filter(e=>e.key===k).length;
   const e={key:k,name:d.name+(dup?' '+String.fromCharCode(65+dup):''),spr:d.spr,pal:d.pal,big:d.big,boss:d.boss,nova:d.nova&&Math.round(d.nova*df.atk*sb[1]),novaName:d.novaName,gold:d.gold,
@@ -2567,12 +2823,14 @@ async function dmgEnemy(e,base,o={}){
   if(!o.noCombo&&!o.dot){if(G.combo.t===e)G.combo.n++;else G.combo={t:e,n:0};cn=Math.min(5,G.combo.n);mult+=cn*(.25+G.up.combo);}
   if(e.st.vuln&&!o.dot)mult*=1+e.st.vuln.v;
   if(e.st.wet&&!o.dot)mult*=1.2;
+  if(e.st.float&&!o.dot)mult*=1.15;
   let crit=false;
   if(src&&!o.dot){crit=src.critNext||Math.random()<G.up.crit+(src.crit||0)+(wOf(src).crit||0)+(src._cb||0)+(src.isHero?TBv('critAdd'):0);if(src.critNext&&!o.keepCrit)src.critNext=false;}
   if(crit)mult*=1.6+(src&&src.isHero?itemU(src,'critDmg'):0);
   let d=Math.max(1,Math.round(base*mult*(o.dot?1:rnd(.9,1.1))));
   if(e.block>0&&!o.pierce&&!o.dot){const b=Math.min(e.block,d);e.block-=b;d-=b;if(b)floatTxt(e,`🛡️-${b}`,'info');}
   e.hp=Math.max(0,e.hp-d);G.stats.dmg+=d;
+  if(e.st.link&&d>0&&!o.dot&&!o.echo){const lk=o.linkK||.35;for(const o2 of liveE())if(o2!==e&&o2.st.link){playFx('zap',o2,{palette:FXPAL.cosmos});dmgEnemy(o2,d*lk,{noCombo:1,echo:1});}}
   if(crit){SFX.crit();shake();playFx('crit',e,{dx:-20});if(src&&src.isHero&&HEROES[src.id].onCrit)HEROES[src.id].onCrit(src,e);}
   if(crit&&src&&src.isHero&&itemU(src,'chain')){const o2=liveE().find(x=>x!==e);if(o2){BFX.bolt(o2,{n:1,ms:400});dmgEnemy(o2,atkOf(src)*itemU(src,'chain'),{noCombo:1,dot:'chain'});}}
   if(o.fx&&typeof o.fx==='string'&&o.fx.endsWith('fx'))fx(e,o.fx);anim(e,'hurt',300);
@@ -2603,7 +2861,7 @@ async function dmgHero(h,base,src,o={}){
   if(o.single&&TBv('dodge')&&Math.random()<TBv('dodge')){floatTxt(h,'🧿 หลบ!','info');anim(h,'lunge',150);return 0;}
   const HP_=HEROES[h.id]&&HEROES[h.id].passive;
   if(o.single&&HP_&&HP_.dodge&&Math.random()<HP_.dodge){floatTxt(h,'🥋 หลบ!','info');anim(h,'lunge',150);if(src&&src.hp>0){playFx('hitSpark',src);await dmgEnemy(src,atkOf(h)*.6,{src:h,noCombo:1});}return 0;}
-  let d=base*(src&&src.st.weak?1-src.st.weak.v:1)*(1-TBv('dmgReduce'));
+  let d=base*(src&&src.st.weak?1-src.st.weak.v:1)*(src&&src.st.float?.7:1)*(1-TBv('dmgReduce'));
   if(h.guard)d*=.5;if(G.wall)d*=1-G.wall;if(h.st.defUp)d*=1-h.st.defUp.v;{const drf=HEROES[h.id]&&HEROES[h.id].dr;if(drf)d*=1-Math.min(.6,drf(h));}
   d=Math.max(1,Math.round(d*rnd(.9,1.1)));
   if(h.barrier>0){const b=Math.min(h.barrier,d);h.barrier-=b;d-=b;floatTxt(h,`🔰-${b}`,'info');}
@@ -2706,10 +2964,11 @@ async function runStage(i,retry=false){
   G.inBattle=false;fxClearAll();
   G.heroes.forEach(h=>{if(h.form){h.form=null;h.hp=0;}});
   const rwm=i>P3_LAST?curDiff().rw:1,bonus=Math.round((60+25*i)*rwm),cp=i>P2_LAST?2:1,gm=i>P3_LAST?Math.round(30*rwm):0;G.gold+=bonus;G.stats.goldEarned+=bonus;G.coupons+=cp;G.gems=(G.gems||0)+gm;renderTop();boom('win');
-  await banner(i===STAGES.length-1||i===P1_LAST||i===P2_LAST||i===P3_LAST||i===P4_LAST?'🌅 ชัยชนะ!':`✨ ผ่านบท! +💰${bonus} +🎟️${cp}${gm?` +💎${gm}`:''}`);
+  await banner(i===STAGES.length-1||i===P1_LAST||i===P2_LAST||i===P3_LAST||i===P4_LAST||i===P5_LAST?'🌅 ชัยชนะ!':`✨ ผ่านบท! +💰${bonus} +🎟️${cp}${gm?` +💎${gm}`:''}`);
   await talk(st.post);
   for(const nu of [].concat(UNLOCK_AT[i]||[])){if(G.roster[nu].owned)continue;const d=HEROES[nu];await banner(`🔓 ปลดล็อก ${d.name}!`);await talk([['nar',`🔓 <b>ปลดล็อกฮีโร่ใหม่: ${d.name}</b> (${ROLES[d.role].n}) จ้างได้ที่ค่ายพักแล้ว · ดูประวัติได้ที่ปุ่ม 📖`],[nu,d.quote]]);}
-  if(i===STAGES.length-1){owned().forEach(h=>h.hp=h.maxHp);G.done=true;G.coupons+=10;G.gems=(G.gems||0)+250;saveGame();showEnding(5);return;}
+  if(i===STAGES.length-1){owned().forEach(h=>h.hp=h.maxHp);G.done=true;G.coupons+=10;G.gems=(G.gems||0)+300;saveGame();showEnding(6);return;}
+  if(i===P5_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p6=true;G.gold+=600;G.coupons+=10;G.gems=(G.gems||0)+200;P6_HEROES.forEach(id=>{const h=G.roster[id];h.owned=true;h.hp=h.maxHp;});G.stage=i+1;saveGame();showEnding(5);return;}
   if(i===P4_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p5=true;G.gold+=500;G.coupons+=10;G.gems=(G.gems||0)+150;P5_HEROES.forEach(id=>{const h=G.roster[id];h.owned=true;h.hp=h.maxHp;});G.stage=i+1;saveGame();showEnding(4);return;}
   if(i===P3_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p4=true;G.gold+=400;G.coupons+=10;G.gems=(G.gems||0)+100;P4_HEROES.forEach(id=>{const h=G.roster[id];h.owned=true;h.hp=h.maxHp;});G.stage=i+1;saveGame();showEnding(3);return;}
   if(i===P1_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p2=true;G.gold+=200;G.stage=i+1;saveGame();showEnding(1);return;}
@@ -2728,11 +2987,11 @@ function chooseUpgrade(){
   });
 }
 function showEnding(kind){
-  const final=kind===5;G.endKind=kind;
-  $('#endTitle').textContent=kind===5?'🌊 ทะเลครามคืนแสง · จบภาค 5':kind===4?'⚖️ ตาชั่งที่สมดุล · จบภาค 4':kind===3?'🌙 จันทร์นวลคืนฟ้า · จบภาค 3':kind===2?'☀️ ดวงอาทิตย์ที่สมบูรณ์ · จบภาค 2':'🌅 รุ่งอรุณแรกในรอบสิบปี · จบภาค 1';
-  $('#endNote').innerHTML=kind===5?'ตำนานผู้พิทักษ์ตะเกียงจบครบ 5 ภาค! ได้รับ 🎟️ 10 ใบ และ 💎250 · หอคอย เนื้อเรื่องเสริม และตู้กาชายังเล่นต่อได้ (เกมเซฟไว้แล้ว)':kind===4?'🌊 <b>ปลดล็อกภาค 5!</b> พีช ไคไล และกัปตันโรซ่าเข้าร่วมฟรี · ได้รับ 💰500 🎟️10 💎150 · ฮีโร่ใหม่ 13 คน (✦✦ ใหม่ 3 คนในตู้คริสตัล) · เนื้อเรื่องเสริมใหม่ 2 เรื่อง (เกมเซฟไว้แล้ว)':kind===3?'⚖️ <b>ปลดล็อกภาค 4!</b> ธีมิสเข้าร่วมฟรี · ได้รับ 💰400 🎟️10 💎100 · ระบบใหม่: 🛡️ ไอเทม MOBA · 🎴 การ์ด/จี้/เครื่องราง · 💎 ตู้คริสตัล · 📖 เนื้อเรื่องเสริม · 🔥 ความยาก (เกมเซฟไว้แล้ว)':kind===2?'⛰️ <b>ปลดล็อกภาค 3!</b> ฮีโร่ใหม่เข้าร่วมฟรี 3 คน · ได้รับ 💰300 และ 🎟️ 5 ใบ (เกมเซฟไว้แล้ว)':'🌄 <b>ปลดล็อกภาค 2!</b> ศัตรูแข็งแกร่งขึ้น · ฮีโร่ใหม่ 5 คน · อาวุธระดับตำนาน · ได้รับ 💰200 (เกมเซฟไว้แล้ว)';
-  $('#btnPhase2').style.display=final?'none':'';$('#btnPhase2').textContent=kind===4?'▶ ไปต่อภาค 5':kind===3?'▶ ไปต่อภาค 4':kind===2?'▶ ไปต่อภาค 3':'▶ ไปต่อภาค 2';
-  setSky(kind===4?'linear-gradient(#0a1a12,#3a6a4a 40%,#c8ffe0)':kind===3?'linear-gradient(#1a1a4a,#5a5aa0 40%,#c8c8ff)':final?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':kind===2?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':'linear-gradient(#ffb36b,#ff7e8a 40%,#5a3a8a)');
+  const final=kind===6;G.endKind=kind;
+  $('#endTitle').textContent=kind===6?'🌌 ดวงดาวกลับบ้าน · จบภาค 6':kind===5?'🌊 ทะเลครามคืนแสง · จบภาค 5':kind===4?'⚖️ ตาชั่งที่สมดุล · จบภาค 4':kind===3?'🌙 จันทร์นวลคืนฟ้า · จบภาค 3':kind===2?'☀️ ดวงอาทิตย์ที่สมบูรณ์ · จบภาค 2':'🌅 รุ่งอรุณแรกในรอบสิบปี · จบภาค 1';
+  $('#endNote').innerHTML=kind===6?'ตำนานผู้พิทักษ์ตะเกียงจบครบ 6 ภาค! ได้รับ 🎟️ 10 ใบ และ 💎300 · หอคอย เนื้อเรื่องเสริม และตู้กาชายังเล่นต่อได้ (เกมเซฟไว้แล้ว)':kind===5?'🌌 <b>ปลดล็อกภาค 6!</b> โคเมท ซิเรียส และโนวาเข้าร่วมฟรี · ได้รับ 💰600 🎟️10 💎200 · ฮีโร่ใหม่ 8 คน (✦✦ ใหม่ 2 คนในตู้คริสตัล) · เอฟเฟกต์ 3D ในท่าไม้ตาย (เกมเซฟไว้แล้ว)':kind===4?'🌊 <b>ปลดล็อกภาค 5!</b> พีช ไคไล และกัปตันโรซ่าเข้าร่วมฟรี · ได้รับ 💰500 🎟️10 💎150 · ฮีโร่ใหม่ 13 คน (✦✦ ใหม่ 3 คนในตู้คริสตัล) · เนื้อเรื่องเสริมใหม่ 2 เรื่อง (เกมเซฟไว้แล้ว)':kind===3?'⚖️ <b>ปลดล็อกภาค 4!</b> ธีมิสเข้าร่วมฟรี · ได้รับ 💰400 🎟️10 💎100 · ระบบใหม่: 🛡️ ไอเทม MOBA · 🎴 การ์ด/จี้/เครื่องราง · 💎 ตู้คริสตัล · 📖 เนื้อเรื่องเสริม · 🔥 ความยาก (เกมเซฟไว้แล้ว)':kind===2?'⛰️ <b>ปลดล็อกภาค 3!</b> ฮีโร่ใหม่เข้าร่วมฟรี 3 คน · ได้รับ 💰300 และ 🎟️ 5 ใบ (เกมเซฟไว้แล้ว)':'🌄 <b>ปลดล็อกภาค 2!</b> ศัตรูแข็งแกร่งขึ้น · ฮีโร่ใหม่ 5 คน · อาวุธระดับตำนาน · ได้รับ 💰200 (เกมเซฟไว้แล้ว)';
+  $('#btnPhase2').style.display=final?'none':'';$('#btnPhase2').textContent=kind===5?'▶ ไปต่อภาค 6':kind===4?'▶ ไปต่อภาค 5':kind===3?'▶ ไปต่อภาค 4':kind===2?'▶ ไปต่อภาค 3':'▶ ไปต่อภาค 2';
+  setSky(kind===5?'linear-gradient(#0a2a4a,#3a8ac0 40%,#c8f0ff)':kind===4?'linear-gradient(#0a1a12,#3a6a4a 40%,#c8ffe0)':kind===3?'linear-gradient(#1a1a4a,#5a5aa0 40%,#c8c8ff)':final?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':kind===2?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':'linear-gradient(#ffb36b,#ff7e8a 40%,#5a3a8a)');
   $('#endStats').innerHTML=`<p>ดาเมจรวม <b style="color:var(--gold)">${G.stats.dmg}</b> · สู้ไปทั้งหมด <b style="color:var(--gold)">${G.stats.turns}</b> รอบ · หาเหรียญได้ <b style="color:var(--gold)">💰${G.stats.goldEarned}</b> · เริ่มบทใหม่ <b style="color:var(--gold)">${G.stats.retries}</b> ครั้ง</p><p class="small">ผู้ร่วมทาง: ${owned().map(h=>h.name).join(' · ')}</p>`;
   $('#endParty').innerHTML=owned().map(h=>sprImg(h.spr,h.pal,64)).join('')+sprImg('lantern',{},64);
   overlay('ending',true);
@@ -2744,7 +3003,7 @@ async function cutIn(h,s){
   const c=$('#cutin'),col=ROLES[h.role].c;
   c.innerHTML=`<div class="ciBand" style="--c:${col}"><div class="ciSpr">${sprImg(h.spr,h.pal,150)}</div><div class="ciTxt"><div class="ciName">${h.name}</div><div class="ciSkill">${s.n}</div></div></div>`;
   c.classList.remove('on');void c.offsetWidth;c.classList.add('on');
-  SFX.charge();beep(220,.25,'sawtooth',.05,660,.15);flash(col);BFX.rays(h,{c:[col,'#ffffff'],ms:1300});BFX.ring(h,{c:['#ffffff',col],r:170,n:3});
+  SFX.charge();beep(220,.25,'sawtooth',.05,660,.15);flash(col);BFX.rays(h,{c:[col,'#ffffff'],ms:1300});BFX.ring(h,{c:['#ffffff',col],r:170,n:3});FX3D.rings(h,{r:120,ms:1200,c:[col,'#ffffff',col]});FX3D.cam(1100,pick(['cam3d','cam3dL','cam3dR']));
   playFx('spellCharge',h,{life:1.4});playFx('manaBurst',h);
   await sleep(G.fast?60:950);c.classList.remove('on');
 }
@@ -2754,10 +3013,10 @@ const TOWER_BG='linear-gradient(#0a0420,#2a1050 50%,#4a2a10)';
 let TIERS=null;
 function tierKeys(a,b){const n=new Set(),bs=new Set();for(let i=a;i<=b;i++)STAGES[i].waves.flat().forEach(k=>{const d=EN[k];if(d.big)bs.add(k);else if(!d.boss2)n.add(k);});return [[...n],[...bs]];}
 function towerSetup(f){
-  TIERS=TIERS||[tierKeys(0,P1_LAST),tierKeys(P1_LAST+1,P2_LAST),tierKeys(P2_LAST+1,P3_LAST),tierKeys(P3_LAST+1,P4_LAST),tierKeys(P4_LAST+1,STAGES.length-1)];
-  const ti=Math.min(G.p5?4:G.p4?3:2,Math.floor((f-1)/10)),r=(f-1)%10;
-  G.towerS=ti===0?Math.min(P1_LAST,Math.floor(r*.7)):ti===1?P1_LAST+1+Math.floor(r*.95):ti===2?P2_LAST+1+Math.min(5,Math.floor(Math.max(0,f-21)*.6)):ti===3?P3_LAST+1+Math.min(5,Math.floor(Math.max(0,f-31)*.6)):P4_LAST+1+Math.min(5,Math.floor(Math.max(0,f-41)*.6));
-  G.towerM=1+Math.max(0,f-(G.p5?50:G.p4?40:30))*.06;
+  TIERS=TIERS||[tierKeys(0,P1_LAST),tierKeys(P1_LAST+1,P2_LAST),tierKeys(P2_LAST+1,P3_LAST),tierKeys(P3_LAST+1,P4_LAST),tierKeys(P4_LAST+1,P5_LAST),tierKeys(P5_LAST+1,STAGES.length-1)];
+  const ti=Math.min(G.p6?5:G.p5?4:G.p4?3:2,Math.floor((f-1)/10)),r=(f-1)%10;
+  G.towerS=ti===0?Math.min(P1_LAST,Math.floor(r*.7)):ti===1?P1_LAST+1+Math.floor(r*.95):ti===2?P2_LAST+1+Math.min(5,Math.floor(Math.max(0,f-21)*.6)):ti===3?P3_LAST+1+Math.min(5,Math.floor(Math.max(0,f-31)*.6)):ti===4?P4_LAST+1+Math.min(5,Math.floor(Math.max(0,f-41)*.6)):P5_LAST+1+Math.min(5,Math.floor(Math.max(0,f-51)*.6));
+  G.towerM=1+Math.max(0,f-(G.p6?60:G.p5?50:G.p4?40:30))*.06;
   G.towerB=(ti===0?.55+.045*r:ti===1?.55+.035*r:.55+.03*Math.min(r+Math.max(0,f-30),15))*G.towerM;
   const [norm,boss]=TIERS[ti];
   if(f%5===0)return [[pick(norm),pick(norm)],[pick(boss)]];
@@ -2976,6 +3235,12 @@ function bgArt(th){
    hospital:()=>{stars(25);rect(30,40,180,90,'#1a2030');for(let r=0;r<4;r++)for(let k=0;k<8;k++){const lit=R()<.25;rect(42+k*21,50+r*18,12,10,lit?'#c8ffd0':'#0a0e14');}rect(108,24,24,16,'#1a2030');rect(117,27,6,10,'#ff3355');rect(114,30,12,4,'#ff3355');ground(130,'#0a0e14');glowDots(6,'#5bffb0',60,120);},
    lab:()=>{rect(0,0,W,H,'#041018');for(let i=0;i<5;i++){const x=20+i*48;rect(x,40,24,80,'#0a2a3a');rect(x+3,44,18,72,'#1a6a6a');c.globalAlpha=.6;rect(x+3,60+R()*30,18,4,'#5bffb0');c.globalAlpha=1;rect(x-2,36,28,6,'#3a4a5a');rect(x-2,118,28,6,'#3a4a5a');}for(let i=0;i<14;i++)circ(R()*W,R()*110,1+R()*2,'#a8ecff');ground(124,'#0a1a24');},
    abyss:()=>{rect(0,0,W,H,'#000a10');c.globalAlpha=.3;for(let i=0;i<5;i++)tri(40+i*45,0,16,110,'#5bffb0');c.globalAlpha=1;pillars(140,'#0a2a2a',5,90,'#1a4a4a');rect(96,70,48,70,'#0a1a1a');tri(120,70,52,22,'#0a1a1a');circ(120,90,6,'#5bffb0');circ(120,90,3,'#e8fbff');for(let i=0;i<8;i++){let x=R()*W;for(let y=140;y>90;y-=4){x+=(R()-.5)*5;rect(x,y,3,4,'#0a3a3a');}}glowDots(30,'#5bffb0',0,130);},
+   orbit:()=>{stars(120,'#ffffff',1);circ(60,150,90,'#1a3a8a');circ(60,150,86,'#2a5ab0');c.globalAlpha=.4;circ(40,130,40,'#6ab0ff');c.globalAlpha=1;rect(130,40,70,8,'#8a9ab0');rect(162,20,6,48,'#8a9ab0');rect(120,36,10,16,'#4ae0ff');rect(200,36,10,16,'#4ae0ff');glowDots(10,'#4ae0ff',30,60);},
+   asteroid:()=>{stars(110,'#ffffff',1);for(let i=0;i<16;i++){const x=R()*W,y=R()*130,r=3+R()*10;circ(x,y,r,'#3a2a2a');circ(x-r*.3,y-r*.3,r*.5,'#5a4a4a');}circ(200,30,10,'#ff8a2c');glowDots(20,'#ffb040',0,140);},
+   nebula:()=>{rect(0,0,W,H,'#0a0014');c.globalAlpha=.35;for(let i=0;i<9;i++)circ(R()*W,R()*H,20+R()*40,pick(['#5a1a8a','#1a3a8a','#8a1a5a']));c.globalAlpha=1;stars(100,'#ffd0ff',1);glowDots(30,'#c080ff',0,150);},
+   starforge:()=>{rect(0,0,W,H,'#140400');stars(40,'#ffb040',.6);rect(70,50,100,90,'#2a1004');tri(120,50,110,30,'#2a1004');circ(120,95,22,'#ff5a1a');circ(120,95,14,'#ffd34e');for(let i=0;i<5;i++){let x=110+R()*20;for(let y=72;y>10;y-=5){x+=(R()-.5)*5;rect(x,y,2,5,'#ff8a2c');}}ground(140,'#1a0800');glowDots(30,'#ffb040',20,140);},
+   eclipse:()=>{stars(100,'#ffffff',1);circ(120,60,40,'#ffd34e');circ(120,60,36,'#000');c.globalAlpha=.3;circ(120,60,52,'#ffd34e');c.globalAlpha=1;circ(120,60,36,'#000');pillars(146,'#1a1420',5,60,'#2a2030');},
+   orbis:()=>{rect(0,0,W,H,'#05020f');stars(120,'#c080ff',1);circ(120,70,50,'#1a0a3a');circ(120,70,30,'#000');c.globalAlpha=.6;for(let a=0;a<40;a++){const t=a/40*6.283,rr=56+R()*24;rect(120+Math.cos(t)*rr,70+Math.sin(t)*rr*.35,2,2,'#ffd34e');}c.globalAlpha=1;ground(140,'#0a0418');glowDots(30,'#c080ff',0,140);},
    uthrone:()=>{stars(30,'#5bffb0');rect(90,50,60,86,'#0a1a12');rect(98,30,44,30,'#0e2418');for(const x of [70,170]){rect(x-2,90,4,40,'#2a3a30');circ(x,84,6,'#5bffb0');circ(x,82,3,'#e0fff0');}mist(110,'#5bffb0',.2);ground(136,'#040a06');},
   };
   if(PT){c.save();c.translate(0,50);}
@@ -2985,7 +3250,7 @@ function bgArt(th){
 }
 
 // ============== PART 4 SYSTEMS (unlock after finishing part 3) ==============
-const P4_HEROES=['themis'],GACHA2_HEROES=['kaiser','yoru','aether','alpha9','morus','marina'];
+const P4_HEROES=['themis'],GACHA2_HEROES=['kaiser','yoru','aether','alpha9','morus','marina','nebula','eclipse'];
 const DIFF=[{n:'🟢 ปกติ',hp:1,atk:1,rw:1},{n:'🟠 ยาก',hp:1.5,atk:1.25,rw:1.6},{n:'🔴 นรก',hp:2.2,atk:1.55,rw:2.5}];
 const curDiff=()=>(G.p4&&G.mode!=='tower')?DIFF[G.diff||0]:DIFF[0];
 function diffBar(){if(!G.p4)return '';return `<div class="sect">🔥 ความยาก (เนื้อเรื่องภาค 4–5 + เนื้อเรื่องเสริม): ${DIFF.map((d,i)=>`<button class="btn sm ${G.diff===i?'gold':''}" data-act="diff" data-d="${i}">${d.n}</button>`).join(' ')}<div class="small">ศัตรู HP x${DIFF[G.diff||0].hp} · ATK x${DIFF[G.diff||0].atk} · รางวัล 💰💎 x${DIFF[G.diff||0].rw}</div></div>`;}
@@ -3180,6 +3445,51 @@ SIDES.push(
 // ---- balance pass: per-chapter HP/ATK multipliers that smooth out difficulty spikes (story mode only) ----
 const STAGE_BAL=[[1,1],[0.95,1.01],[1.01,0.91],[0.92,1.07],[1.1,0.84],[0.7,0.7],[1.1,1.0],[1.1,1.07],[0.87,1.1],[0.73,0.79],[0.76,0.88],[1.1,0.95],[0.84,0.94],[1.1,0.71],[1.03,0.91],[0.99,1.1],[0.98,1.0],[1.1,1.06],[0.74,1],[0.97,0.97],[0.98,0.92],[1,0.93],[1.1,1.0],[1.08,1.03],[0.94,1.1],[1.04,0.8],[0.88,0.97],[0.99,0.7],[1.1,1.0],[1.02,0.97],[0.98,1.03],[0.98,1],[1.01,1.01],[1.06,1],[1.06,1.0]];
 STAGES.forEach((x,i)=>{x.bal=STAGE_BAL[i]||[1,1];});
+// ============== FX3D: perspective-projected 3D effects on the big-fx canvas (no libraries) ==============
+const F3={f:440};
+function p3(x,y,z,ax,ay,az=0){let X=x,Y=y,Z=z;
+  if(az){const c=Math.cos(az),s=Math.sin(az);const x2=X*c-Y*s;Y=X*s+Y*c;X=x2;}
+  {const c=Math.cos(ay),s=Math.sin(ay);const x2=X*c+Z*s;Z=-X*s+Z*c;X=x2;}
+  {const c=Math.cos(ax),s=Math.sin(ax);const y2=Y*c-Z*s;Z=Y*s+Z*c;Y=y2;}
+  const k=F3.f/Math.max(40,F3.f+Z);return {x:X*k,y:Y*k,k,z:Z};}
+const FX3D={
+  // rotating planet made of points; grows in, spins, then bursts outward
+  sphere(at,o={}){const p=bpos(at),R=o.r||70,N=o.n||260,cs=o.c||['#7fc8ff','#ffffff'],pts=[];
+    for(let i=0;i<N;i++){const t=Math.acos(1-2*(i+.5)/N),ph=Math.PI*(1+Math.sqrt(5))*i;pts.push([Math.sin(t)*Math.cos(ph),Math.cos(t),Math.sin(t)*Math.sin(ph)]);}
+    bfxAdd(o.ms||1500,(c,k)=>{const s=k<.25?ease(k/.25):1,ex=k>.72?(k-.72)/.28:0,r=R*s*(1+ex*2.6);
+      for(const q of pts){const v=p3(q[0]*r,q[1]*r,q[2]*r,.45,k*6);const front=v.z<0;c.globalAlpha=(1-ex)*(front?1:.3);c.fillStyle=front?cs[1]:cs[0];const sz=Math.max(1,2.8*v.k);c.fillRect(p.x+v.x-sz/2,p.y+v.y-sz/2,sz,sz);}
+      if(o.ring!==false){c.globalAlpha=(1-ex)*.8;c.strokeStyle=cs[0];c.lineWidth=2;c.beginPath();for(let a=0;a<=64;a++){const th=a/64*6.283,v=p3(Math.cos(th)*r*1.7,0,Math.sin(th)*r*1.7,1.1,k*2,.35);a?c.lineTo(p.x+v.x,p.y+v.y):c.moveTo(p.x+v.x,p.y+v.y);}c.stroke();}});},
+  // three tilted orbit rings with satellites
+  rings(at,o={}){const p=bpos(at),R=o.r||110,cs=o.c||['#ffd34e','#7fc8ff','#ff7ad0'],axes=[[1.15,0,.3],[1.15,0,-.9],[.4,0,1.6]];
+    bfxAdd(o.ms||1300,(c,k)=>{const s=k<.3?ease(k/.3):1,fade=k>.7?(1-k)/.3:1,r=R*s;c.lineWidth=2.5;
+      axes.forEach((ax,i)=>{c.globalAlpha=fade*.85;c.strokeStyle=cs[i%cs.length];c.beginPath();for(let a=0;a<=72;a++){const th=a/72*6.283,v=p3(Math.cos(th)*r,0,Math.sin(th)*r,ax[0],k*3+i,ax[2]);a?c.lineTo(p.x+v.x,p.y+v.y):c.moveTo(p.x+v.x,p.y+v.y);}c.stroke();
+        for(let m=0;m<3;m++){const th=k*9+m*2.09+i,v=p3(Math.cos(th)*r,0,Math.sin(th)*r,ax[0],k*3+i,ax[2]);c.globalAlpha=fade;c.fillStyle='#fff';const sz=4*v.k+1;c.beginPath();c.arc(p.x+v.x,p.y+v.y,sz,0,6.283);c.fill();}});});},
+  // hyperspace: stars streak toward the viewer from the centre of the screen
+  warp(o={}){const cx=BFX.W/2,cy=BFX.H*(o.cy||.4),st=Array.from({length:o.n||160},()=>({a:Math.random()*6.283,r:20+Math.random()*400,z:Math.random()*900+100,c:pick(o.c||['#ffffff','#9fd8ff','#ffd34e'])}));
+    bfxAdd(o.ms||1300,(c,k)=>{const fade=k<.15?k/.15:k>.75?(1-k)/.25:1,sp=900*(k<.5?k*2:1);c.lineCap='round';
+      for(const q of st){const z0=Math.max(5,q.z-sp*k),z1=Math.max(5,z0+40+120*k),x=Math.cos(q.a)*q.r,y=Math.sin(q.a)*q.r;
+        const a=F3.f/z0,b=F3.f/z1;c.globalAlpha=fade*Math.min(1,1.4-z0/1000);c.strokeStyle=q.c;c.lineWidth=Math.min(4,1+a*.6);c.beginPath();c.moveTo(cx+x*b*.25,cy+y*b*.25);c.lineTo(cx+x*a*.25,cy+y*a*.25);c.stroke();}});},
+  // spiral galaxy seen at an angle, rotating
+  vortex(at,o={}){const p=bpos(at),R=o.r||150,arms=o.arms||3,N=o.n||420,cs=o.c||['#c080ff','#7fc8ff','#ffffff'],pts=Array.from({length:N},(_,i)=>{const arm=i%arms,t=Math.random();return {t,a:arm/arms*6.283+t*5,j:(Math.random()-.5)*.5,c:cs[Math.floor(Math.random()*cs.length)]};});
+    bfxAdd(o.ms||1700,(c,k)=>{const s=k<.3?ease(k/.3):1,fade=k>.75?(1-k)/.25:1;
+      for(const q of pts){const rr=q.t*R*s,th=q.a+q.j-k*5,v=p3(Math.cos(th)*rr,(Math.random()-.5)*4,Math.sin(th)*rr,1.05,0,.25);c.globalAlpha=fade*(1-q.t*.6);c.fillStyle=q.c;const sz=Math.max(1,(2.4-q.t*1.4)*v.k);c.fillRect(p.x+v.x,p.y+v.y,sz,sz);}
+      const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,40*s);g.addColorStop(0,'rgba(255,255,255,'+(.9*fade)+')');g.addColorStop(1,'rgba(160,100,255,0)');c.globalAlpha=1;c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,40*s,0,6.283);c.fill();});},
+  // wireframe cube that spins in, then shatters into tumbling shards
+  cube(at,o={}){const p=bpos(at),S=o.s||60,col=o.c||'#7fffd4',V=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])V.push([x,y,z]);
+    const E=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]],sh=Array.from({length:40},()=>({v:[(Math.random()-.5)*2,(Math.random()-.5)*2,(Math.random()-.5)*2],r:Math.random()*6}));
+    bfxAdd(o.ms||1400,(c,k)=>{const sp=k*7;if(k<.6){const s=S*ease(Math.min(1,k/.3));c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=3;c.shadowColor=col;c.shadowBlur=12;c.beginPath();
+        for(const [a,b] of E){const A=p3(V[a][0]*s,V[a][1]*s,V[a][2]*s,sp*.7,sp),B=p3(V[b][0]*s,V[b][1]*s,V[b][2]*s,sp*.7,sp);c.moveTo(p.x+A.x,p.y+A.y);c.lineTo(p.x+B.x,p.y+B.y);}c.stroke();c.shadowBlur=0;}
+      else{const kk=(k-.6)/.4;for(const q of sh){const d=S*(1+kk*4),v=p3(q.v[0]*d,q.v[1]*d,q.v[2]*d,sp,sp*.5);c.globalAlpha=1-kk;c.fillStyle=col;const sz=6*v.k*(1-kk*.5);c.save();c.translate(p.x+v.x,p.y+v.y);c.rotate(q.r+kk*8);c.fillRect(-sz/2,-sz/4,sz,sz/2);c.restore();}}});},
+  // meteors flying from deep space toward the camera onto a target
+  meteors(at,o={}){const p=bpos(at),N=o.n||9,ms=Array.from({length:N},(_,i)=>({x:(Math.random()-.5)*240,y:(Math.random()-.5)*80,d:i/N*.5}));
+    bfxAdd(o.ms||1500,(c,k)=>{for(const m of ms){const kk=(k-m.d)/.5;if(kk<=0||kk>1.2)continue;const z=900*(1-Math.min(1,kk)),sc=F3.f/(F3.f+z),x=p.x+m.x*sc,y=p.y+m.y*sc-(1-sc)*120;
+      if(kk<=1){c.globalAlpha=.9;const g=c.createRadialGradient(x,y,0,x,y,16*sc+3);g.addColorStop(0,'#fff');g.addColorStop(.4,o.c||'#ffb040');g.addColorStop(1,'rgba(255,80,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,16*sc+3,0,6.283);c.fill();
+        c.strokeStyle=o.c||'#ffb040';c.lineWidth=6*sc;c.globalAlpha=.5;c.beginPath();c.moveTo(x,y);c.lineTo(x-(x-BFX.W/2)*.2,y-(1-sc)*160);c.stroke();}
+      else{const e=(kk-1)/.2;c.globalAlpha=1-e;c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(x,y,20+e*70,0,6.283);c.stroke();}}});},
+  // tilt the battlefield like a camera swing
+  cam(ms=900,kind=''){const f=$('#field');if(!f)return;f.classList.remove('cam3d','cam3dL','cam3dR');void f.offsetWidth;f.classList.add(kind||'cam3d');clearTimeout(FX3D._t);FX3D._t=setTimeout(()=>f.classList.remove('cam3d','cam3dL','cam3dR'),G.fast?ms*.3:ms);},
+};
+
 // ============== CAMP ==============
 function openCamp(){
   G.inBattle=false;fxClearAll();
@@ -3350,7 +3660,7 @@ $('#trNext').onclick=()=>{overlay('towerRes',false);runTower(G.tower.best+1);};
 $('#trRetry').onclick=()=>{overlay('towerRes',false);if(G.sideId)runSide(G.sideId,true);else runTower(G.tower.best+1);};
 $('#trCamp').onclick=()=>{overlay('towerRes',false);G.campTab=G.sideId?'side':'tower';G.sideId=null;openCamp();};
 $('#btnAgain').onclick=()=>{overlay('ending',false);toTitle();};
-$('#btnPhase2').onclick=async()=>{SFX.sel();overlay('ending',false);const k=G.endKind;setSky(k===4?'linear-gradient(#0a2a4a,#1a5a8a)':k===3?'linear-gradient(#020806,#0a2a1e)':k===2?'linear-gradient(#1a1a3a,#3a3a7a)':'linear-gradient(#2a1206,#6a3a14)');await talk(k===4?P5_INTRO:k===3?P4_INTRO:k===2?P3_INTRO:P2_INTRO);G.campTab=k===1||k===4?'recruit':k===3?'items':'team';openCamp();};
+$('#btnPhase2').onclick=async()=>{SFX.sel();overlay('ending',false);const k=G.endKind;setSky(k===5?'linear-gradient(#000,#1a1050)':k===4?'linear-gradient(#0a2a4a,#1a5a8a)':k===3?'linear-gradient(#020806,#0a2a1e)':k===2?'linear-gradient(#1a1a3a,#3a3a7a)':'linear-gradient(#2a1206,#6a3a14)');await talk(k===5?P6_INTRO:k===4?P5_INTRO:k===3?P4_INTRO:k===2?P3_INTRO:P2_INTRO);G.campTab=k===1||k===4||k===5?'recruit':k===3?'items':'team';openCamp();};
 $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'🔊';};
 function toTitle(){
   G.inBattle=false;fxClearAll&&G.heroes&&fxClearAll();setSky('linear-gradient(#0b0718,#1a1035)');show('title');
