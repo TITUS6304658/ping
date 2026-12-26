@@ -300,7 +300,7 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
     <li>ทีมมีได้สูงสุด <b>4 คน</b> ในแต่ละรอบ <b>ทุกคนได้ลงมือคนละครั้ง</b> แล้วศัตรูจึงตีกลับ</li>
     <li>ป้ายเหนือหัวศัตรูบอก<b>สิ่งที่มันจะทำในรอบนี้</b> เช่น ⚔️ 6 คือตีคนเดียว 6 ดาเมจ, 💥 คือตีทั้งทีม, ⚡ คือกำลังชาร์จท่าใหญ่</li>
     <li>🏮 <b>แสงตะเกียง</b> เป็นพลังที่ทั้งทีมใช้ร่วมกัน ตีธรรมดาหรือตั้งรับจะได้ +1 ส่วนสกิลพิเศษต้องใช้แสง</li>
-    <li><b>คอมโบ</b>: ถ้าตีเป้าเดียวกันต่อเนื่องในรอบเดียว ดาเมจจะเพิ่มขึ้น 25% ทุกฮิต</li>
+    <li><b>คอมโบ</b>: ถ้าตีเป้าเดียวกันต่อเนื่องในรอบเดียว ดาเมจจะเพิ่มขึ้น 25% ทุกฮิต (สูงสุด +125% ที่ฮิตที่ 6) · 🩸 เลือดไหลซ้อนได้สูงสุด 24 และ ☠️ พิษสูงสุด 40 ต่อศัตรู 1 ตัว</li>
     <li>เมื่อศัตรูชาร์จ ⚡ ให้<b>ตั้งรับ</b> หรือทำให้มัน<b>มึน 💫</b> ท่าใหญ่จะล่มทันที</li>
    </ul>
   </div>
@@ -752,7 +752,7 @@ async function aoeE(h,mult,o={}){
 const ST_LABEL={rift:'🌀 รอยแยก',bleed:'🩸 เลือดไหล',spirit:'⭐ ภูตดาว',absorb:'🌀 ดูดกลืน',atkUp:'⚔️↑ พลังโจมตี',defUp:'🛡️↑ ป้องกัน',weak:'🥀 อ่อนแรง',vuln:'💔 เปราะ',poison:'☠️ พิษ',burn:'🔥 ติดไฟ',regen:'🌿 ฟื้นฟู',blind:'🌫️ ตาพร่า',stealth:'👻 ล่องหน',taunt:'🎯 ยั่วยุ',counter:'🔁 สวนกลับ'};
 function addSt(u,k,v,r,quiet){
   if(!u||u.hp<=0)return;const c=u.st[k];
-  u.st[k]=(k==='poison'||k==='bleed'||k==='rift')?{v:(c?c.v:0)+v,r:Math.max(r,c?c.r:0)}:{v:Math.max(v,c?c.v:0),r:Math.max(r,c?c.r:0)};
+  u.st[k]=(k==='poison'||k==='bleed'||k==='rift')?{v:Math.min(k==='bleed'?24:k==='poison'?40:999,(c?c.v:0)+v),r:Math.max(r,c?c.r:0)}:{v:Math.max(v,c?c.v:0),r:Math.max(r,c?c.r:0)};
   if(!quiet)floatTxt(u,ST_LABEL[k],'info');updateUnit(u);
 }
 function addBarrier(h,n){if(h.hp<=0)return;h.barrier=(h.barrier||0)+Math.round(n);floatTxt(h,`🔰+${Math.round(n)}`,'info');updateUnit(h);}
@@ -976,7 +976,7 @@ HEROES.blaze={name:'เบลซ',role:'burst',spr:'blaze',pal:{d:'#2a2a3a',f:'#
   blurb:'นักสู้พลังไฟผู้ใจร้อน ชอบชาร์จจนตัวลุกเป็นไฟแล้วปล่อยทีเดียว',
   quote:'รอแป๊บ... กำลังชาร์จ... ชาร์จ... เต็มแล้ว! ถอยไป!!',
   skills:[
-   {id:'bz1',n:'ชาร์จพลัง',c:0,t:'none',price:0,d:(h,l)=>`สแต็ก +${L3(l,[2,2,3])} · +1 แสง`,run:async(h,t,l)=>{SFX.charge();playFx('spellCharge',h,{palette:FXPAL.fire,life:.9});addStk(h,L3(l,[2,2,3]));gain(1);await sleep(350);}},
+   {id:'bz1',n:'ชาร์จพลัง',c:0,t:'none',price:0,d:(h,l)=>`สแต็ก +${L3(l,[2,2,3])} · ประกายไฟโดนศัตรูตัวหน้า ${L3(l,[45,55,65])}% · +1 แสง`,run:async(h,t,l)=>{SFX.charge();playFx('spellCharge',h,{palette:FXPAL.fire,life:.9});addStk(h,L3(l,[2,2,3]));gain(1);const e=liveE()[0];if(e){playFx('fireball',e);await dmgEnemy(e,atkOf(h)*L3(l,[.45,.55,.65]),{src:h,noCombo:1});}await sleep(200);}},
    {id:'bz2',n:'หมัดเพลิงสะสม',c:1,t:'enemy',price:60,d:(h,l)=>`ตี ${L3(l,[90,100,110])}% + สแต็ก +1`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.9,1,1.1]),{sfx:'fire',fx:'blunt',fxo:{palette:FXPAL.fire,dy:-10}});addStk(h,1);}},
    {id:'bz3',n:'ปลดปล่อย',c:2,t:'enemy',price:0,d:(h,l)=>`ใช้สแต็กทั้งหมด ตี ${L3(l,[100,110,120])}% + ${L3(l,[70,80,90])}% ต่อสแต็ก`,run:async(h,t,l)=>{const n=h.stk||0;h.stk=0;updateUnit(h);say(`เบลซปลดปล่อยพลัง ${n} สแต็ก!`);playFx('manaBurst',t,{palette:FXPAL.fire});await hitE(h,t,L3(l,[1,1.1,1.2])+L3(l,[.7,.8,.9])*n,{sfx:'fire',fx:'blunt',fxo:{palette:FXPAL.fire}});if(n>=4)shake();}},
    {id:'bz4',n:'สมาธิเต็มขั้น',c:2,t:'none',price:90,d:(h,l)=>`สแต็ก +${L3(l,[3,4,6])}`,run:async(h,t,l)=>{SFX.charge();playFx('rage',h,{life:1});addStk(h,L3(l,[3,4,6]));await sleep(400);}},
@@ -1020,13 +1020,13 @@ HEROES.lin={name:'หลิน',role:'kungfu',spr:'lin',pal:{d:'#1a1a1a',r:'#d83
   blurb:'ศิษย์คนสุดท้ายของสำนักกังฟูยอดเขาเมฆา หมัดเร็วกว่าสายฟ้า (คริติคอลพื้นฐาน 15%)',
   quote:'อาจารย์สอนว่า หมัดที่แรงที่สุดคือหมัดที่ใช้ปกป้องคนอื่น... ข้าจะพิสูจน์ให้ดู!',
   skills:[
-   {id:'li1',n:'หมัดพันครั้ง',c:0,t:'enemy',price:0,d:(h,l)=>`ต่อยรัว 3 ครั้ง ครั้งละ ${L3(l,[40,48,56])}% (สร้างคอมโบเอง) · +1 แสง`,run:async(h,t,l)=>{for(let i=0;i<3&&t.hp>0;i++)await hitE(h,t,L3(l,[.4,.48,.56]),{fx:i===2?'uppercut':'hitSpark',fxo:{dx:-20}});gain(1);}},
+   {id:'li1',n:'หมัดพันครั้ง',c:0,t:'enemy',price:0,d:(h,l)=>`ต่อยรัว 3 ครั้ง ครั้งละ ${L3(l,[30,36,42])}% (สร้างคอมโบเอง) · +1 แสง`,run:async(h,t,l)=>{for(let i=0;i<3&&t.hp>0;i++)await hitE(h,t,L3(l,[.3,.36,.42]),{fx:i===2?'uppercut':'hitSpark',fxo:{dx:-20}});gain(1);}},
    {id:'li2',n:'ฝ่ามือพายุ',c:2,t:'enemy',price:0,d:(h,l)=>`ฝ่ามือ ${L3(l,[170,200,240])}% + มึน (ขัดท่าใหญ่ได้)`,run:async(h,t,l)=>{playFx('manaBurst',t,{palette:FXPAL.gold});await hitE(h,t,L3(l,[1.7,2,2.4]),{sfx:'zap',fx:'blunt',fxo:{dx:-20}});stunE(t);}},
    {id:'li3',n:'ท่าเสือซุ่ม',c:1,t:'none',price:70,d:(h,l)=>`หายตัว 1 รอบ + สวนกลับ ${L3(l,[80,100,120])}% · ตีครั้งต่อไปคริแน่นอน`,run:async(h,t,l)=>{SFX.dark();playFx('blinkOut',h);addSt(h,'stealth',1,1,true);addSt(h,'counter',L3(l,[.8,1,1.2]),1);h.critNext=true;await sleep(350);}},
-   {id:'li4',n:'เตะมังกรหมุน',c:3,t:'none',price:100,d:(h,l)=>`เตะหมุนตีทุกตัว 2 รอบ รอบละ ${L3(l,[70,85,100])}%`,run:async(h,t,l)=>{for(let i=0;i<2&&liveE().length;i++){playFx('spinSlash',h,{palette:FXPAL.fire});await aoeE(h,L3(l,[.7,.85,1]),{fx:'hitSpark'});}}},
-   {id:'li5',n:'หมัดมังกรทะยานฟ้า',c:5,t:'enemy',price:150,d:(h,l)=>`ต่อย 6 ครั้ง ครั้งละ ${L3(l,[55,65,75])}% แล้วอัปเปอร์คัต ${L3(l,[250,300,360])}% · ถ้าเก็บได้ +3 แสง`,run:async(h,t,l)=>{
-     playFx('pillar',t,{palette:FXPAL.gold,life:2});for(let i=0;i<6&&t.hp>0;i++){await hitE(h,t,L3(l,[.55,.65,.75]),{fx:i%2?'hitSpark':'blunt',fxo:{dx:-16,dy:-(i*6)}});}
-     if(t.hp>0){flash('#ffd34e');playFx('lightningStrike',t,{palette:FXPAL.gold});await hitE(h,t,L3(l,[2.5,3,3.6]),{sfx:'crit',fx:'uppercut',fxo:{dx:-20}});shake();}
+   {id:'li4',n:'เตะมังกรหมุน',c:3,t:'none',price:100,d:(h,l)=>`เตะหมุนตีทุกตัว 2 รอบ รอบละ ${L3(l,[58,70,82])}%`,run:async(h,t,l)=>{for(let i=0;i<2&&liveE().length;i++){playFx('spinSlash',h,{palette:FXPAL.fire});await aoeE(h,L3(l,[.58,.7,.82]),{fx:'hitSpark'});}}},
+   {id:'li5',n:'หมัดมังกรทะยานฟ้า',c:5,t:'enemy',price:150,d:(h,l)=>`ต่อย 6 ครั้ง ครั้งละ ${L3(l,[42,50,58])}% แล้วอัปเปอร์คัต ${L3(l,[190,230,270])}% · ถ้าเก็บได้ +3 แสง`,run:async(h,t,l)=>{
+     playFx('pillar',t,{palette:FXPAL.gold,life:2});for(let i=0;i<6&&t.hp>0;i++){await hitE(h,t,L3(l,[.42,.5,.58]),{fx:i%2?'hitSpark':'blunt',fxo:{dx:-16,dy:-(i*6)}});}
+     if(t.hp>0){flash('#ffd34e');playFx('lightningStrike',t,{palette:FXPAL.gold});await hitE(h,t,L3(l,[1.9,2.3,2.7]),{sfx:'crit',fx:'uppercut',fxo:{dx:-20}});shake();}
      if(t.hp<=0){gain(3);floatTxt(h,'🐉 🏮+3','info');}}},
   ]};
 HEROES.garrow={name:'การ์โรว์',role:'vamptank',spr:'garrow',pal:{d:'#2a1424',R:'#b0203a',v:'#e8dcef',a:'#6a6a80',w:'#ffffff'},hp:98,atk:6,price:0,p3:true,
@@ -1269,10 +1269,10 @@ HEROES.lupa={name:'ลูปา',role:'fightass',spr:'lupa',pal:{g:'#6a5a4a',r:'
    {id:'lu1',n:'ข่วน',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[105,120,135])}% · +1 แสง · ร่างหมาป่า: ข่วน 2 ครั้ง + เลือดไหล 4`,run:async(h,t,l)=>{const n=h.wolf?2:1;for(let i=0;i<n&&t.hp>0;i++)await hitE(h,t,L3(l,[1.05,1.2,1.35])*(h.wolf?.7:1),{fx:'claw',fxo:{dx:-20}});if(h.wolf)addSt(t,'bleed',4,3);gain(1);}},
    {id:'lu2',n:'หอนใต้จันทร์',c:2,t:'none',price:0,d:(h,l)=>`แปลงร่างเป็นหมาป่า 3 รอบ + ฮีลตัวเอง ${L3(l,[15,20,25])}% + ยั่วยุ 1 รอบ`,run:async(h,t,l)=>{SFX.dark();playFx('rage',h,{life:1.2});wolfSet(h,true);await healHero(h,h.maxHp*L3(l,[.15,.2,.25]),true);addSt(h,'taunt',1,1,true);say('ลูปา: อาวววววว!');await sleep(400);}},
    {id:'lu3',n:'ขย้ำคอ',c:3,t:'enemy',price:90,d:(h,l)=>`ตี ${L3(l,[200,230,260])}% · ร่างหมาป่า: เลือดไหล ${L3(l,[8,10,12])} 3 รอบ + ดูดเลือดเพิ่ม 50%`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[2,2.3,2.6]),{sfx:'dark',fx:'claw',fxo:{dx:-20,palette:FXPAL.blood},steal:h.wolf?.5:0});if(h.wolf)addSt(t,'bleed',L3(l,[8,10,12]),3);}},
-   {id:'lu4',n:'ล่าเป็นฝูง',c:3,t:'none',price:90,d:(h,l)=>`ตีทุกตัว ${L3(l,[90,105,120])}% · ร่างหมาป่า: แรงขึ้น x1.4 + เลือดไหล 5 ทุกตัว`,run:async(h,t,l)=>{await aoeE(h,L3(l,[.9,1.05,1.2])*(h.wolf?1.4:1),{fx:'claw',fxo:{dx:-20},each:e=>{if(h.wolf)addSt(e,'bleed',5,3,true);}});}},
-   {id:'lu5',n:'ราชันหมาป่าคลั่ง',c:5,t:'none',price:150,d:(h,l)=>`แปลงร่าง (ถ้ายังไม่แปลง) + ฟื้น 30% · ตะปบสุ่ม 5 ครั้ง ครั้งละ ${L3(l,[90,105,120])}% + เลือดไหล 6`,run:async(h,t,l)=>{
+   {id:'lu4',n:'ล่าเป็นฝูง',c:3,t:'none',price:90,d:(h,l)=>`ตีทุกตัว ${L3(l,[90,105,120])}% · ร่างหมาป่า: แรงขึ้น x1.25 + เลือดไหล 4 ทุกตัว`,run:async(h,t,l)=>{await aoeE(h,L3(l,[.9,1.05,1.2])*(h.wolf?1.25:1),{fx:'claw',fxo:{dx:-20},each:e=>{if(h.wolf)addSt(e,'bleed',4,3,true);}});}},
+   {id:'lu5',n:'ราชันหมาป่าคลั่ง',c:5,t:'none',price:150,d:(h,l)=>`แปลงร่าง (ถ้ายังไม่แปลง) + ฟื้น 30% · ตะปบสุ่ม 5 ครั้ง ครั้งละ ${L3(l,[72,84,96])}% + เลือดไหล 5`,run:async(h,t,l)=>{
      if(!h.wolf)wolfSet(h,true);else h.wolf=3;flash('#8a3a2a');say('ลูปา: ...ไม่มีใครหนีพ้นแล้ว');playFx('rage',h,{life:2});await healHero(h,h.maxHp*.3,true);
-     for(let i=0;i<5&&liveE().length;i++){const e=pick(liveE());await hitE(h,e,L3(l,[.9,1.05,1.2]),{fx:'claw',fxo:{dx:-20,palette:FXPAL.blood},noCombo:1});addSt(e,'bleed',6,3,true);updateUnit(e);}}},
+     for(let i=0;i<5&&liveE().length;i++){const e=pick(liveE());await hitE(h,e,L3(l,[.72,.84,.96]),{fx:'claw',fxo:{dx:-20,palette:FXPAL.blood},noCombo:1});addSt(e,'bleed',5,3,true);updateUnit(e);}}},
   ]};
 // ---------- blood duelist (fighter): stacks bleed on enemies, then detonates it ----------
 HEROES.scarlet={name:'สการ์เล็ต',role:'fighter',spr:'scarlet',pal:{R:'#a01a2a',w:'#f0e0e0',c:'#d8d8e8',y:'#ffd34e'},hp:56,atk:10,price:230,stkIco:'🩸',
@@ -1469,10 +1469,10 @@ function renderCodex(){
 
 // ============== PART 4 HEROES ==============
 // ---- Themis: heals and turns every heal into judgement ----
-async function judgeHeal(h,t,n,fac=.5){const got=await healHero(t,n);const e=liveE().sort((a,b)=>b.hp-a.hp)[0];
+async function judgeHeal(h,t,n,fac=.35){const got=await healHero(t,n);const e=liveE().sort((a,b)=>b.hp-a.hp)[0];
   if(e&&got>0){playFx('smite',e,{palette:FXPAL.gold});await dmgEnemy(e,got*fac+atkOf(h)*.3,{src:h,noCombo:1});}return got;}
 HEROES.themis={name:'ธีมิส',role:'healdebuff',spr:'themis',pal:{w:'#f0ecff',h:'#ffd34e',y:'#ffd34e',s:'#f4c9a0'},hp:60,atk:7,price:0,p4:true,
-  passive:{name:'⚖️ ตาชั่งยุติธรรม',d:'ทุกครั้งที่ธีมิสฮีล ศัตรูที่ HP มากที่สุดจะโดนพิพากษา 50% ของยอดฮีล'},
+  passive:{name:'⚖️ ตาชั่งยุติธรรม',d:'ทุกครั้งที่ธีมิสฮีล ศัตรูที่ HP มากที่สุดจะโดนพิพากษา 35% ของยอดฮีล'},
   blurb:'อดีตผู้ช่วยของผู้พิพากษาใต้พิภพ ผู้ปิดตาเพื่อตัดสินอย่างยุติธรรม',
   quote:'ตาชั่งไม่เคยเอียง... มีแต่คนที่โกงมันเท่านั้น',
   skills:[
@@ -1869,6 +1869,10 @@ Object.assign(LORE,{
 });
 Object.assign(TAGS,{peach:'เวชภัณฑ์สะสม · เฝือก · ชุบทั้งทีม',boruk:'แรงเหวี่ยงสะสม · ยั่วยุ · สวนกลับ',torque:'พัมพ์สะสม · ลดดาเมจ · ต่อยรัว',abel:'คำอธิษฐานอัตโนมัติ · ล้างดีบัฟ · ชุบชีวิต',navin:'ทำให้เปียก · สะสมกระแส · สึนามิ',kailai:'คลื่นสูงขึ้นทุกรอบ · ล่องหน · ตีหมู่',alpha9:'3 โหมด · แบตเตอรี่ · ตี/เกราะ/ฮีล',hana:'วินิจฉัย · ผ่าตัดเต็มหลอด · ชุบทั้งทีม',mika:'ฟื้นฟูต่อเนื่อง · ฮีลล้นเป็นเกราะ · ชุบชีวิต',morus:'พิษลาม · ถ่ายเลือด · ระเบิดพิษ',rio:'บอลเด้ง · เทิร์นพิเศษ · ส่งไม้',marina:'ล่อลวงศัตรู · ฮีลเพลง · เปียก',rosa:'คริสะสมสมบัติ · ปล้นเหรียญ · ปืนใหญ่'});
 const P5_HEROES=['peach','kailai','rosa'];
+
+// ---- balance pass: per-hero power factor (multiplies ATK, so the ATK shown and skill % stay truthful) ----
+const PW={lin:.72,lupa:.72,drago:0.85,navin:0.71,goki:0.71,ignis:0.7,aether:0.93,marina:0.7,iris:0.7,raiden:0.7,themis:0.7,charos:0.7,violet:1.6,blaze:1.6,yuki:1.6,kaira:1.6,raoul:1.6,ren:1.6,barak:1.49,jack:1.6,scarlet:1.4,marvo:1.6,rio:1.45,kailai:1.25,rosa:1.25,mint:1.15,muay:0.97,stella:1.39,chef:1.6,peach:1.6,phrai:1.39,hunter:1.6,vamp:0.86,mortis:1.16};
+for(const k in PW)HEROES[k].pw=PW[k];
 
 const P3_HEROES=['lin','garrow','sera'],GACHA_HEROES=['ignis','mortis','astra','goki'];
 
@@ -2483,10 +2487,11 @@ function gain(n){G.light=Math.max(0,Math.min(G.maxLight,G.light+n));renderTop();
 function spawn(keys){fxClearAll();$('#enemies').innerHTML='';G.enemies=[];keys.forEach(k=>addEnemy(k));}
 function addEnemy(k){
   const tw=G.mode==='tower',d=EN[k],s=tw?G.towerS:G.mode==='side'?G.sideS:G.stage,df=curDiff(),boss=!!d.big||d.boss2,ps=1+(G.heroes.length-3)*.18;
-  const p2=s>P1_LAST,p3=s>P2_LAST,sc=Math.min(s,24),hp=Math.round((boss?d.hp*(tw?G.towerB:1):d.hp*(1+.15*sc)*(p2?1.12:1)*(p3?1.1:1)*(s>P3_LAST?1.1:1)*(s>P4_LAST?1.08:1)*(tw?G.towerM:1))*ps*df.hp),
+  const p2=s>P1_LAST,p3=s>P2_LAST,sc=Math.min(s,24);let hp=Math.round((boss?d.hp*(tw?G.towerB:1):d.hp*(1+.15*sc)*(p2?1.12:1)*(p3?1.1:1)*(s>P3_LAST?1.1:1)*(s>P4_LAST?1.08:1)*(tw?G.towerM:1))*ps*df.hp),
     atk=Math.round(df.atk*(boss?Math.round(d.atk*(tw?Math.max(.7,Math.min(1.4,G.towerB+.2)):1)):Math.round((d.atk+Math.floor(sc*.7)+(p2?1:0)+(p3?1:0)+(s>P3_LAST?1:0)+(s>P4_LAST?1:0))*(tw?G.towerM:1))));
+  const sb=(!tw&&G.mode!=='side'&&STAGES[s]&&STAGES[s].bal)||[1,1];hp=Math.max(1,Math.round(hp*sb[0]));atk=Math.max(1,Math.round(atk*sb[1]));
   const dup=G.enemies.filter(e=>e.key===k).length;
-  const e={key:k,name:d.name+(dup?' '+String.fromCharCode(65+dup):''),spr:d.spr,pal:d.pal,big:d.big,boss:d.boss,nova:d.nova&&Math.round(d.nova*df.atk),novaName:d.novaName,gold:d.gold,
+  const e={key:k,name:d.name+(dup?' '+String.fromCharCode(65+dup):''),spr:d.spr,pal:d.pal,big:d.big,boss:d.boss,nova:d.nova&&Math.round(d.nova*df.atk*sb[1]),novaName:d.novaName,gold:d.gold,
     hp,maxHp:hp,atk,block:0,st:{},stun:false,charged:false,turn:boss?0:Math.floor(Math.random()*2),intent:null};
   G.enemies.push(e);$('#enemies').appendChild(makeUnitEl(e));return e;
 }
@@ -2559,7 +2564,7 @@ function checkEnd(){
 async function dmgEnemy(e,base,o={}){
   if(!e||e.hp<=0)return 0;
   let mult=1,cn=0;const src=o.src;
-  if(!o.noCombo&&!o.dot){if(G.combo.t===e)G.combo.n++;else G.combo={t:e,n:0};cn=G.combo.n;mult+=cn*(.25+G.up.combo);}
+  if(!o.noCombo&&!o.dot){if(G.combo.t===e)G.combo.n++;else G.combo={t:e,n:0};cn=Math.min(5,G.combo.n);mult+=cn*(.25+G.up.combo);}
   if(e.st.vuln&&!o.dot)mult*=1+e.st.vuln.v;
   if(e.st.wet&&!o.dot)mult*=1.2;
   let crit=false;
@@ -3148,7 +3153,7 @@ function loadoutWave(){
   if(fs){BFX.rain({c:['#ffd34e','#fff'],n:18,ms:900,kind:'meteor'});for(const e of liveE())dmgEnemy(e,e.maxHp*fs*(e.big?.5:1),{noCombo:1,dot:'card'});}
 }
 
-function heroMul(h){return (1+itemU(h,'atkPct')+TBv('atkPct'))*(h.id==='phrai'?1+.08*(h.stk||0):1)*(G.sideFeat&&G.sideFeat.includes(h.id)?1.2:1)*(HEROES[h.id].atkMul?HEROES[h.id].atkMul(h):1);}
+function heroMul(h){return (1+itemU(h,'atkPct')+TBv('atkPct'))*(h.id==='phrai'?1+.08*(h.stk||0):1)*(G.sideFeat&&G.sideFeat.includes(h.id)?1.2:1)*(HEROES[h.id].atkMul?HEROES[h.id].atkMul(h):1)*(HEROES[h.id].pw||1);}
 bfxResize();addEventListener('resize',bfxResize);
 // full-screen tidal wave sweeping across the enemy side
 BFX.wave=function(o={}){const cs=o.c||['#0a3a6a','#1a7ad0','#4ac0ff','#e8fbff'],H=BFX.H,W=BFX.W,top=H*(o.top||.08),bot=H*(o.bot||.55),hh=bot-top,sp=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:1+Math.random()*3,v:.5+Math.random()}));
@@ -3172,6 +3177,9 @@ SIDES.push(
   post:[['rosa','ในหีบไม่มีทองสักเหรียญ... มีแต่จดหมายจากพ่อ'],['rosa','"สมบัติที่แท้จริงคือลูกเรือที่ยอมตายแทนเจ้า" ...ตาแก่นี่'],['kailai','แต่ทองข้างนอกกองเท่าภูเขาเลยนะ!'],['boruk','ข้าแบกเอง']]},
 );
 
+// ---- balance pass: per-chapter HP/ATK multipliers that smooth out difficulty spikes (story mode only) ----
+const STAGE_BAL=[[1,1],[0.95,1.01],[1.01,0.91],[0.92,1.07],[1.1,0.84],[0.7,0.7],[1.1,1.0],[1.1,1.07],[0.87,1.1],[0.73,0.79],[0.76,0.88],[1.1,0.95],[0.84,0.94],[1.1,0.71],[1.03,0.91],[0.99,1.1],[0.98,1.0],[1.1,1.06],[0.74,1],[0.97,0.97],[0.98,0.92],[1,0.93],[1.1,1.0],[1.08,1.03],[0.94,1.1],[1.04,0.8],[0.88,0.97],[0.99,0.7],[1.1,1.0],[1.02,0.97],[0.98,1.03],[0.98,1],[1.01,1.01],[1.06,1],[1.06,1.0]];
+STAGES.forEach((x,i)=>{x.bal=STAGE_BAL[i]||[1,1];});
 // ============== CAMP ==============
 function openCamp(){
   G.inBattle=false;fxClearAll();
