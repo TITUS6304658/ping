@@ -822,7 +822,7 @@ const HEROES={
   skills:[
    {id:'l1',n:'โน้ตแหลม',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,120,140])}% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.2,1.4]),{sfx:'song',proj:'fireball',projPal:FXPAL.gold,fx:'hitSpark'});gain(1);}},
    {id:'l2',n:'เพลงกล้าหาญ',c:2,t:'none',price:0,d:(h,l)=>`ทั้งทีม ATK +${L3(l,[25,35,45])}% นาน 2 รอบ`,run:async(h,t,l)=>{SFX.song();say('ลีร่าร้องเพลงกล้าหาญ!');liveH().forEach(x=>addSt(x,'atkUp',L3(l,[.25,.35,.45]),2,true));liveH().forEach(x=>floatTxt(x,'⚔️↑','info'));await sleep(500);}},
-   {id:'l3',n:'เพลงจุดไฟ',c:0,t:'none',price:70,d:(h,l)=>`เติมแสงตะเกียง +${L3(l,[2,3,4])}`,run:async(h,t,l)=>{SFX.song();playFx('collect',h,{palette:FXPAL.gold});gain(L3(l,[2,3,4]));floatTxt(h,`🏮+${L3(l,[2,3,4])}`,'info');await sleep(400);}},
+   {id:'l3',n:'เพลงจุดไฟ',c:0,t:'none',price:70,d:(h,l)=>`เติมแสงตะเกียง +${L3(l,[2,2,3])}`,run:async(h,t,l)=>{SFX.song();playFx('collect',h,{palette:FXPAL.gold});gain(L3(l,[2,2,3]));floatTxt(h,`🏮+${L3(l,[2,2,3])}`,'info');await sleep(400);}},
    {id:'l4',n:'เพลงคุ้มภัย',c:2,t:'none',price:80,d:(h,l)=>`ทั้งทีมรับดาเมจ -${L3(l,[25,30,35])}% นาน 2 รอบ`,run:async(h,t,l)=>{SFX.song();liveH().forEach(x=>{addSt(x,'defUp',L3(l,[.25,.3,.35]),2,true);floatTxt(x,'🛡️↑','info');});await sleep(500);}},
    {id:'l5',n:'บทเพลงสุดท้าย',c:5,t:'none',price:130,d:(h,l)=>`ทั้งทีม ATK +40% และป้องกัน +30% 2 รอบ · ฮีล ${L3(l,[10,15,20])} · ล้างดีบัฟ`,run:async(h,t,l)=>{SFX.song();say('บทเพลงสุดท้ายดังก้องไปทั่วสนาม!');playFx('healAoe',G.heroes[Math.min(1,G.heroes.length-1)]);for(const x of liveH()){cleanse(x);addSt(x,'atkUp',.4,2,true);addSt(x,'defUp',.3,2,true);healHero(x,L3(l,[10,15,20]),true);}await sleep(600);}},
  ]},
@@ -1138,13 +1138,13 @@ HEROES.astra={name:'แอสตร้า',role:'starqueen',spr:'astra',pal:{h:'
   blurb:'✦ ฮีโร่พิเศษจากตู้กาชา · ราชินีแห่งดวงดาว ผู้ปกครองท้องฟ้าก่อนจันทร์ดำจะมา',
   quote:'ราชินีไม่ได้มีไว้นั่งบนบัลลังก์ แต่มีไว้ส่องทางให้ทุกคนเดินตาม',
   skills:[
-   {id:'as1',n:'คทาดวงดาว',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,110,120])}% · +2 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.1,1.2]),{sfx:'holy',fx:'starFall',fxo:{palette:FXPAL.star}});gain(2);}},
-   {id:'as2',n:'พรแห่งกลุ่มดาว',c:2,t:'none',price:0,d:(h,l)=>`ทั้งทีม ATK +${L3(l,[30,40,50])}% 2 รอบ`,run:async(h,t,l)=>{SFX.song();liveH().forEach(x=>{playFx('halo',x,{palette:FXPAL.star});addSt(x,'atkUp',L3(l,[.3,.4,.5]),2,true);floatTxt(x,'⚔️↑','info');});await sleep(400);}},
+   {id:'as1',n:'คทาดวงดาว',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,110,120])}% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.1,1.2]),{sfx:'holy',fx:'starFall',fxo:{palette:FXPAL.star}});gain(1);}},
+   {id:'as2',n:'พรแห่งกลุ่มดาว',c:2,t:'none',price:0,d:(h,l)=>`ทั้งทีม ATK +${L3(l,[25,35,45])}% 2 รอบ`,run:async(h,t,l)=>{SFX.song();liveH().forEach(x=>{playFx('halo',x,{palette:FXPAL.star});addSt(x,'atkUp',L3(l,[.25,.35,.45]),2,true);floatTxt(x,'⚔️↑','info');});await sleep(400);}},
    {id:'as3',n:'ม่านจักรวาล',c:3,t:'none',price:90,d:(h,l)=>`เกราะทั้งทีม ${L3(l,[18,24,30])}`,run:async(h,t,l)=>{SFX.shield();liveH().forEach(x=>{playFx('divineShield',x,{palette:FXPAL.star});addBarrier(x,L3(l,[18,24,30]));});await sleep(400);}},
    {id:'as4',n:'ดาวเหนือนำทาง',c:2,t:'ally',price:90,once:1,d:(h,l)=>`เพื่อนได้เทิร์นพิเศษทันที + ATK +${L3(l,[20,30,40])}% (คลื่นละครั้ง)`,run:async(h,t,l)=>{SFX.zap();playFx('collect',t,{palette:FXPAL.star});addSt(t,'atkUp',L3(l,[.2,.3,.4]),1,true);if(t!==h)G.extra=t;await sleep(300);}},
-   {id:'as5',n:'จักรวาลบรรจบ',c:5,t:'none',price:160,d:(h,l)=>`แสงเต็มหลอด · ทั้งทีมฟื้น ${L3(l,[25,30,40])}% · ATK +50% 2 รอบ · ตีครั้งต่อไปของทุกคนคริแน่นอน`,run:async(h,t,l)=>{
-     flash('#fff07a');say('แอสตร้า: ดวงดาวทั้งหลาย จงเรียงตัวเพื่อพวกเรา!');for(const x of liveH()){playFx('starFall',x,{palette:FXPAL.star});healHero(x,x.maxHp*L3(l,[.25,.3,.4]),true);addSt(x,'atkUp',.5,2,true);x.critNext=true;}
-     await sleep(500);G.light=G.maxLight;renderTop();floatTxt(h,'🏮 แสงเต็ม!','info');}},
+   {id:'as5',n:'จักรวาลบรรจบ',c:5,t:'none',price:160,d:(h,l)=>`แสง +4 · ทั้งทีมฟื้น ${L3(l,[20,25,30])}% · ATK +40% 2 รอบ · ตีครั้งต่อไปของทุกคนคริแน่นอน`,run:async(h,t,l)=>{
+     flash('#fff07a');say('แอสตร้า: ดวงดาวทั้งหลาย จงเรียงตัวเพื่อพวกเรา!');for(const x of liveH()){playFx('starFall',x,{palette:FXPAL.star});healHero(x,x.maxHp*L3(l,[.2,.25,.3]),true);addSt(x,'atkUp',.4,2,true);x.critNext=true;}
+     await sleep(500);gain(4);floatTxt(h,'🏮+4','info');}},
   ]};
 HEROES.goki={name:'โกกิ',role:'oni',spr:'goki',pal:{R:'#c02020',d:'#3a2a2a',g:'#7a5a3a',w:'#f0f0e0'},hp:84,atk:11,price:0,gacha:true,
   passive:{berserk:.5,name:'👹 โทสะอสูร',d:'เมื่อ HP ต่ำกว่าครึ่ง ATK +50%'},
