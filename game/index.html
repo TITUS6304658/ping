@@ -284,9 +284,7 @@ img.spr.m3i{image-rendering:auto}
 #title{gap:12px;padding:18px 18px 26px}
 #title h1{font-size:clamp(30px,calc(8*var(--vw)),60px);letter-spacing:.01em;background:linear-gradient(180deg,#fffbe8,#ffd76a 55%,#e8862a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #3a1408) drop-shadow(0 0 22px #ff9a3a55)}
 #title h2{font-size:14px;color:var(--muted)}
-#titleShow{display:flex;justify-content:center;align-items:flex-end;height:min(calc(38*var(--vh)),330px);width:100%;position:relative}
-#titleShow canvas{height:100%;aspect-ratio:1;margin:0 -7%;filter:drop-shadow(0 14px 12px #0009)}
-#titleShow canvas.c{height:114%;z-index:2}
+#titleParty{gap:4px 6px;max-width:660px}#titleParty img{width:56px!important;height:56px!important}html.mob #titleParty{max-width:350px;gap:3px 5px}html.mob #titleParty img{width:min(calc(13*var(--vw)),calc(6.6*var(--vh)),52px)!important;height:min(calc(13*var(--vw)),calc(6.6*var(--vh)),52px)!important}
 #title .menuCol{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:430px}
 #title .menuCol .wide{grid-column:1/-1;font-size:19px;min-height:54px}
 /* camp */
@@ -391,7 +389,7 @@ html:not(.mob) #menu .acts{grid-template-columns:repeat(4,1fr)}html:not(.mob) .a
  <!-- TITLE -->
  <div id="title" class="screen show">
   <h1>ผู้พิทักษ์ตะเกียง<br><span style="font-size:.52em">ราตรีไม่สิ้นสุด</span></h1>
-  <div id="titleShow"></div>
+  <div class="party" id="titleParty"></div>
   <h2>RPG เทิร์นเบส 7 ภาค 47 บท · ฮีโร่ 80 คน 400 สกิล</h2>
   <div class="menuCol">
    <button class="btn gold wide" id="btnContinue" style="display:none"></button>
@@ -4240,7 +4238,7 @@ function toTitle(){
 
 // title art
 makeStars();
-{const box=$('#titleShow');if(window.M3&&M3.ok()){[['deming',.35,''],['rattikan2',.2,'c'],['dracula',-.35,'']].forEach(([k,y,c])=>{const cv=document.createElement('canvas');cv.width=cv.height=440;cv.className=c;box.appendChild(cv);M3.live(cv,{key:()=>k,yaw:y});});}else box.innerHTML=['kairo','mint','noa','lin','rosa'].map(k=>sprImg(HEROES[k].spr,HEROES[k].pal,72)).join('');}
+$('#titleParty').innerHTML='kairo mint noa barak yuki lyra morg pip haru ren pharaoh vamp jack aegis chef muay chrono fairy hunter jungle blaze kaira violet bastion lin garrow sera drago raiden kenji'.split(' ').map(k=>sprImg(HEROES[k].spr,HEROES[k].pal,56)).join('');
 $('#howRoles').innerHTML=HERO_ORDER.map(id=>{const d=HEROES[id];return `<li><b>${d.name}</b> ${roleTag(d.role)} <span class="tags" style="display:inline">${TAGS[id]||''}</span><br>&nbsp;&nbsp;${ROLES[d.role].d}${d.price?` · จ้าง 💰${d.price}`:d.p3||d.gacha?'':' · <i>อยู่ในทีมตั้งแต่เริ่ม</i>'}${d.p2?' · 🔒 <b>ปลดล็อกภาค 2</b>':''}${d.p3?' · ⛰️ <b>เข้าร่วมฟรีในภาค 3</b>':''}${d.gacha&&!d.gacha2?' · 🎰 <b>ได้จากตู้กาชาเท่านั้น</b>':''}${d.gacha2?' · 💎 <b>ได้จากตู้คริสตัลมิติเท่านั้น</b>':''}${d.p4?' · ⚖️ <b>เข้าร่วมฟรีในภาค 4</b>':''}${d.unlockAt!=null?` · 🔒 <b>ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()}</b>`:''}${d.passive?`<br>&nbsp;&nbsp;${d.passive.name}: ${d.passive.d}`:''}</li>`;}).join('');
 G={heroes:[],enemies:[],combo:{}};toTitle();
 </script>
