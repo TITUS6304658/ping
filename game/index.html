@@ -9,7 +9,7 @@
 /* phone-fit: if a phone browser lays out wider than a phone (desktop mode / in-app browsers), zoom to ~430px wide */
 (function(){var d=document.documentElement;window.ZOOM=1;
 function fit(){var w=innerWidth,h=innerHeight,z=(h>w*1.05&&w>620)?w/430:1;window.ZOOM=z;d.style.zoom=z===1?'':z;
-d.classList.toggle('mob',w/z<=620||h>w*1.05);d.style.setProperty('--vw',(w/z/100)+'px');d.style.setProperty('--vh',(h/z/100)+'px');}
+d.classList.toggle('mob',w/z<=620||h>w*1.05);d.classList.toggle('short',h/z<700&&h>w);d.classList.toggle('tiny',h/z<610&&h>w);d.style.setProperty('--vw',(w/z/100)+'px');d.style.setProperty('--vh',(h/z/100)+'px');}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,200);});})();
 </script>
 <title>ผู้พิทักษ์ตะเกียง: ราตรีไม่สิ้นสุด</title>
@@ -216,7 +216,7 @@ img.spr{image-rendering:pixelated;display:block}
  html.mob #topbar{padding:5px 8px;gap:4px 8px}
  html.mob #stageName{font-size:16px;min-width:0;flex-basis:100%}
  html.mob #campHead{padding:8px 10px}
- html.mob #campHead h2{font-size:16px;min-width:0;flex-basis:100%}
+ html.mob #campHead h2{font-size:16px;min-width:0}
  html.mob .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
  html.mob .hcard{flex-direction:column;align-items:center;text-align:center;padding:8px}
  html.mob .hcard .bt{justify-content:center}
@@ -270,6 +270,118 @@ body.fxTop #fxc{z-index:40}
 .hcard.dim{opacity:.75}.hcard.dim img.spr{filter:brightness(.12) drop-shadow(0 0 6px #ff7af0)}
 html.mob .gGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 html.mob .towerArt,html.mob .gMachine{font-size:48px}
+/* ============== UI v2 ============== */
+:root{--bg:#090614;--panel:#151029;--panel2:#231a45;--line:#3d3170;--gold:#ffd76a;--text:#f2edff;--muted:#a9a0cc;--cy:#6ae4ff}
+body{background:#090614}
+.btn{border:1px solid #57479a;border-radius:12px;background:linear-gradient(180deg,#33276a,#211848);box-shadow:inset 0 1px 0 #ffffff22,0 3px 0 #0c0820;min-height:40px}
+.btn:hover:not(:disabled){border-color:#a48cff;transform:none;filter:brightness(1.12)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 1px 0 #ffffff22}
+.btn.gold{background:linear-gradient(180deg,#ffe9a0,#f5b83a 60%,#e09a22);border-color:#fff2c0;color:#2a1600;box-shadow:inset 0 1px 0 #fff8,0 3px 0 #7a4a08,0 0 18px #ffb83a33}
+.btn.sm{min-height:34px;padding:6px 12px;border-radius:10px}
+.btn:focus-visible,.act:focus-visible,[data-act]:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+img.spr.m3i{image-rendering:auto}
+/* title */
+#title{gap:12px;padding:18px 18px 26px}
+#title h1{font-size:clamp(30px,calc(8*var(--vw)),60px);letter-spacing:.01em;background:linear-gradient(180deg,#fffbe8,#ffd76a 55%,#e8862a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #3a1408) drop-shadow(0 0 22px #ff9a3a55)}
+#title h2{font-size:14px;color:var(--muted)}
+#titleShow{display:flex;justify-content:center;align-items:flex-end;height:min(calc(38*var(--vh)),330px);width:100%;position:relative}
+#titleShow canvas{height:100%;aspect-ratio:1;margin:0 -7%;filter:drop-shadow(0 14px 12px #0009)}
+#titleShow canvas.c{height:114%;z-index:2}
+#title .menuCol{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:430px}
+#title .menuCol .wide{grid-column:1/-1;font-size:19px;min-height:54px}
+/* camp */
+#camp{padding:0}
+#campHead{border:0;border-radius:0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1b1438f5,#120d26ee);padding:8px 12px 7px;gap:7px;flex-wrap:wrap}
+#campHead h2{font-size:15px;min-width:0;flex:1;line-height:1.25;color:var(--text);overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.res{display:flex;gap:5px;order:5;flex-basis:100%;overflow-x:auto;scrollbar-width:none}
+.res span{background:#0b0719;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#campHead .iconbtn{background:#231a45;border:1px solid #57479a;border-radius:10px;min-width:40px;height:40px;font-size:17px}
+#campTabs{margin:0;padding:8px 10px 4px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#campTabs .btn{flex:none;background:none;border:0;box-shadow:none;color:var(--muted);border-radius:10px;padding:7px 13px;min-height:38px}
+#campTabs .btn.on{background:#ffd76a1f;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+#campBody{padding:4px 10px 18px;scrollbar-width:thin}
+#partyDock{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line);background:linear-gradient(180deg,#1d1540,#120d28)}
+#dockP{display:flex;gap:6px;flex:1;min-width:0}
+.dk{width:52px;height:52px;border-radius:12px;border:1px solid #6a58b8;background:radial-gradient(circle at 50% 30%,#4a3a8a,#191233);position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.dk.empty{border-style:dashed;color:#7a6cb0;font-size:22px;background:none}
+.dk i{position:absolute;left:0;bottom:0;height:4px;background:var(--green)}
+.dk b{position:absolute;top:1px;left:4px;font-size:10px;color:var(--gold)}
+#btnDepart{font-size:17px;min-height:52px;padding:8px 18px;white-space:nowrap}
+#campNav{display:grid;grid-template-columns:repeat(5,1fr);background:#0c0820;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#campNav button{font-family:inherit;background:none;border:0;color:var(--muted);padding:7px 0 8px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+#campNav button em{font-style:normal;font-size:21px;line-height:1.15;filter:grayscale(.7) opacity(.75)}
+#campNav button.on{color:var(--gold);background:linear-gradient(180deg,#ffd76a26,transparent)}
+#campNav button.on em{filter:drop-shadow(0 0 8px #ffb83a)}
+#campNav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--gold);border-radius:0 0 3px 3px}
+.hcard{border:1px solid var(--line);background:linear-gradient(160deg,#241a4c,#130d28 70%);border-radius:14px}
+.hcard.sel{border-color:var(--gold);background:linear-gradient(160deg,#4a3518,#1b1230 70%);box-shadow:0 0 0 1px var(--gold)}
+.hcard>img.spr{filter:drop-shadow(0 5px 4px #0008)}
+.skl,.shopItem,.slot,.card,.towerBox,.gTop{border:1px solid var(--line);background:#17112eee}
+.finder{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;position:sticky;top:-4px;z-index:3;background:linear-gradient(#0d0920f2 80%,transparent)}
+.finder input{font-family:inherit;font-size:15px;background:#0d0820;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 12px;width:128px;flex:none}
+.finder .btn{flex:none}.finder .btn.on{border-color:var(--gold);color:var(--gold)}
+.strip{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.strip .chip{flex:none}.chip{border:1px solid var(--line)}.chip.inP{background:#3a2a5a}
+.lockBox{text-align:center;padding:46px 20px;border:1px dashed var(--line);border-radius:16px;margin-top:12px;background:#120c26}
+/* runes + arts */
+.runeTop{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:radial-gradient(circle at 78% 40%,#4a3a9a66,transparent 60%),#150f2c}
+.rHero{display:flex;gap:10px;align-items:center}.rNow{display:flex;gap:9px;align-items:center}
+.rBig,.rSm{border:2px solid var(--rc,#57479a);border-radius:50%;width:66px;height:66px;display:flex;align-items:center;justify-content:center;font-size:27px;position:relative;background:radial-gradient(circle,color-mix(in srgb,var(--rc,#57479a) 42%,#120c26),#0c0820);box-shadow:0 0 16px color-mix(in srgb,var(--rc,#57479a) 45%,transparent);margin-bottom:16px;cursor:pointer}
+.rSm{width:46px;height:46px;font-size:18px}.rBig.empty,.rSm.empty{border-style:dashed;color:#7a6cb0;box-shadow:none}
+.rBig small,.rSm small{position:absolute;top:calc(100% + 2px);font-size:10.5px;white-space:nowrap;color:var(--muted);max-width:76px;overflow:hidden;text-overflow:ellipsis}
+.rTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.rTabs .btn{padding:6px 2px}.rTabs .btn.on{border-color:var(--rc);color:var(--rc);background:color-mix(in srgb,var(--rc) 20%,#120c26)}
+.rGrid{display:grid;gap:8px;margin-bottom:8px}.rGrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.rGrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rn{border:1px solid var(--line);border-radius:14px;padding:10px;background:#17112e;display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.rn b{color:var(--rc)}.rn span{font-size:12.5px;color:var(--muted);line-height:1.45;flex:1}.rn i{font-style:normal;font-size:13px;color:var(--text)}
+.rn.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 18%,#120c26);box-shadow:inset 0 0 0 1px var(--rc)}
+/* battle */
+#battle{padding:0}
+#topbar{border:0;border-radius:0;background:linear-gradient(180deg,#0b0719f0,#0b071999 75%,transparent);padding:8px 12px 12px;gap:4px 10px}
+#stageName{text-shadow:0 2px 4px #000}
+.pip{height:13px;width:13px;border-radius:50%;background:#1b1438;border:1px solid #57479a}html.mob .pip{height:13px;width:13px}
+.pip.on{background:radial-gradient(circle at 40% 30%,#fffbe0,#ffc23a 60%,#e8862a);border-color:#fff2c0}
+.tg{background:#1b1438cc;border:1px solid #57479a;border-radius:9px;color:var(--text);font-family:inherit;font-size:12.5px;padding:4px 9px;min-height:32px;cursor:pointer}
+#awk{display:none;flex-basis:100%;height:9px;border-radius:6px;background:#120c26cc;border:1px solid #57479a;overflow:hidden;position:relative}#awk.show{display:block}
+#awkFill{height:100%;width:0;background:linear-gradient(90deg,#5a4ae0,#c06aff,#ffe08a);transition:width .3s}#awk.full{box-shadow:0 0 14px #c08aff;border-color:#ffe08a}
+.unit{border-radius:16px}
+.unit::after{content:"";position:absolute;left:18%;right:18%;top:var(--shy,64px);height:11px;border-radius:50%;background:#000;opacity:.42;filter:blur(3px);z-index:-1}
+.unit.dead::after{opacity:0}
+.unit canvas.m3c{display:block;position:relative;left:50%;width:var(--mz,92px)!important;height:var(--mz,92px)!important;margin:calc(var(--mz,92px)*-.06) 0 0 calc(var(--mz,92px)/-2)!important;image-rendering:auto}
+.unit.big{--mz:176px}.unit.big .spr.m3c{margin-top:-6px!important}html.mob .unit.big{--mzz:1}
+html.mob .unit{--mz:min(calc(27*var(--vw)),calc(12.5*var(--vh)),130px)}html.mob .unit.big{--mz:min(calc(48*var(--vw)),calc(20*var(--vh)),240px)}html.mob .unit .spr{width:min(calc(17*var(--vw)),calc(9.5*var(--vh)),84px);height:min(calc(17*var(--vw)),calc(9.5*var(--vh)),84px)}html.mob .unit.big .spr{width:min(calc(36*var(--vw)),calc(16*var(--vh)),170px);height:min(calc(36*var(--vw)),calc(16*var(--vh)),170px)}
+.unit.active{background:radial-gradient(ellipse at 50% 70%,#ffd76a3a,transparent 70%);border-color:transparent;box-shadow:none}
+.unit.active .uname{color:var(--gold)}
+.unit.awk .spr{filter:drop-shadow(0 0 9px #c08aff) drop-shadow(0 0 3px #fff)}
+.bar{height:15px;border:1px solid #000a;border-radius:4px;transform:skewX(-14deg);background:#1a0c1c}.bar span{transform:skewX(14deg)}html.mob .bar{height:16px}
+.intent{border-radius:8px;background:#0f0922f0;border:1px solid #8a74e0;font-weight:600}
+#log{border:0;border-radius:0;background:linear-gradient(90deg,#0b0719d9,#0b071966);padding:6px 12px;border-left:3px solid var(--gold)}html.mob #log{padding:6px 12px}
+#menu{margin:0;border:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;background:linear-gradient(180deg,#1f1746f5,#100a24f8);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}html.mob #menu{margin:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
+.mHead{display:flex;align-items:center;gap:9px;margin-bottom:8px}.mHead .pt{width:46px;height:46px;border-radius:12px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 55%,#1a1236),#120c26);border:1px solid var(--c);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.mHead .who{margin:0!important;flex:1;min-width:0;line-height:1.35}.mArts{display:flex;gap:6px}
+.artB{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle,#5a4420,#1a1030);font-size:20px;cursor:pointer;position:relative;color:#fff;font-family:inherit;padding:0}
+.artB:disabled{border-color:#4a3f78;filter:grayscale(.9) brightness(.7)}.artB u{position:absolute;right:-3px;bottom:-3px;background:#0b0719;border:1px solid #57479a;border-radius:8px;font-size:11px;padding:0 5px;text-decoration:none}
+.artB.awkB{border-color:#d8a0ff;background:radial-gradient(circle,#9a5aff,#2a1050);animation:pulse2 1s infinite alternate}@keyframes pulse2{to{box-shadow:0 0 20px #c08aff}}
+.act{border-left:4px solid var(--ac,#7a6ae0);border-radius:10px;position:relative;overflow:hidden;min-height:58px;padding:7px 10px 7px 11px}
+.act .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.act .q{position:absolute;right:4px;bottom:3px;width:22px;height:22px;border-radius:50%;border:1px solid #6a5ab0;color:#c0b0ff;font-size:12px;line-height:20px;text-align:center;background:#1a1236}
+.act{padding-right:28px}.act .cost{margin-right:-20px}.act.mini{min-height:42px;padding-right:10px}.act.mini .desc,.act.mini .q{display:none}.act.mini .cost{margin-right:0}
+html.mob #menu .acts{gap:6px}html.mob .act{padding:6px 26px 6px 10px;font-size:14px;min-height:56px}html.mob .act.mini{min-height:40px;padding:6px 10px}
+html.mob #stageName{flex:1 1 40%;order:-3;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.mob #btnSpd,html.mob #btnCine,html.mob #btnMute{order:-2;padding:3px 8px;min-height:30px}html.mob #roundTxt{display:none}html.mob #topbar{gap:4px 6px;padding:7px 10px 8px}
+#field{min-height:0}html.mob #field{padding:20px 0 2px;gap:0}html.mob #enemies{gap:20px 2px}
+html.mob .act .desc{-webkit-line-clamp:1}html.mob .act .stars{display:none}html.mob .act{min-height:46px}html.mob .mHead{margin-bottom:6px}html.mob .mHead .pt,html.mob .artB{width:42px;height:42px}
+html.mob #log{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;padding:4px 12px;line-height:1.4}
+html.short #menu .acts{grid-template-columns:repeat(2,1fr);gap:5px}html.short .act{min-height:36px;padding:4px 26px 4px 9px;font-size:13px;line-height:1.3}html.short .act .desc{display:none}html.short .act .q{bottom:50%;transform:translateY(50%)}html.short .act.ult{grid-column:1/-1;min-height:34px}html.short .act.mini{min-height:32px;padding:4px 10px}html.short .mHead{margin-bottom:4px}html.short .mHead .pt,html.short .artB{width:36px;height:36px;font-size:16px}html.short #log{-webkit-line-clamp:1}html.short #menu{padding:6px 9px}html.short .unit .uname{font-size:10.5px}html.short #topbar .pip{width:10px;height:10px}html.short #topbar{padding:5px 8px;gap:3px 6px}html.short .act .cost{font-size:12px}
+html.short .act:not(.mini){padding-right:30px}html.short .act:not(.mini) .cost{margin-right:2px}
+html.tiny #menu .acts{grid-template-columns:repeat(3,1fr);gap:4px}html.tiny .act,html.tiny .act.ult,html.tiny .act.mini{grid-column:auto;min-height:38px;font-size:11.5px;padding:3px 6px}html.mob.tiny .unit{--mz:66px}html.mob.tiny .unit.big{--mz:104px}html.mob.tiny .unit .spr{width:50px;height:50px}html.mob.tiny .unit.big .spr{width:96px;height:96px}html.mob.tiny #field{padding-top:16px}html.tiny .act.ult{grid-column:span 2}html.tiny .act .q{display:none}html.tiny .act:not(.mini) .cost{margin-right:0}html.tiny .act .cost{font-size:11px}html.tiny .mHead .role{display:none}html.tiny .mHead .pt,html.tiny .artB{width:32px;height:32px}html.tiny #topbar .tg{min-height:26px;padding:1px 7px}
+html:not(.mob) #menu .acts{grid-template-columns:repeat(4,1fr)}html:not(.mob) .act.ult{grid-column:span 2}html:not(.mob) .act.mini{min-height:58px}
+.act.ult{--ac:var(--gold);background:linear-gradient(110deg,#5a3a10,#2a1640 60%);border-color:#c8963a;grid-column:1/-1}
+.act .cost{display:inline-flex;gap:2px;align-items:center;font-size:13px}
+.act .desc{font-size:12px;color:#c0b8e0}
+#dlgBox{border:1px solid #7a66d8;border-radius:18px;background:linear-gradient(180deg,#1f1748f7,#0f0a22fa);box-shadow:0 -8px 40px #000a}
+#dlgPort{width:104px;height:104px;margin-top:-44px;background:radial-gradient(circle at 50% 30%,#5a48a8,#1a1236);border:1px solid #7a66d8;overflow:hidden}
+#dlgPort img.m3i{width:150px!important;height:150px!important;margin:34px -24px 0}
+#cine{position:fixed;inset:0;width:100%;height:100%;z-index:60;display:none;cursor:pointer}#cine.on{display:block}
+.setRow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.artB.awkB,.party img{animation:none}}
 </style>
 </head>
 <body>
@@ -278,15 +390,14 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
 
  <!-- TITLE -->
  <div id="title" class="screen show">
-  <div id="titleLantern" class="lantern"></div>
-  <h1>ผู้พิทักษ์ตะเกียง<br><span style="font-size:.6em">ราตรีไม่สิ้นสุด</span></h1>
-  <h2>RPG เทิร์นเบส 6 ภาค 41 บท · ฮีโร่ 72 คน 360 สกิล · เอฟเฟกต์ 3D · 📖 เนื้อเรื่องเสริม · 🛡️ ไอเทม MOBA · 🎴 การ์ด & เครื่องราง · 💎 ตู้คริสตัล · 📚 ประวัติเชื่อมโยงทุกตัว · 🗼 หอคอย · 🎰 กาชา · ระบบอาวุธ · จ้างฮีโร่ จัดทีม 4 คน อัปเกรดสกิล แล้วพาแสงกลับคืนสู่โลก</h2>
-  <div class="party" id="titleParty"></div>
-  <div class="row">
-   <button class="btn gold" id="btnStart">▶ เริ่มการเดินทางใหม่</button>
-   <button class="btn" id="btnContinue" style="display:none"></button>
+  <h1>ผู้พิทักษ์ตะเกียง<br><span style="font-size:.52em">ราตรีไม่สิ้นสุด</span></h1>
+  <div id="titleShow"></div>
+  <h2>RPG เทิร์นเบส 7 ภาค 47 บท · ฮีโร่ 80 คน 400 สกิล</h2>
+  <div class="menuCol">
+   <button class="btn gold wide" id="btnContinue" style="display:none"></button>
+   <button class="btn gold wide" id="btnStart">▶ เริ่มการเดินทางใหม่</button>
    <button class="btn" id="btnLoad">📂 โหลดเกม</button>
-   <button class="btn" id="btnTower">🗼 หอคอย · 🎰 กาชา</button>
+   <button class="btn" id="btnTower">🗼 หอคอย · กาชา</button>
    <button class="btn" id="btnCodex">📚 ฮีโร่ & เรื่องราว</button>
    <button class="btn" id="btnHow">📖 วิธีเล่น</button>
   </div>
@@ -309,9 +420,9 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
    <h3>🏕️ ค่ายพัก · เงิน · อัปเกรด</h3>
    <ul>
     <li>ศัตรูที่ถูกปราบจะทิ้ง <b>💰 เหรียญ</b> และการผ่านบทก็ได้โบนัสเพิ่ม</li>
-    <li>ก่อนเริ่มทุกบทจะได้แวะ <b>ค่ายพัก</b> ซึ่งมี 4 แท็บ:
+    <li>ก่อนเริ่มทุกบทจะได้แวะ <b>ค่ายพัก</b> เมนูหลักอยู่แถบล่าง (ทีม · พัฒนา · สุ่ม · โหมด · ร้านค้า) เช่น:
      <br>• <b>ทีม</b> เลือกคนที่จะลงสนาม (สูงสุด 4 คน) คนที่นั่งพักในค่ายจะฟื้น HP เต็ม
-     <br>• <b>จ้างฮีโร่</b> ชวนผู้ร่วมทางใหม่มาเข้าทีม มีทั้งหมด 41 คน (รวมฮีโร่พิเศษจากกาชา 4 คน)
+     <br>• <b>จ้างฮีโร่</b> ชวนผู้ร่วมทางใหม่มาเข้าทีม มีทั้งหมด 80 คน
      <br>• <b>สกิล &amp; ฝึก</b> เรียนสกิลใหม่ อัปเกรดสกิลได้ถึง ★★★ และฝึกเพิ่ม HP/ATK
      <br>• <b>ร้านค้า</b> ขายยาฟื้นฟู กองไฟ และน้ำมันตะเกียง</li>
     <li>หลังจบแต่ละบทจะได้เลือก <b>พรแห่งแสง</b> 1 จาก 3 อย่าง</li>
@@ -322,6 +433,8 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
     <li>⚖️ <b>ภาค 4</b>: จบภาค 3 แล้วลงไปใต้พิภพอีก 6 บท และปลดล็อกระบบใหม่: ความยาก · ไอเทม MOBA · การ์ด/จี้/เครื่องราง · 💎 ตู้คริสตัล · เนื้อเรื่องเสริม</li>
     <li>🌊 <b>ภาค 5</b>: จบภาค 4 แล้วออกทะเลอีก 6 บท ได้พีช ไคไล และกัปตันโรซ่าเข้าทีมฟรี ทุกบทปลดล็อกฮีโร่ใหม่ (หมอ พยาบาล นักบวช นักกล้าม ยักษ์ลูกตุ้ม นักสู้ธาตุน้ำ นักกีฬา) และตู้คริสตัลมี ✦✦ ใหม่ 3 คน (หุ่นยนต์ หมอปีศาจ นางเงือก) · 💧 <b>เปียก</b>: ศัตรูที่เปียกโดนดาเมจจากทุกคนแรงขึ้น 20%</li>
     <li>🌌 <b>ภาค 6</b>: จบภาค 5 แล้วขึ้นสู่อวกาศอีก 6 บท ได้โคเมท ซิเรียส และโนวาเข้าทีมฟรี ปลดล็อกดร.เวก้า โอไรอัน คิระ และตู้คริสตัลมี ✦✦ ใหม่ 2 คน (เนบิวลา เอคลิปส์) · 🪐 <b>ลอยตัว</b>: ศัตรูโดนแรงขึ้น 15% และตีเบาลง 30% · 🔗 <b>เชื่อม</b>: ดาเมจที่ตัวหนึ่งโดนส่งต่อไปตัวอื่นที่ถูกเชื่อม 35%</li>
+    <li>🕯️ <b>ภาค 7</b>: จบภาค 6 แล้วเข้าสู่นครราตรีที่สิบสามอีก 6 บท ตัวละครเป็นโมเดล 3D · <b>🔮 รูน</b> เลือกแกนรูน 1 อันและรูนย่อย 3 อันให้ฮีโร่แต่ละคน · <b>📘 สกิลเสริม</b> ใส่ได้คนละ 2 ท่า ใช้แล้วไม่เสียเทิร์นแต่มีคูลดาวน์ · <b>⚡ เกจปลุกพลัง</b> เต็มแล้วกดปุ่ม ⚡ ให้ฮีโร่ ATK +30% และท่าไม้ตายใช้แสงน้อยลง 2 นาน 2 รอบ</li>
+    <li>🎬 <b>คัทซีน</b>: ท่าไม้ตายมีคัทซีนอนิเมะ แตะจอเพื่อข้าม หรือปรับ เต็ม/สั้น/ปิด และความเร็วเกมได้ที่ปุ่มบนจอต่อสู้หรือ ⚙️ ในค่าย</li>
     <li>🗼 <b>หอคอย</b>: ไต่ทีละชั้น ยิ่งสูงยิ่งยาก ทุก 5 ชั้นมีบอส ได้ 🎟️ คูปองเป็นรางวัล แพ้ก็ไม่เสียอะไร · 🎰 <b>กาชา</b>: ใช้คูปองสุ่มฮีโร่พิเศษ ✦ (มีแค่ในตู้), อาวุธ, คัมภีร์สกิล ฯลฯ เข้าได้จากปุ่มบนหน้าแรกหรือแท็บในค่ายพัก</li>
     <li>🏷️ <b>ตำแหน่งแบบ MOBA</b>: แทงค์ · ไฟท์เตอร์ · แอสซาซิน · เมจ · แครี่ · ซัพพอร์ต (บางคนเป็นลูกผสม เช่น เมจ/แทงค์) และมีป้าย 🏷️ บอกสไตล์สกิลสั้นๆ ใต้ชื่อทุกคน · สถานะใหม่: 🩸 เลือดไหล (เสียเลือดทุกท้ายรอบ ซ้อนกันได้) · 🃏 ไพ่ในมือ · ✊ ออร่า · 🐺 ร่างหมาป่า</li>
     <li>💾 <b>เซฟ</b>: เกมเซฟอัตโนมัติทุกครั้งที่ถึงค่ายพัก และกดปุ่ม 💾 ที่ค่ายเพื่อเซฟเองได้อีก 3 ช่อง ส่วน <b>รหัสเซฟ</b> ใช้คัดลอกเก็บไว้หรือย้ายไปเล่นต่อที่เครื่องอื่นได้ (โหลดได้ที่หน้าแรก)</li>
@@ -345,25 +458,21 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
  <!-- CAMP -->
  <div id="camp" class="screen">
   <div id="campHead">
-   <h2>🏕️ ค่ายพัก · <span id="campStage"></span></h2>
-   <div class="goldTxt">💰 <span id="campGold"></span></div>
-   <div class="small">🧪 <span id="campPot"></span></div>
-   <button class="btn" id="btnSave">💾 เซฟ</button>
-   <button class="btn gold" id="btnDepart">ออกเดินทาง ▶</button>
+   <h2 id="campStage"></h2>
+   <div class="res" id="campRes"></div>
+   <button class="iconbtn" id="btnSave" title="เซฟเกม" aria-label="เซฟเกม">💾</button>
+   <button class="iconbtn" id="btnSet" title="ตั้งค่า" aria-label="ตั้งค่า">⚙️</button>
   </div>
   <div class="tabs" id="campTabs">
-   <button class="btn" data-tab="team">👥 ทีม</button>
-   <button class="btn" data-tab="recruit">🤝 จ้างฮีโร่</button>
-   <button class="btn" data-tab="skills">📜 สกิล &amp; ฝึก</button>
-   <button class="btn" data-tab="weapons">⚔️ อาวุธ</button>
-   <button class="btn" data-tab="shop">🛒 ร้านค้า</button>
-   <button class="btn" data-tab="tower">🗼 หอคอย</button>
-   <button class="btn" data-tab="gacha">🎰 กาชา</button>
-   <button class="btn" data-tab="items" data-p4>🛡️ ไอเทม</button>
-   <button class="btn" data-tab="cards" data-p4>🎴 การ์ด</button>
-   <button class="btn" data-tab="side" data-p4>📖 เสริม</button>
+   <button class="btn" data-g="team" data-tab="team">จัดทีม</button><button class="btn" data-g="team" data-tab="recruit">จ้างฮีโร่</button>
+   <button class="btn" data-g="grow" data-tab="skills">สกิล &amp; ฝึก</button><button class="btn" data-g="grow" data-tab="weapons">อาวุธ</button><button class="btn" data-g="grow" data-tab="items" data-p4>ไอเทม</button><button class="btn" data-g="grow" data-tab="runes">🔮 รูน</button><button class="btn" data-g="grow" data-tab="arts">📘 สกิลเสริม</button>
+   <button class="btn" data-g="luck" data-tab="gacha">กาชา</button><button class="btn" data-g="luck" data-tab="cards" data-p4>การ์ด &amp; จี้</button>
+   <button class="btn" data-g="mode" data-tab="tower">หอคอย</button><button class="btn" data-g="mode" data-tab="side" data-p4>เนื้อเรื่องเสริม</button>
+   <button class="btn" data-g="shop" data-tab="shop">ร้านค้า</button>
   </div>
   <div id="campBody"></div>
+  <div id="partyDock"><div id="dockP"></div><button class="btn gold" id="btnDepart">ออกเดินทาง ▶</button></div>
+  <nav id="campNav"><button data-grp="team"><em>👥</em>ทีม</button><button data-grp="grow"><em>⬆️</em>พัฒนา</button><button data-grp="luck"><em>🎰</em>สุ่ม</button><button data-grp="mode"><em>🗼</em>โหมด</button><button data-grp="shop"><em>🛒</em>ร้านค้า</button></nav>
  </div>
 
  <!-- BATTLE -->
@@ -374,7 +483,7 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
    <div id="lightBox" title="แสงตะเกียง">🏮<div class="pips" id="pips"></div><span id="lightNum" class="small"></span></div>
    <div title="ยาฟื้นฟู">🧪 <span id="potNum"></span></div>
    <div title="เหรียญ" class="goldTxt" style="font-size:15px">💰 <span id="goldNum"></span></div>
-   <button class="iconbtn" id="btnMute" title="เสียง">🔊</button>
+   <button class="tg" id="btnSpd" title="ความเร็ว">x1</button><button class="tg" id="btnCine" title="คัทซีน">🎬</button><button class="tg" id="btnMute" title="เสียง">🔊</button><div id="awk"><div id="awkFill"></div></div>
   </div>
   <div id="field"><div id="heroes"></div><div id="enemies"></div><div id="banner"></div></div>
   <div id="log"></div>
@@ -382,7 +491,7 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
  </div>
 </div>
 
-<canvas id="fxc"></canvas><canvas id="bfx"></canvas><canvas id="cfx"></canvas>
+<canvas id="fxc"></canvas><canvas id="bfx"></canvas><canvas id="cfx"></canvas><canvas id="cine"></canvas>
 <div id="flash"></div><div id="cutin"></div>
 <div id="towerRes" class="overlay"><h2 id="trTitle"></h2><p id="trNote" style="max-width:520px"></p><div class="row"><button class="btn gold" id="trNext">ขึ้นชั้นถัดไป ▶</button><button class="btn gold" id="trRetry">ลองชั้นนี้อีกครั้ง</button><button class="btn" id="trCamp">กลับค่ายพัก</button></div></div>
 <div id="gachaRes" class="overlay"></div>
@@ -401,11 +510,12 @@ html.mob .towerArt,html.mob .gMachine{font-size:48px}
 <div id="ending" class="overlay"><h2 id="endTitle">🌅 รุ่งอรุณแรกในรอบสิบปี</h2><p id="endNote" style="color:var(--gold)"></p><div id="endStats"></div><div class="party" id="endParty"></div><p class="small">ขอบคุณที่เล่น “ผู้พิทักษ์ตะเกียง: ราตรีไม่สิ้นสุด”</p><p class="small">เอฟเฟกต์ภาพ: <a href="https://github.com/patch-gg/pixelfx">pixelfx</a> โดย Patch &amp; Hugo Duprez (MIT License)</p><div class="row"><button class="btn gold" id="btnPhase2">▶ ไปต่อภาค 2</button><button class="btn" id="btnAgain">กลับหน้าแรก</button></div></div>
 
 <script src="pixelfx.js"></script>
+<script src="m3d.js"></script>
 <script src="confetti.js"></script>
 <script>
 // ============== UTIL ==============
 const $=s=>document.querySelector(s);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms/(window.SPD||1)));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const wpick=arr=>{let t=arr.reduce((s,x)=>s+x[0],0),r=Math.random()*t;for(const x of arr){if((r-=x[0])<0)return x[1]();}return arr[0][1]();};
@@ -559,6 +669,7 @@ lantern:["....kkkk....","...k....k...","..kkkkkkkk..","..kyyffyyk..","..kyfhhfyk
 };
 const _sprCache={};
 function spriteURL(key,pal={},scale=8){
+  if(window.M3&&M3.M[key]){const u=M3.snap(key);if(u)return u;}
   const id=key+JSON.stringify(pal)+scale;if(_sprCache[id])return _sprCache[id];
   const rows=SPR[key],w=Math.max(...rows.map(r=>r.length)),h=rows.length,S=Math.max(w,h);
   const c=document.createElement('canvas');c.width=S*scale;c.height=S*scale;const x=c.getContext('2d');
@@ -566,7 +677,7 @@ function spriteURL(key,pal={},scale=8){
   rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==='.'||ch===' ')return;x.fillStyle=pal[ch]||PAL[ch]||'#f0f';x.fillRect((i+ox)*scale,(j+oy)*scale,scale,scale);}));
   return _sprCache[id]=c.toDataURL();
 }
-function sprImg(key,pal,size=64,flip=false){return `<img class="spr" src="${spriteURL(key,pal||{})}" style="width:${size}px;height:${size}px;${flip?'transform:scaleX(-1)':''}">`;}
+function sprImg(key,pal,size=64,flip=false){return `<img class="spr${window.M3&&M3.has(key)?' m3i':''}" src="${spriteURL(key,pal||{})}" style="width:${size}px;height:${size}px;${flip?'transform:scaleX(-1)':''}">`;}
 
 // ============== ROLES ==============
 const ROLES={
@@ -775,7 +886,7 @@ function addBarrier(h,n){if(h.hp<=0)return;h.barrier=(h.barrier||0)+Math.round(n
 function stunE(e){if(e.hp<=0)return;const big=e.intent&&(e.intent.type==='charge'||e.intent.type==='nova');e.stun=true;e.charged=false;floatTxt(e,big?'💫 ขัดจังหวะ!':'💫 มึน!','info');if(big)say(`${e.name} มึนจนท่าใหญ่ล่ม!`);updateUnit(e);}
 async function healHero(h,n,quiet){
   if(h.hp<=0)return 0;
-  const before=h.hp;h.hp=Math.min(h.maxHp,h.hp+Math.round(n));if(!quiet){SFX.heal();playFx('heal',h);}fx(h,'healfx');floatTxt(h,`+${h.hp-before}`,'heal');updateUnit(h);await sleep(200);return h.hp-before;
+  n*=1+runeV(h,'hup');const before=h.hp;h.hp=Math.min(h.maxHp,h.hp+Math.round(n));if(!quiet){SFX.heal();playFx('heal',h);}fx(h,'healfx');floatTxt(h,`+${h.hp-before}`,'heal');updateUnit(h);await sleep(200);return h.hp-before;
 }
 function lowestHero(){return liveH().sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];}
 
@@ -1457,7 +1568,7 @@ const LORE={
  iris:{r:'lantern',s:'ไอริส อัศวินปริซึมแห่งปลายเทียน ลูกศิษย์คนเดียวของฮารุ เธอถือปริซึมสามสีที่ปิ๊ปสร้างจากเศษกระจกของตะเกียงสุริยะ ไอริสเชื่อว่าทีมที่ดีไม่ต้องมีคนเก่งด้านเดียว แต่ต้องมีคนที่พร้อมเป็นทุกอย่างที่ทีมขาด',
   rel:[['haru','อาจารย์สายอเนกประสงค์'],['pip','ผู้สร้างปริซึมสามสี'],['noa','ผู้ที่ให้เศษกระจกตะเกียงมา']]},
 };
-function unlockInfo(d){return d.gacha2?'💎 ได้จากตู้คริสตัลมิติเท่านั้น (หลังจบภาค 3)':d.gacha?'🎰 ได้จากตู้กาชาเท่านั้น':d.p6?'🌌 เข้าร่วมฟรีเมื่อเริ่มภาค 6':d.p5?'🌊 เข้าร่วมฟรีเมื่อเริ่มภาค 5':d.p4?'⚖️ เข้าร่วมฟรีเมื่อเริ่มภาค 4':d.p3?'⛰️ เข้าร่วมฟรีเมื่อเริ่มภาค 3':d.unlockAt!=null?`🔓 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} · จ้าง 💰${d.price}`:d.p2?`🌄 ปลดล็อกภาค 2 · จ้าง 💰${d.price}`:d.price?`จ้างได้ 💰${d.price}`:'อยู่ในทีมตั้งแต่เริ่ม';}
+function unlockInfo(d){return d.gacha2?'💎 ได้จากตู้คริสตัลมิติเท่านั้น (หลังจบภาค 3)':d.gacha?'🎰 ได้จากตู้กาชาเท่านั้น':d.joinAt!=null?`💠 เข้าร่วมฟรีเมื่อจบ${STAGES[d.joinAt-1].name.split('·')[0].trim()}`:d.p7?'🕯️ เข้าร่วมฟรีเมื่อเริ่มภาค 7':d.p6?'🌌 เข้าร่วมฟรีเมื่อเริ่มภาค 6':d.p5?'🌊 เข้าร่วมฟรีเมื่อเริ่มภาค 5':d.p4?'⚖️ เข้าร่วมฟรีเมื่อเริ่มภาค 4':d.p3?'⛰️ เข้าร่วมฟรีเมื่อเริ่มภาค 3':d.unlockAt!=null?`🔓 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} · จ้าง 💰${d.price}`:d.p2?`🌄 ปลดล็อกภาค 2 · จ้าง 💰${d.price}`:d.price?`จ้างได้ 💰${d.price}`:'อยู่ในทีมตั้งแต่เริ่ม';}
 let PF=[];
 function pfGo(x){PF.push(x);pfRender();}
 function pfRender(){const x=PF[PF.length-1];if(!x){overlay('profile',false);return;}x==='codex'?renderCodex():renderProfile(x);overlay('profile',true);$('#profile').scrollTop=0;}
@@ -2059,14 +2170,187 @@ Object.assign(TAGS,{comet:'ลอยตัว · เชื้อเพลิง 
 const P6_HEROES=['comet','sirius','nova'];
 for(const k in PW)if(HEROES[k])HEROES[k].pw=PW[k];
 
+// ============== PART 7 HEROES (city of the 13th hour) — original 3D characters ==============
+FXPAL.talis=['#1a0800','#7a2a08','#d06a14','#ffb83a','#ffe89a','#ffffff'];
+FXPAL.reap=['#04030a','#1a1a44','#3a4ab0','#7a9aff','#c8dcff','#ffffff'];
+const M3KEYS=['sleuth','deming','saika','elio','sentry','zorb','dracula','rattikan','rattikan1','rattikan2','m_forgot','m_lamp','m_doll','m_echo','m_warden','m_proto','m_dark','m_pailin','m_arun','m_arun2','m_flame'];
+// 1-colour silhouettes: only a size reference for effects and a fallback where WebGL is off
+M3KEYS.forEach(k=>SPR[k]=['................','.....kkkkkk.....','....kwwwwwwk....','....kwswwswk....','....kwwwwwwk....','.....kkkkkk.....','...kkppppppkk...','..kppppppppppk..','..kpkppppppkpk..','..kwkppppppkwk..','...kkppppppkk...','....kppppppk....','....kppkkppk....','....kppk.kppk...','....kkkk.kkkk...','................']);
+const clueUp=(e,n)=>{if(!e||e.hp<=0)return;const c=e.st.clue?e.st.clue.v:0;e.st.clue={v:Math.min(3,c+n),r:9};floatTxt(e,`🔎 เบาะแส ${e.st.clue.v}/3`,'info');updateUnit(e);};
+const clueOf=e=>e.st.clue?e.st.clue.v:0;
+
+// ---- Akkhara: detective, gathers 🔎 clues and closes the case ----
+HEROES.sleuth={name:'อัคร',role:'detective',spr:'sleuth',pal:{},hp:62,atk:10,price:0,p7:true,crit:.1,
+  passive:{name:'🔎 สายตานักสืบ',d:'ศัตรูที่มีเบาะแสครบ 3 โดนดาเมจจากทุกคนแรงขึ้น 15% · เบาะแสไม่หมดอายุจนกว่าจะใช้ปิดคดี'},
+  blurb:'นักสืบผู้รับแต่คดีคนหาย เขาจำหน้าทุกคนที่โลกลืมได้ และไม่รู้ว่าทำไม',quote:'คนหายไม่ได้หายไปไหน... แค่ไม่มีใครถามหาอีกแล้วต่างหาก',
+  skills:[
+   {id:'ak1',n:'กระสุนพิสูจน์หลักฐาน',c:0,t:'enemy',price:0,d:(h,l)=>`ยิง ${L3(l,[100,110,125])}% · เบาะแส +1 · +1 แสง`,run:async(h,t,l)=>{await gunShot(h,t,L3(l,[1,1.1,1.25]));clueUp(t,1);gain(1);}},
+   {id:'ak2',n:'อ่านเกมคนร้าย',c:1,t:'enemy',price:0,d:(h,l)=>`เบาะแส +2 · รู้ทันท่าของมัน: อ่อนแรง ${L3(l,[25,30,35])}% 2 รอบ`,run:async(h,t,l)=>{SFX.sel();FX3D.rings(t,{r:60,ms:800,c:['#ffd98a','#fff','#c88a3a']});clueUp(t,2);addSt(t,'weak',L3(l,[.25,.3,.35]),2);await sleep(300);}},
+   {id:'ak3',n:'ปูพรมค้นหา',c:2,t:'none',price:90,d:(h,l)=>`ตีทุกตัว ${L3(l,[55,62,70])}% · ทุกตัวได้เบาะแส +1`,run:async(h,t,l)=>{await aoeE(h,L3(l,[.55,.62,.7]),{sfx:'gun',fx:'hitSpark'});liveE().forEach(e=>clueUp(e,1));}},
+   {id:'ak4',n:'ชี้ตัวคนร้าย',c:2,t:'enemy',price:100,d:(h,l)=>`ใช้เบาะแสทั้งหมดบนเป้า: ${L3(l,[90,100,110])}% +50% ต่อเบาะแส · ครบ 3: มึน`,run:async(h,t,l)=>{const n=clueOf(t);delete t.st.clue;await hitE(h,t,L3(l,[.9,1,1.1])+.5*n,{sfx:'gun',fx:'blunt'});if(n>=3)stunE(t);updateUnit(t);}},
+   {id:'ak5',n:'ปิดคดี: แฟ้มที่สามร้อยสิบสอง',c:5,t:'enemy',price:170,d:(h,l)=>`รวมเบาะแสของศัตรูทุกตัว: เป้าหมาย ${L3(l,[190,215,240])}% +45% ต่อเบาะแสทั้งหมด · ตัวอื่นโดน 60% ต่อเบาะแสของมันเอง`,run:async(h,t,l)=>{
+     const es=liveE(),sum=es.reduce((a,e)=>a+clueOf(e),0);say('อัคร: หลักฐานครบ พยานครบ... คดีนี้จบแล้ว');for(const e of es)BFX.beam(h,e,{w:8,ms:700,c:['#fff','#ffd98a','#c03040']});await sleep(G.fast?80:500);shake();
+     for(const e of es){if(e===t)continue;const n=clueOf(e);if(n)dmgEnemy(e,atkOf(h)*.6*n,{src:h,noCombo:1});delete e.st.clue;}FX3D.sphere(t,{r:46,ms:900,c:['#ffd98a','#fff']});delete t.st.clue;await dmgEnemy(t,atkOf(h)*(L3(l,[1.9,2.15,2.4])+.45*sum),{src:h});await sleep(300);}},
+  ]};
+
+// ---- De Ming: taoist priest, talismans turn the wheel of five elements ----
+const ELEM=[{i:'🌳',n:'ไม้',f:async(h,t)=>{const w=lowestHero();if(w)await healHero(w,8+atkOf(h)*.6,true);}},{i:'🔥',n:'ไฟ',f:async(h,t)=>addSt(t,'burn',Math.round(4+atkOf(h)*.3),2)},{i:'⛰️',n:'ดิน',f:async(h)=>{for(const x of liveH())addBarrier(x,6+atkOf(h)*.25);}},{i:'⚔️',n:'ทอง',f:async(h,t)=>{t.block=0;addSt(t,'vuln',.15,2);}},{i:'💧',n:'น้ำ',f:async(h,t)=>{addSt(t,'wet',1,2);gain(1);}}];
+const elemNext=h=>{h.elem=((h.elem||0)+1)%5;updateUnit(h);};
+HEROES.deming={name:'เต๋อหมิง',role:'taoist',spr:'deming',pal:{},hp:62,atk:9,price:0,p7:true,
+  passive:{name:'☯️ วงล้อเบญจธาตุ',d:'ยันต์วนธาตุ ไม้ (ฮีล) → ไฟ (ไหม้) → ดิน (เกราะทีม) → ทอง (โล่แตก+เปราะ) → น้ำ (เปียก+แสง) ทุกครั้งที่ลงมือธาตุจะเลื่อนไปขั้นถัดไป'},
+  badge:h=>h.hp>0?'☯️'+ELEM[h.elem||0].i:'',
+  blurb:'นักพรตเต๋าจากภูเขาหมอก ผู้ส่งวิญญาณหลงทางกลับบ้านด้วยยันต์และกระดิ่ง',quote:'หยินไม่มีหยางก็มืดบอด หยางไม่มีหยินก็มอดไหม้... เช่นเดียวกับตะเกียงของเจ้า',
+  skills:[
+   {id:'dm1',n:'ยันต์เบญจธาตุ',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[95,105,118])}% + ผลธาตุปัจจุบัน ${ELEM[h.elem||0].i} · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.95,1.05,1.18]),{sfx:'holy',fx:'hexSigil',fxo:{palette:FXPAL.talis}});if(t.hp>0||[0,2].includes(h.elem||0))await ELEM[h.elem||0].f(h,t);gain(1);elemNext(h);}},
+   {id:'dm2',n:'วงล้อก่อเกิด',c:1,t:'enemy',price:0,d:(h,l)=>`ใช้ผลธาตุติดกัน ${L3(l,[2,2,3])} ธาตุทันทีกับเป้าหมาย + ตี ${L3(l,[50,60,60])}%`,run:async(h,t,l)=>{FX3D.rings(h,{r:90,ms:900,c:['#ffd34e','#e03a2a','#fff']});await hitE(h,t,L3(l,[.5,.6,.6]),{sfx:'zap',fx:'hexSigil',fxo:{palette:FXPAL.talis}});for(let i=0;i<L3(l,[2,2,3]);i++){const E=ELEM[h.elem||0];floatTxt(h,E.i+' '+E.n,'info');if(t.hp>0||(h.elem||0)%2===0)await E.f(h,t);elemNext(h);await sleep(120);}}},
+   {id:'dm3',n:'ยันต์ตรึงวิญญาณ',c:2,t:'enemy',price:90,d:(h,l)=>`ตี ${L3(l,[85,95,105])}% + มึน (ขัดท่าใหญ่) · อ่อนแรง 20% 2 รอบ`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.85,.95,1.05]),{sfx:'holy',fx:'curse',fxo:{palette:FXPAL.talis}});stunE(t);addSt(t,'weak',.2,2,true);elemNext(h);}},
+   {id:'dm4',n:'ค่ายกลแปดทิศ',c:3,t:'none',price:110,d:(h,l)=>`ตีทุกตัว ${L3(l,[72,80,90])}% · ทีมเกราะ ${L3(l,[10,13,16])} · ผลธาตุปัจจุบันโดนทุกตัว`,run:async(h,t,l)=>{
+     FX3D.cube(h,{s:60,ms:1100,c:'#ffb83a'});await aoeE(h,L3(l,[.72,.8,.9]),{sfx:'holy',fx:'hexSigil',fxo:{palette:FXPAL.talis}});for(const x of liveH())addBarrier(x,L3(l,[10,13,16]));const E=ELEM[h.elem||0];if([1,3,4].includes(h.elem||0)){const g=G.light;for(const e of liveE())await E.f(h,e);if(h.elem===4)G.light=Math.min(G.light,g+1);renderTop();}else await E.f(h,liveE()[0]);elemNext(h);}},
+   {id:'dm5',n:'เบญจธาตุคืนสู่หนึ่งเดียว',c:5,t:'none',price:170,d:(h,l)=>`ตีทุกตัว ${L3(l,[125,140,155])}% แล้วปลดผลทั้ง 5 ธาตุพร้อมกัน`,run:async(h,t,l)=>{
+     say('เต๋อหมิง: ฟ้าดินเปิดทาง... ห้าธาตุ คืนสู่หนึ่ง!');FX3D.vortex(liveE()[0]||h,{r:150,ms:1600,arms:5,c:['#5bd06a','#ff6a2a','#d8a84a','#ffffff','#4ac0ff']});await sleep(G.fast?80:600);shake();
+     for(const e of liveE()){playFx('pillar',e,{palette:FXPAL.talis});dmgEnemy(e,atkOf(h)*L3(l,[1.25,1.4,1.55]),{src:h,noCombo:1});}await sleep(400);const g=G.light;for(let i=0;i<5;i++){const e=pick(liveE());if(i%2===0&&i<4||e)await ELEM[i].f(h,e);}for(const e of liveE()){addSt(e,'burn',Math.round(4+atkOf(h)*.3),2,true);addSt(e,'vuln',.15,2,true);addSt(e,'wet',1,2,true);}}},
+  ]};
+
+// ---- Saika: seal ninja, the last three hand seals decide the finisher ----
+const SEALI={f:'🔥',w:'🌪️',t:'⚡'};
+const seal=(h,k)=>{h.seals=(h.seals||[]).concat(k).slice(-3);updateUnit(h);};
+HEROES.saika={name:'ไซคา',role:'sealninja',spr:'saika',pal:{},hp:54,atk:11,price:0,p7:true,crit:.15,
+  passive:{name:'🖐️ ผนึกมือสามตรา',d:'สกิลประทับตรา 🔥 ลม 🌪️ และ ⚡ (จำ 3 ตราล่าสุด) ท่าไม้ตายเปลี่ยนผลตามตราที่ผสมไว้ · คริ 15%'},
+  badge:h=>h.hp>0?((h.seals||[]).map(k=>SEALI[k]).join('')+(h.decoy?'🪵':'')):'',
+  blurb:'นินจาพเนจรผู้ทิ้งหมู่บ้านเพราะทั้งหมู่บ้านจำเธอไม่ได้ในเช้าวันหนึ่ง',quote:'ไม่มีใครจำชื่อข้าได้... งั้นข้าจะทำให้ศัตรูจำไปจนตาย',
+  skills:[
+   {id:'sk_a',n:'ดาวกระจายเพลิง',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[95,105,120])}% + ไหม้ ${L3(l,[4,5,6])} · ตรา 🔥 · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.95,1.05,1.2]),{sfx:'fire',fx:'dagger',fxo:{palette:FXPAL.fire}});addSt(t,'burn',L3(l,[4,5,6]),2);gain(1);seal(h,'f');}},
+   {id:'sk_b',n:'กรงเล็บวายุ',c:1,t:'enemy',price:0,d:(h,l)=>`ฟัน 3 ครั้ง ครั้งละ ${L3(l,[42,47,53])}% · ตรา 🌪️`,run:async(h,t,l)=>{for(let i=0;i<3&&t.hp>0;i++)await hitE(h,t,L3(l,[.42,.47,.53]),{fx:'spinSlash',fxo:{palette:FXPAL.moon}});seal(h,'w');}},
+   {id:'sk_c',n:'ด้ายอัสนีบาต',c:1,t:'enemy',price:80,d:(h,l)=>`ตี ${L3(l,[95,105,115])}% ทะลุโล่ + เปราะ ${L3(l,[15,18,22])}% 2 รอบ · ตรา ⚡`,run:async(h,t,l)=>{BFX.bolt(t,{n:2,ms:400});await hitE(h,t,L3(l,[.95,1.05,1.15]),{sfx:'zap',fx:'zap',pierce:1});addSt(t,'vuln',L3(l,[.15,.18,.22]),2);seal(h,'t');}},
+   {id:'sk_d',n:'หุ่นฟางสลับกาย',c:1,t:'none',price:90,d:(h,l)=>`การโจมตีเป้าเดียวครั้งถัดไปโดนหุ่นฟางแทน · ท่าต่อไปคริแน่นอน${l>=3?' · +1 แสง':''}`,run:async(h,t,l)=>{SFX.dark();playFx('smokeBomb',h);h.decoy=1;h.critNext=true;if(l>=3)gain(1);updateUnit(h);await sleep(250);}},
+   {id:'sk_e',n:'วิชาลับ: ผสานสามตรา',c:4,t:'enemy',price:170,d:(h,l)=>`ใช้ตราทั้งหมด (ตอนนี้ ${(h.seals||[]).map(k=>SEALI[k]).join('')||'ว่าง'}): 🔥🔥🔥 ลูกไฟยักษ์ ${L3(l,[330,370,410])}% · 🌪️🌪️🌪️ พายุดาบ 9 ครั้ง · ⚡⚡⚡ อัสนีลูกโซ่ทุกตัว · 🔥🌪️⚡ พายุสามภพ ทุกตัว ${L3(l,[165,185,205])}% + มึน · อื่นๆ ${L3(l,[180,200,220])}%`,run:async(h,t,l)=>{
+     const s=(h.seals||[]).slice(),c=k=>s.filter(x=>x===k).length;h.seals=[];updateUnit(h);const A=atkOf(h);
+     if(c('f')===3){say('ไซคา: ตราเพลิงสามชั้น... สุริยันกลืนเงา!');FX3D.meteors(t,{n:6,ms:1000});await sleep(G.fast?80:600);FX3D.sphere(t,{r:80,ms:1000,c:['#ff6a1a','#ffe08a']});shake();await dmgEnemy(t,A*L3(l,[3.3,3.7,4.1]),{src:h});addSt(t,'burn',12,3);}
+     else if(c('w')===3){say('ไซคา: ตราวายุสามชั้น... เก้าใบมีดไร้เสียง!');for(let i=0;i<9;i++){const e=t.hp>0&&i%2===0?t:pick(liveE());if(!e)break;playFx('spinSlash',e,{palette:FXPAL.moon});await dmgEnemy(e,A*L3(l,[.4,.45,.5]),{src:h,noCombo:1});}}
+     else if(c('t')===3){say('ไซคา: ตราอัสนีสามชั้น... ฟ้าไม่ผ่าซ้ำที่เดิม!');for(const e of liveE()){BFX.bolt(e,{n:4,ms:700});await dmgEnemy(e,A*(e===t?L3(l,[2.1,2.35,2.6]):L3(l,[1.2,1.35,1.5])),{src:h,noCombo:1,pierce:1});}shake();}
+     else if(s.length===3&&c('f')===1&&c('w')===1){say('ไซคา: ไฟ ลม สายฟ้า... พายุสามภพ!');FX3D.vortex(t,{r:170,ms:1500,c:['#ff7a2a','#3affd0','#fff07a']});await sleep(G.fast?80:600);shake();for(const e of liveE()){BFX.bolt(e,{n:2,ms:500});playFx('fireball',e);dmgEnemy(e,A*L3(l,[1.65,1.85,2.05]),{src:h,noCombo:1});}await sleep(300);if(t.hp>0)stunE(t);}
+     else{say('ไซคา: ตรายังไม่ครบรูป... แต่พอแล้ว!');FX3D.rings(t,{r:80});await dmgEnemy(t,A*(L3(l,[1.8,2,2.2])+.2*s.length),{src:h});}}},
+  ]};
+
+// ---- Elio: puppeteer, Bella 🪆 guards the team and attacks every round ----
+const pupMax=h=>Math.round(h.maxHp*.5);
+HEROES.elio={name:'เอลิโอ',role:'puppeteer',spr:'elio',pal:{},hp:58,atk:9,price:300,
+  passive:{name:'🪆 เบลล่า',d:'หุ่นเบลล่ารับดาเมจแทนทีม 30% จนกว่าจะพัง และตีศัตรูสุ่ม 40% ทุกท้ายรอบ (เริ่มทุกคลื่นพร้อมเบลล่า)'},
+  onWave:h=>{h.pup=Math.round(pupMax(h)*.6);updateUnit(h);},badge:h=>h.pup>0?'🪆'+h.pup:'',
+  onRound:async h=>{if(h.pup>0){const e=pick(liveE());if(e){playFx('claw',e);await dmgEnemy(e,atkOf(h)*.4,{src:h,noCombo:1});}}},
+  blurb:'นายโรงผู้เก็บหุ่นที่ถูกทิ้งมาซ่อม เบลล่าคือหุ่นตัวแรก... และเป็นตัวเดียวที่ตอบเขาได้',quote:'ทุกคนมีเส้นด้ายผูกอยู่ทั้งนั้น ผมแค่... มองเห็นมัน',
+  skills:[
+   {id:'el1',n:'ดีดเส้นด้าย',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[80,88,98])}% · เบลล่าตีตามอีก 40% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.8,.88,.98]),{fx:'hitSpark'});if(h.pup>0&&t.hp>0){playFx('claw',t);await dmgEnemy(t,atkOf(h)*.4,{src:h});}gain(1);}},
+   {id:'el2',n:'ซ่อมเบลล่า',c:1,t:'none',price:0,d:(h,l)=>`เบลล่าฟื้น ${L3(l,[60,80,100])}% · ทีมเกราะ ${L3(l,[5,7,9])}`,run:async(h,t,l)=>{SFX.buy();h.pup=Math.min(pupMax(h),(h.pup||0)+Math.round(pupMax(h)*L3(l,[.6,.8,1])));for(const x of liveH())addBarrier(x,L3(l,[5,7,9]));updateUnit(h);await sleep(250);}},
+   {id:'el3',n:'ด้ายควบคุมร่าง',c:2,t:'enemy',price:90,d:(h,l)=>`ชักใยเป้าหมายให้ตีพวกเดียวกัน ${L3(l,[140,160,180])}% ของ ATK มัน แล้วมึน`,run:async(h,t,l)=>{BFX.beam(h,t,{w:5,ms:700,c:['#fff','#ff8ad0']});await charmHit(t,L3(l,[1.4,1.6,1.8]));}},
+   {id:'el4',n:'ระบำมีดหุ่นเชิด',c:2,t:'none',price:100,d:(h,l)=>`ฟันศัตรูสุ่ม ${L3(l,[4,4,5])} ครั้ง ครั้งละ ${L3(l,[42,47,50])}% · มีเบลล่า: +2 ครั้ง`,run:async(h,t,l)=>{const n=L3(l,[4,4,5])+(h.pup>0?2:0);for(let i=0;i<n;i++){const e=pick(liveE());if(!e)break;playFx('spinSlash',e,{palette:FXPAL.blood});await dmgEnemy(e,atkOf(h)*L3(l,[.42,.47,.5]),{src:h,noCombo:1});}}},
+   {id:'el5',n:'โรงละครเที่ยงคืน',c:5,t:'none',price:170,d:(h,l)=>`ชักใยศัตรูทุกตัวให้ตีกันเอง ${L3(l,[80,95,110])}% · เบลล่าเต็ม HP · ทีมเกราะ ${L3(l,[14,17,20])}% · ตีทุกตัว ${L3(l,[70,80,90])}%`,run:async(h,t,l)=>{
+     say('เอลิโอ: เปิดม่าน! คืนนี้นักแสดงทุกคน... คือพวกท่าน');for(const e of liveE())BFX.beam({x:BFX.W/2,y:0},e,{w:4,ms:1400,c:['#fff','#ff8ad0']});h.pup=pupMax(h);updateUnit(h);for(const x of liveH())addBarrier(x,x.maxHp*L3(l,[.14,.17,.2]));await sleep(G.fast?80:500);
+     for(const e of liveE().slice())await charmHit(e,L3(l,[.8,.95,1.1]));for(const e of liveE()){playFx('spinSlash',e,{palette:FXPAL.blood});dmgEnemy(e,atkOf(h)*L3(l,[.7,.8,.9]),{src:h,noCombo:1});}await sleep(400);}},
+  ]};
+
+// ---- Sentry-07: siege robot, 🛸 drones fire at the end of every round ----
+HEROES.sentry={name:'เซนทรี-07',role:'siegebot',spr:'sentry',pal:{},hp:96,atk:9,price:310,stkIco:'🛸',
+  passive:{name:'🛸 ฝูงโดรน',d:'โดรน (สูงสุด 3) ยิงศัตรูสุ่มลำละ 28% ทุกท้ายรอบ และแต่ละลำลดดาเมจที่เซนทรีรับ 6%'},
+  onWave:h=>{h.stk=Math.max(1,h.stk||0);updateUnit(h);},dr:h=>.06*(h.stk||0),
+  onRound:async h=>{for(let i=0;i<(h.stk||0);i++){const e=pick(liveE());if(!e)break;BFX.beam(h,e,{w:6,ms:300,c:['#fff','#3ae0ff']});await dmgEnemy(e,atkOf(h)*.28,{src:h,noCombo:1});}},
+  blurb:'หุ่นยามรุ่นสุดท้ายของโรงงานหุ่น มันเฝ้าประตูที่ไม่มีใครเดินผ่านมาสิบปี',quote:'คำสั่งสุดท้าย: ปกป้องทุกคนที่อยู่หลังประตู สถานะ: ยังปฏิบัติงานอยู่',
+  skills:[
+   {id:'sn1',n:'หมัดไฮดรอลิก',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[100,110,125])}% · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1,1.1,1.25]),{fx:'groundSlam'});gain(1);}},
+   {id:'sn2',n:'ปล่อยโดรนรบ',c:1,t:'none',price:0,d:(h,l)=>`โดรน +${L3(l,[1,2,2])} · ยั่วยุ ${L3(l,[1,1,2])} รอบ`,run:async(h,t,l)=>{SFX.zap();h.stk=Math.min(3,(h.stk||0)+L3(l,[1,2,2]));floatTxt(h,`🛸 โดรน ${h.stk}`,'info');addSt(h,'taunt',1,L3(l,[1,1,2]));updateUnit(h);await sleep(250);}},
+   {id:'sn3',n:'โล่พลาสมา',c:2,t:'none',price:90,d:(h,l)=>`ทีมเกราะ ${L3(l,[11,14,17])} + 4 ต่อโดรน · ตัวเองลดดาเมจ 25% 2 รอบ`,run:async(h,t,l)=>{SFX.shield();for(const x of liveH()){playFx('forceField',x,{palette:FXPAL.storm});addBarrier(x,L3(l,[11,14,17])+4*(h.stk||0));}addSt(h,'defUp',.25,2);await sleep(300);}},
+   {id:'sn4',n:'เลเซอร์ล็อกเป้า',c:2,t:'enemy',price:100,d:(h,l)=>`ยิง ${L3(l,[135,150,165])}% +20% ต่อโดรน ทะลุโล่`,run:async(h,t,l)=>{BFX.beam(h,t,{w:22,ms:600,c:['#fff','#3ae0ff','#1a5ad0']});await hitE(h,t,L3(l,[1.35,1.5,1.65])+.2*(h.stk||0),{sfx:'zap',fx:'zap',pierce:1});}},
+   {id:'sn5',n:'โหมดป้อมปืนวันสิ้นโลก',c:5,t:'none',price:170,d:(h,l)=>`โดรนเต็ม 3 ลำ · ยิงกวาดทุกตัว ${L3(l,[165,185,205])}% · ยั่วยุ + ลดดาเมจ 35% 2 รอบ`,run:async(h,t,l)=>{
+     say('เซนทรี-07: ปลดล็อกอาวุธทั้งหมด ขออภัยในเสียงรบกวน');h.stk=3;updateUnit(h);BFX.tint('#3ae0ff',600);for(const e of liveE())BFX.beam(h,e,{w:34,ms:1000,c:['#fff','#3ae0ff','#1a5ad0']});await sleep(G.fast?80:500);shake();
+     for(const e of liveE()){playFx('darkBoom',e);dmgEnemy(e,atkOf(h)*L3(l,[1.65,1.85,2.05]),{src:h,noCombo:1});}addSt(h,'taunt',1,2);addSt(h,'defUp',.35,2);await sleep(400);}},
+  ]};
+
+// ---- Zorb (✦✦): adaptive alien, collects 🧬 DNA and evolves ----
+const dnaUp=(h,e,n=1,force)=>{h.dna=h.dna||[];const nw=e&&!h.dna.includes(e.key);if(nw)h.dna.push(e.key);if(nw||force||Math.random()<.4){h.stk=Math.min(6,(h.stk||0)+n);floatTxt(h,`🧬 DNA ${h.stk}`,'info');updateUnit(h);}};
+HEROES.zorb={name:'ซอร์บ',role:'adaptalien',spr:'zorb',pal:{},hp:60,atk:10,price:0,gacha:true,gacha2:true,stkIco:'🧬',
+  passive:{name:'🧬 วิวัฒนาการไม่สิ้นสุด',d:'แต่ละ DNA (สูงสุด 6) ATK +8% และลดดาเมจที่รับ 3% · ศัตรูชนิดใหม่ให้ DNA แน่นอน ชนิดเดิมมีโอกาส 40%'},
+  atkMul:h=>1+.08*(h.stk||0),dr:h=>.03*(h.stk||0),
+  blurb:'นักชีววิทยาจากดาวที่ดับไปแล้ว มันมาเก็บตัวอย่าง "ความทรงจำ" เพราะดาวของมันไม่เหลือใครให้จำ',quote:'บลอบ... มนุษย์แปลก เก็บความเจ็บปวดไว้ข้างๆ ความสุข ขอเก็บตัวอย่างได้ไหม',
+  skills:[
+   {id:'zo1',n:'หนวดเก็บตัวอย่าง',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[95,105,118])}% · เก็บ DNA · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.95,1.05,1.18]),{fx:'soulDrain',fxo:{palette:FXPAL.poison}});dnaUp(h,t);gain(1);}},
+   {id:'zo2',n:'กลายพันธุ์ฉับพลัน',c:1,t:'none',price:0,d:(h,l)=>`ฮีลตัวเอง ${L3(l,[12,15,18])}% +2% ต่อ DNA · DNA +1 · ATK +${L3(l,[20,25,30])}% 2 รอบ`,run:async(h,t,l)=>{SFX.heal();FX3D.rings(h,{r:70,ms:900,c:['#a0ff6a','#5ad0ff','#fff']});dnaUp(h,null,1,true);await healHero(h,h.maxHp*(L3(l,[.12,.15,.18])+.02*(h.stk||0)));addSt(h,'atkUp',L3(l,[.2,.25,.3]),2);}},
+   {id:'zo3',n:'ลอกแบบอาวุธ',c:2,t:'enemy',price:100,d:(h,l)=>`ใช้พลังของเป้าหมายตีมันเอง: ${L3(l,[120,140,160])}% ของ ATK มัน + ${L3(l,[70,78,86])}% ATK ซอร์บ`,run:async(h,t,l)=>{playFx('blinkOut',t,{palette:FXPAL.poison});await anim(h,'lunge',200);await dmgEnemy(t,t.atk*L3(l,[1.2,1.4,1.6])+atkOf(h)*L3(l,[.7,.78,.86]),{src:h});dnaUp(h,t);}},
+   {id:'zo4',n:'สนามชีวภาพ',c:3,t:'none',price:110,d:(h,l)=>`ศัตรูทุกตัวติดพิษ ${L3(l,[7,9,11])} + 35% ATK 3 รอบ · ทีมฟื้นฟู ${L3(l,[6,7,9])} 3 รอบ`,run:async(h,t,l)=>{SFX.dark();for(const e of liveE()){playFx('poisonCloud',e);addSt(e,'poison',Math.round(L3(l,[7,9,11])+atkOf(h)*.35),3,true);}for(const x of liveH())addSt(x,'regen',L3(l,[6,7,9]),3,true);await sleep(400);}},
+   {id:'zo5',n:'สิ่งมีชีวิตสมบูรณ์แบบ',c:5,t:'none',price:170,d:(h,l)=>`DNA +3 · ตีทุกตัว ${L3(l,[115,130,145])}% +10% ต่อ DNA · ฮีลตัวเอง 30%`,run:async(h,t,l)=>{
+     say('ซอร์บ: วิเคราะห์เสร็จสิ้น... บลอบ! วิวัฒนาการขั้นสุดท้าย!');dnaUp(h,null,3,true);FX3D.sphere(h,{r:90,ms:1300,c:['#a0ff6a','#5ad0ff']});FX3D.cube(liveE()[0]||h,{s:70,ms:1300,c:'#a0ff6a'});await sleep(G.fast?80:700);shake();
+     for(const e of liveE()){playFx('manaBurst',e,{palette:FXPAL.poison});dmgEnemy(e,atkOf(h)*(L3(l,[1.15,1.3,1.45])+.1*(h.stk||0)),{src:h,noCombo:1});}await healHero(h,h.maxHp*.3,true);await sleep(300);}},
+  ]};
+
+// ---- Count Dracula (✦✦): the public-domain vampire lord; blood 🩸 is both price and weapon ----
+HEROES.dracula={name:'เคานต์แดร็กคูล่า',role:'bloodlord',spr:'dracula',pal:{},hp:74,atk:11,price:0,gacha:true,gacha2:true,stkIco:'🩸',
+  passive:{name:'🩸 อมตะแห่งรัตติกาล',d:'HP ต่ำกว่า 30%: ดูดเลือดศัตรูทุกตัว 12% ของ HP สูงสุดตัวเอง (คลื่นละครั้ง) · โลหิต (สูงสุด 6) เพิ่ม ATK 5% ต่อแต้ม'},
+  atkMul:h=>1+.05*(h.stk||0),onWave:h=>{h.dracU=0;},
+  onHurt:async h=>{if(!h.dracU&&h.hp<h.maxHp*.3){h.dracU=1;say('แดร็กคูล่า: ...คิดว่าข้าจะตายง่ายๆ หรือ');for(const e of liveE()){playFx('soulDrain',e,{palette:FXPAL.blood});dmgEnemy(e,h.maxHp*.12,{src:h,noCombo:1,dot:'drac'});await healHero(h,h.maxHp*.12,true);}}},
+  blurb:'ท่านเคานต์ผู้มีชีวิตอยู่นานจนลืมว่าเคยรักใคร ครั้งนี้เขาตื่นมาเพราะมีคนขโมยความทรงจำนั้นไป',quote:'ข้าลืมหน้านางไปแล้ว แต่ยังจำได้ว่านางเกลียดเวลาข้ากินโดยไม่เช็ดปาก',
+  skills:[
+   {id:'dc1',n:'กรงเล็บรัตติกาล',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[95,105,118])}% ดูดเลือด 25% · โลหิต +1 · +1 แสง`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[.95,1.05,1.18]),{sfx:'dark',fx:'claw',fxo:{palette:FXPAL.blood},steal:.25});addStk(h,1);gain(1);}},
+   {id:'dc2',n:'พันธะโลหิต',c:0,t:'none',price:0,d:(h,l)=>`เสีย HP 12% · โลหิต +${L3(l,[2,3,3])} · +${L3(l,[1,1,2])} แสง · ท่าต่อไปคริแน่นอน`,run:async(h,t,l)=>{SFX.dark();const c=Math.min(h.hp-1,Math.round(h.maxHp*.12));h.hp-=c;floatTxt(h,`-${c}`,'hdmg');playFx('curse',h,{palette:FXPAL.blood});addStk(h,L3(l,[2,3,3]));gain(L3(l,[1,1,2]));h.critNext=true;await sleep(250);}},
+   {id:'dc3',n:'ฝูงค้างคาวราตรี',c:2,t:'none',price:100,d:(h,l)=>`ตีทุกตัว ${L3(l,[62,70,78])}% ดูดเลือด 20% + เลือดไหล ${L3(l,[4,5,6])}`,run:async(h,t,l)=>{BFX.rain({c:['#2a0a18','#ff2040'],n:30,ms:900,kind:'soul'});await aoeE(h,L3(l,[.62,.7,.78]),{sfx:'dark',fx:'claw',fxo:{palette:FXPAL.blood},steal:.2,each:e=>addSt(e,'bleed',L3(l,[4,5,6]),3,true)});}},
+   {id:'dc4',n:'เนตรสะกดวิญญาณ',c:2,t:'enemy',price:100,d:(h,l)=>`ตี ${L3(l,[70,80,90])}% + มึน + เปราะ ${L3(l,[18,22,26])}% 2 รอบ`,run:async(h,t,l)=>{BFX.tint('#a01028',400);await hitE(h,t,L3(l,[.7,.8,.9]),{sfx:'dark',fx:'curse',fxo:{palette:FXPAL.blood}});stunE(t);addSt(t,'vuln',L3(l,[.18,.22,.26]),2);}},
+   {id:'dc5',n:'ราตรีแห่งทรานซิลเวเนีย',c:5,t:'none',price:170,d:(h,l)=>`ใช้โลหิตทั้งหมด: กระหน่ำ ${L3(l,[5,5,6])} + โลหิต ครั้ง ครั้งละ ${L3(l,[46,51,55])}% ดูดเลือด 25% · ATK +25% 2 รอบ`,run:async(h,t,l)=>{
+     const n=L3(l,[5,5,6])+(h.stk||0),A=atkOf(h);h.stk=0;updateUnit(h);say('แดร็กคูล่า: จันทร์แดงขึ้นแล้ว... ได้เวลาอาหารค่ำของปราสาทข้า');BFX.tint('#5a0014',1400);FX3D.vortex(liveE()[0]||h,{r:150,ms:1600,c:['#ff2040','#5a0014','#ff9ab0']});await sleep(G.fast?80:400);
+     for(let i=0;i<n;i++){const e=pick(liveE());if(!e)break;playFx('claw',e,{palette:FXPAL.blood});await dmgEnemy(e,A*L3(l,[.46,.51,.55]),{src:h,noCombo:1,steal:.25});}shake();addSt(h,'atkUp',.25,2);}},
+  ]};
+
+// ---- Rattikan: soul reaper, releases her scythe in stages; the last form burns out ----
+const relSet=(h,n,r)=>{h.rel=n;h.relR=r||0;h.m3key=n?'rattikan'+n:null;updateUnit(h);};
+HEROES.rattikan={name:'รัตติกานต์',role:'soulreaper',spr:'rattikan',pal:{},hp:60,atk:11,price:0,joinAt:45,crit:.12,stkIco:'💠',
+  passive:{name:'💠 แรงดันวิญญาณ',d:'ตีหรือเก็บศัตรูได้แรงดัน (สูงสุด 6) · ร่างจันทร์เงิน ATK +20% · ร่างสุสานดารา ATK +45% 3 รอบ แล้วกลับร่างเดิมและอ่อนล้า'},
+  atkMul:h=>h.rel===2?1.45:h.rel===1?1.2:1,onAnyKill:(k,e,src)=>{if(src===k&&(k.stk||0)<6){k.stk=(k.stk||0)+1;updateUnit(k);}},
+  badge:h=>h.rel===2?`👑${h.relR}`:h.rel===1?'🌙':'',
+  onRound:async h=>{if(h.rel===2&&--h.relR<=0){relSet(h,0);h.stk=0;floatTxt(h,'💤 อ่อนล้า','info');say('รัตติกานต์: ...ราตรีจบลงแล้ว');}},
+  blurb:'ยมทูตฝึกหัดผู้ไม่ยอมเก็บวิญญาณที่ยังมีคนรอ เธอถูกถอดชื่อออกจากบัญชียมทูตเพราะเหตุนั้น',quote:'ความตายไม่ได้น่ากลัว ที่น่ากลัวคือไม่มีใครมาส่ง... ข้าถึงมาไง',
+  skills:[
+   {id:'rk1',n:'เคียวเก็บดารา',c:0,t:'enemy',price:0,d:(h,l)=>`ตี ${L3(l,[95,105,118])}% · แรงดัน +1 · +1 แสง · ร่างสุสานดารา: คลื่นเคียวโดนตัวอื่น 45%`,run:async(h,t,l)=>{const m=L3(l,[.95,1.05,1.18]);await hitE(h,t,m,{sfx:'dark',fx:'spinSlash',fxo:{palette:FXPAL.reap}});if(h.rel===2)for(const e of liveE())if(e!==t){playFx('spinSlash',e,{palette:FXPAL.reap});dmgEnemy(e,atkOf(h)*m*.45,{src:h,noCombo:1});}addStk(h,1);gain(1);}},
+   {id:'rk2',n:'กระดิ่งส่งวิญญาณ',c:1,t:'none',price:0,d:(h,l)=>`แรงดัน +2 · ศัตรูทุกตัวอ่อนแรง ${L3(l,[15,18,22])}% 2 รอบ · ฮีลคน HP น้อยสุด ${L3(l,[10,13,16])}`,run:async(h,t,l)=>{SFX.song();BFX.ring(h,{c:['#8ab0ff','#fff'],r:200});addStk(h,2);liveE().forEach(e=>addSt(e,'weak',L3(l,[.15,.18,.22]),2,true));const w=lowestHero();if(w)await healHero(w,L3(l,[10,13,16]));}},
+   {id:'rk3',n:'ปลดโซ่ขั้นแรก: จันทร์เงิน',c:1,t:'none',price:100,d:(h,l)=>h.rel?`อยู่ในร่างปลดผนึกแล้ว: แรงดัน +2 และเกราะ ${L3(l,[14,18,22])}`:`ใช้แรงดัน 3: แปลงเป็นร่างจันทร์เงิน (ATK +20% จนจบบท) + เกราะ ${L3(l,[14,18,22])} · แรงดันไม่พอ: ได้แรงดัน +2`,run:async(h,t,l)=>{
+     if(!h.rel&&(h.stk||0)>=3){h.stk-=3;flash('#c8dcff');FX3D.rings(h,{r:110,ms:1200,c:['#8ab0ff','#fff','#5a7aff']});BFX.rays(h,{c:['#c8dcff','#fff'],ms:1000});relSet(h,1);say('รัตติกานต์: โซ่เส้นแรก... ขาด จันทร์เงินส่องทาง');addBarrier(h,L3(l,[14,18,22]));}else{addStk(h,2);if(h.rel)addBarrier(h,L3(l,[14,18,22]));}await sleep(350);}},
+   {id:'rk4',n:'ตัดเส้นชะตา',c:2,t:'enemy',price:110,d:(h,l)=>`ตี ${L3(l,[140,155,170])}% · ถ้าหลังตี HP เหลือต่ำกว่า ${L3(l,[20,25,30])}% (ไม่ใช่บอส): เก็บวิญญาณทันที · บอส HP ต่ำกว่าครึ่ง: แรงขึ้น 40%`,run:async(h,t,l)=>{await hitE(h,t,L3(l,[1.4,1.55,1.7])*(t.big&&t.hp<t.maxHp/2?1.4:1),{sfx:'dark',fx:'spinSlash',fxo:{palette:FXPAL.reap}});if(t.hp>0&&!t.big&&!t.boss2&&t.hp<t.maxHp*L3(l,[.2,.25,.3])){floatTxt(t,'✂️ ขาด!','info');await dmgEnemy(t,t.hp+t.block+99,{src:h,noCombo:1,pierce:1});}}},
+   {id:'rk5',n:'ปลดผนึกสุดท้าย: สุสานหมื่นดารา',c:5,t:'none',price:0,d:(h,l)=>`ใช้แรงดันทั้งหมด: แปลงร่างสุสานดารา 3 รอบ · ตีทุกตัว ${L3(l,[105,118,130])}% +12% ต่อแรงดัน`,run:async(h,t,l)=>{
+     const n=h.stk||0;h.stk=0;relSet(h,2,3);say('รัตติกานต์: ดวงดาวทุกดวงคือป้ายหลุมศพ... จงหลับใต้แสงของมัน');BFX.tint('#0a0824',1400);FX3D.warp({ms:1200,c:['#ffd34e','#c8dcff','#fff']});FX3D.vortex(h,{r:170,ms:1700,c:['#ffd34e','#a08aff','#fff']});await sleep(G.fast?80:700);shake();
+     for(const e of liveE()){playFx('pillar',e,{palette:FXPAL.reap});dmgEnemy(e,atkOf(h)*(L3(l,[1.05,1.18,1.3])+.12*n),{src:h,noCombo:1});}await sleep(450);}},
+  ]};
+
+Object.assign(ST_LABEL,{clue:'🔎 เบาะแส'});
+Object.assign(ROLES,{
+  detective:{n:'แครี่นักสืบ',c:'#ffd98a',d:'เก็บเบาะแสบนศัตรูแล้วปิดคดีด้วยดาเมจมหาศาล อ่านท่าศัตรูให้อ่อนแรง'},
+  taoist:{n:'เมจนักพรตเต๋า',c:'#ffb83a',d:'ยันต์ห้าธาตุหมุนวน แต่ละธาตุให้ผลต่างกัน ทั้งฮีล เกราะ ไหม้ เปราะ และแสง'},
+  sealninja:{n:'แอสซาซินผนึกมือ',c:'#18e0b0',d:'ประทับตราไฟ ลม สายฟ้า แล้วผสมเป็นท่าไม้ตาย 5 แบบ'},
+  puppeteer:{n:'ซัพพอร์ตเชิดหุ่น',c:'#ff8ad0',d:'หุ่นเบลล่ารับดาเมจแทนทีม ชักใยศัตรูให้ตีกันเอง'},
+  siegebot:{n:'แทงค์ป้อมปืน',c:'#3ae0ff',d:'โดรนยิงเองทุกรอบ ยั่วยุ แจกเกราะ และยิงเลเซอร์ทะลุโล่'},
+  adaptalien:{n:'✦✦ เมจวิวัฒน์',c:'#a0ff6a',d:'เก็บ DNA ศัตรูแล้ววิวัฒนาการแรงขึ้นเรื่อยๆ ยืมพลังศัตรูมาตีมันเอง'},
+  bloodlord:{n:'✦✦ ไฟท์เตอร์ราชาโลหิต',c:'#ff4060',d:'จ่ายเลือดแลกพลัง ดูดเลือดคืน และไม่ยอมตายง่ายๆ'},
+  soulreaper:{n:'แอสซาซินยมทูต',c:'#8ab0ff',d:'สะสมแรงดันวิญญาณแล้วปลดผนึกเคียว 2 ขั้น ตัดเส้นชะตาศัตรูเลือดน้อย'},
+});
+REG.night='🕯️ นครราตรีที่สิบสาม';
+Object.assign(LORE,{
+ sleuth:{r:'night',s:'อัครรับแต่คดีคนหายที่ไม่มีใครแจ้ง เพราะเขาคือคนเดียวที่ยังจำหน้าของคนเหล่านั้นได้ สมุดบันทึกของเขามีชื่อสามร้อยสิบสองชื่อที่โลกยืนยันว่าไม่เคยมีตัวตน และชื่อแรกในสมุดคือ "ไพลิน"',rel:[['kairo','ผู้ว่าจ้างที่ไม่รู้ตัวว่าเคยมาจ้างเขา'],['raoul','นักล่าค่าหัวที่แลกข่าวกันประจำ'],['elio','พยานปากสำคัญที่พูดความจริงผ่านหุ่น']]},
+ deming:{r:'night',s:'เต๋อหมิงสั่นกระดิ่งนำวิญญาณหลงทางกลับบ้านมาห้าสิบปี จนคืนหนึ่งมีวิญญาณมาขอให้ส่ง แต่ไม่มีบ้านหลังไหนจำพวกเขาได้ เขาจึงเดินตามเสียงกระดิ่งมาถึงนครที่ไม่มีในแผนที่',rel:[['rattikan','ยมทูตที่แย่งวิญญาณกันส่งมาตลอด'],['abel','บาทหลวงที่ดื่มชาถกเรื่องชีวิตหลังความตายด้วยกัน'],['lin','หลานศิษย์จากยอดเขาเดียวกัน']]},
+ saika:{r:'night',s:'เช้าวันหนึ่งไซคาตื่นมาแล้วทั้งหมู่บ้านถามว่าเธอเป็นใคร แม้แต่อาจารย์ที่สอนผนึกมือให้เธอ เธอไม่โกรธ เธอแค่อยากรู้ว่าใครขโมยชื่อของเธอไป',rel:[['kaira','รุ่นพี่ต่างหมู่บ้านคนเดียวที่ยังทักเธอถูก'],['yuki','คู่ซ้อมที่จำท่าเธอได้แต่จำหน้าไม่ได้'],['sleuth','นักสืบที่มีชื่อเธอจดไว้ก่อนที่เธอจะถูกลืม']]},
+ elio:{r:'night',s:'เอลิโอเก็บหุ่นที่ถูกทิ้งมาซ่อม และให้มันแสดงเรื่องของเจ้าของเก่าที่ไม่มีใครจำได้ เบลล่าคือหุ่นตัวแรก ในตัวมันมีเสียงของเด็กคนหนึ่งที่เขาไม่กล้าบอกใครว่าเป็นลูกสาวของเขา',rel:[['marvo','นักมายากลที่เคยเปิดแสดงโรงเดียวกัน'],['mirage','หุ่นที่มีหัวใจ ผู้ที่เบลล่าอยากเป็นเหมือน'],['sentry','ยามเฝ้าโรงงานที่เบลล่าถูกสร้าง']]},
+ sentry:{r:'night',s:'เซนทรี-07 คือหุ่นยามรุ่นสุดท้ายของโรงงานหุ่น คำสั่งสุดท้ายของมันคือปกป้องทุกคนหลังประตู ไม่มีใครบอกมันว่าหลังประตูนั้นว่างเปล่ามาสิบปีแล้ว หรือบางทีมันอาจรู้ แต่เลือกจะไม่จำ',rel:[['alpha9','หุ่นกู้ภัยที่มันเรียกว่า "น้อง"'],['pip','ช่างที่ขอเปิดฝาหลังมันทุกครั้งที่เจอ'],['elio','ผู้มาเยือนคนเดียวที่ทักทายมันทุกเช้า']]},
+ zorb:{r:'night',s:'ดาวบ้านเกิดของซอร์บถูกออร์บิสกลืนไปก่อนที่ใครจะช่วยทัน มันเก็บตัวอย่างความทรงจำจากทุกดวงดาว เพราะเชื่อว่าถ้าเก็บได้มากพอ มันจะประกอบดาวของมันขึ้นมาใหม่ได้',rel:[['comet','มนุษย์คนแรกที่ไม่ยิงใส่มัน'],['vega','นักดาราศาสตร์ที่ยังเก็บภาพดาวของมันไว้'],['zorb','มันนับตัวเองเป็นเพื่อนด้วย เพราะเหลืออยู่คนเดียว']]},
+ dracula:{r:'night',s:'ท่านเคานต์จากเทือกเขาคาร์เพเทียนหลับอยู่ในโลงมาหลายร้อยปี เขาตื่นขึ้นเพราะฝันถึงผู้หญิงคนเดิมทุกคืน แล้ววันหนึ่งในฝันนั้นเธอไม่มีใบหน้าอีกต่อไป มีคนขโมยมันไปทำเชื้อไฟ และเขาจะเอาคืน',rel:[['vamp','ญาติห่างๆ ที่เขาบอกว่าแต่งตัวเรียบเกินไป'],['garrow','คู่ดวลหมากรุกที่ค้างกระดานมาแปดสิบปี'],['morus','หมอที่เขาฝากซื้อเลือดประจำ']]},
+ rattikan:{r:'night',s:'รัตติกานต์ถูกสั่งให้เก็บวิญญาณของผู้ถูกลืม แต่บัญชียมทูตไม่มีชื่อพวกเขา เธอจึงรู้ว่ามีใครบางคนกำลังเผาคนทั้งเป็นให้หายไปจากโลก เมื่อเธอไม่ยอมเงียบ ชื่อของเธอก็ถูกขีดฆ่าออกจากบัญชีไปด้วย',rel:[['mortis','หัวหน้าที่แกล้งทำเป็นไม่เห็นว่าเธอหนี'],['kalon','พัศดีที่ให้เธอยืมตะเกียงดวงแรก'],['deming','นักพรตที่ช่วยส่งวิญญาณแทนเธอ']]},
+});
+LORE.zorb.rel[2]=['aether','นักปราชญ์ที่เสียดาวบ้านเกิดไปเหมือนกัน'];
+Object.assign(TAGS,{sleuth:'เบาะแสสะสม · อ่อนแรง · ปิดคดี',deming:'5 ธาตุหมุนวน · เกราะ · มึน',saika:'ผสมตรา 5 แบบ · คริ · หลบ',elio:'หุ่นรับแทน · ชักใยศัตรู · เกราะ',sentry:'โดรนยิงเอง · ยั่วยุ · ทะลุโล่',zorb:'DNA สะสม · ยืมพลังศัตรู · พิษ',dracula:'จ่ายเลือด · ดูดเลือด · ตีรัว',rattikan:'แปลงร่าง 2 ขั้น · เก็บวิญญาณ · ตีหมู่'});
+const P7_HEROES=['sleuth','deming','saika'];
+Object.assign(PW,{sleuth:1.3,saika:1.25,rattikan:1.2,dracula:1.05,sentry:.95,deming:.8,elio:.85,zorb:.95});for(const k in PW)if(HEROES[k])HEROES[k].pw=PW[k];
+
 const P3_HEROES=['lin','garrow','sera'],GACHA_HEROES=['ignis','mortis','astra','goki'];
 
 // each part-2 chapter cleared unlocks one of these heroes (stage index -> hero)
-const UNLOCK_AT={7:'muay',8:'hunter',9:'violet',10:'blaze',11:'bastion',12:'jungle',13:'fairy',14:'kaira',15:'chrono',17:['drago','marvo','silk'],18:['raiden','runar','lupa'],19:['kenji','raoul','scarlet'],20:['stella','mirage','iris'],21:['kalon','vesper'],24:'charos',25:'phrai',29:['navin','abel'],30:'torque',31:'boruk',32:['mika','hana'],33:'rio',35:'vega',36:'orion',37:'kira'};
+const UNLOCK_AT={7:'muay',8:'hunter',9:'violet',10:'blaze',11:'bastion',12:'jungle',13:'fairy',14:'kaira',15:'chrono',17:['drago','marvo','silk'],18:['raiden','runar','lupa'],19:['kenji','raoul','scarlet'],20:['stella','mirage','iris'],21:['kalon','vesper'],24:'charos',25:'phrai',29:['navin','abel'],30:'torque',31:'boruk',32:['mika','hana'],33:'rio',35:'vega',36:'orion',37:'kira',41:'elio',42:'sentry'};
 Object.entries(UNLOCK_AT).forEach(([i,id])=>[].concat(id).forEach(x=>HEROES[x].unlockAt=+i));
-const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren','marvo','runar','raoul','silk','mirage','lupa','scarlet','kalon','vesper','iris','themis','charos','phrai','peach','kailai','rosa','navin','abel','torque','boruk','mika','hana','rio','comet','sirius','nova','vega','orion','kira','pharaoh','vamp','jack','aegis','chef','muay','hunter','violet','blaze','bastion','jungle','fairy','kaira','chrono','lin','garrow','sera','drago','raiden','kenji','stella','ignis','mortis','astra','goki','kaiser','yoru','aether','alpha9','morus','marina','nebula','eclipse'];
-function heroLocked(d){return d.gacha||(d.p6&&!G.p6)||(d.p5&&!G.p5)||(d.p4&&!G.p4)||(d.p3&&!G.p3)||(d.p2&&!G.p2)||(d.unlockAt!=null&&!(G.stage>d.unlockAt));}
-function lockText(d){return d.gacha2?'💎 ได้จากตู้คริสตัลมิติเท่านั้น (หลังจบภาค 3)':d.gacha?'🎰 ได้จากตู้กาชาเท่านั้น':d.p6?'🔒 เข้าร่วมฟรีเมื่อจบภาค 5':d.p5?'🔒 เข้าร่วมฟรีเมื่อจบภาค 4':d.p4?'🔒 เข้าร่วมฟรีเมื่อจบภาค 3':d.p3?'🔒 เข้าร่วมฟรีเมื่อจบภาค 2':d.p2?'🔒 ปลดล็อกเมื่อจบภาค 1 (บทที่ 7)':`🔒 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} (ภาค ${d.unlockAt>P5_LAST?6:d.unlockAt>P4_LAST?5:d.unlockAt>P3_LAST?4:d.unlockAt>P2_LAST?3:2})`;}
+const HERO_ORDER=['kairo','mint','noa','barak','yuki','lyra','morg','pip','haru','ren','marvo','runar','raoul','silk','mirage','lupa','scarlet','kalon','vesper','iris','themis','charos','phrai','peach','kailai','rosa','navin','abel','torque','boruk','mika','hana','rio','comet','sirius','nova','vega','orion','kira','sleuth','deming','saika','elio','sentry','rattikan','pharaoh','vamp','jack','aegis','chef','muay','hunter','violet','blaze','bastion','jungle','fairy','kaira','chrono','lin','garrow','sera','drago','raiden','kenji','stella','ignis','mortis','astra','goki','kaiser','yoru','aether','alpha9','morus','marina','nebula','eclipse','zorb','dracula'];
+function heroLocked(d){return d.gacha||(d.p7&&!G.p7)||d.joinAt!=null||(d.p6&&!G.p6)||(d.p5&&!G.p5)||(d.p4&&!G.p4)||(d.p3&&!G.p3)||(d.p2&&!G.p2)||(d.unlockAt!=null&&!(G.stage>d.unlockAt));}
+function lockText(d){return d.gacha2?'💎 ได้จากตู้คริสตัลมิติเท่านั้น (หลังจบภาค 3)':d.gacha?'🎰 ได้จากตู้กาชาเท่านั้น':d.joinAt!=null?`🔒 เข้าร่วมฟรีเมื่อจบ${STAGES[d.joinAt-1].name.split('·')[0].trim()} (ภาค 7)`:d.p7?'🔒 เข้าร่วมฟรีเมื่อจบภาค 6':d.p6?'🔒 เข้าร่วมฟรีเมื่อจบภาค 5':d.p5?'🔒 เข้าร่วมฟรีเมื่อจบภาค 4':d.p4?'🔒 เข้าร่วมฟรีเมื่อจบภาค 3':d.p3?'🔒 เข้าร่วมฟรีเมื่อจบภาค 2':d.p2?'🔒 ปลดล็อกเมื่อจบภาค 1 (บทที่ 7)':`🔒 ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()} (ภาค ${d.unlockAt>P6_LAST?7:d.unlockAt>P5_LAST?6:d.unlockAt>P4_LAST?5:d.unlockAt>P3_LAST?4:d.unlockAt>P2_LAST?3:2})`;}
 const GUARD={id:'guard',n:'ตั้งรับ',c:0,t:'none',d:()=>'รับดาเมจครึ่งเดียวรอบนี้ · +1 แสง',run:async h=>{SFX.shield();h.guard=true;playFx('shieldBlock',h);gain(1);floatTxt(h,'🛡️ ตั้งรับ','info');say(`${h.name}ตั้งรับ`);await sleep(250);}};
 const POTION={id:'potion',n:'ยาฟื้นฟู',c:0,t:'ally',potion:1,d:()=>'ฮีลเพื่อน 30 HP (ใช้ยา 1 ขวด)',run:async(h,t)=>{await healHero(t,30);say(`${h.name}ใช้ยาฟื้นฟูกับ${t.name}`);}};
 const skillCost=lv=>lv===1?60:130; // upgrade price to lv2 / lv3
@@ -2533,6 +2817,78 @@ const P6_INTRO=[
  ['nar','✨ <b>ฮีโร่ใหม่ 8 คน</b> พร้อมเอฟเฟกต์ 3D: ดาวเคราะห์หมุน วงโคจร กาแล็กซี วาร์ป และกล้องเอียงตอนปล่อยท่าไม้ตาย · ✦✦ ใหม่ในตู้คริสตัล: เนบิวลา และเอคลิปส์'],
 ];
 
+// ---- part 7: the city of the thirteenth hour ----
+Object.assign(EN,{
+  forgotten:{name:'ผู้ถูกลืม',spr:'m_forgot',pal:{},hp:62,atk:15,gold:44,
+    ai:e=>wpick([[5,()=>I.atk(e.atk*1.1,'มือที่ไขว่คว้า')],[3,()=>I.drain(e.atk*.65,'ถามหาชื่อตัวเอง')],[2,()=>I.multi(e.atk*.5,2,'กอดไม่ยอมปล่อย')]])},
+  lampguard:{name:'ยามตะเกียงดับ',spr:'m_lamp',pal:{},hp:76,atk:15,gold:46,
+    ai:e=>[()=>I.atk(e.atk*1.2,'หอกแสงไหม้'),()=>I.def(28,'ปิดบานตะเกียง'),()=>I.aoe(e.atk*.6,'เปิดบานตะเกียง')][e.turn%3]()},
+  clockdoll:{name:'ตุ๊กตาไขลาน',spr:'m_doll',pal:{},hp:56,atk:16,gold:46,
+    ai:e=>wpick([[5,()=>I.multi(e.atk*.42,3,'มีดสามจังหวะ')],[3,()=>I.leech(e.atk*.85,'ขอเวลาหน่อยนะ')],[2,()=>I.def(20,'ไขลานใหม่')]])},
+  echo13:{name:'เสียงสะท้อนวัยเด็ก',spr:'m_echo',pal:{},hp:50,atk:15,gold:44,
+    ai:e=>wpick([[4,()=>I.drain(e.atk*.7,'เล่นด้วยกันอีกไหม')],[3,()=>I.aoe(e.atk*.55,'เสียงร้องไห้')],[3,()=>I.heal(28,'เพลงกล่อม')]])},
+  clockwarden:{name:'ผู้คุมเข็มที่สิบสาม',spr:'m_warden',pal:{},hp:1120,atk:26,big:true,gold:260,nova:60,novaName:'ตีสิบสาม',
+    ai:e=>[()=>I.atk(e.atk*1.25,'เข็มสั้นฟาด'),()=>I.multi(e.atk*.36,5,'เข็มวินาที'),()=>I.def(50,'หยุดเวลา'),()=>I.drain(e.atk*.8,'ริบเวลาที่เหลือ'),()=>I.charge('เข็มทุกเล่มชี้เลขสิบสาม')][e.turn%5]()},
+  protozero:{name:'ต้นแบบศูนย์',spr:'m_proto',pal:{},hp:1160,atk:26,big:true,gold:260,nova:61,novaName:'ลบทั้งโรงงาน',
+    ai:e=>[()=>I.multi(e.atk*.45,4,'ปืนกลเตาหลอม'),()=>I.atk(e.atk*1.3,'เลื่อยวงเดือน'),()=>I.def(54,'ปิดผนึกเกราะ'),()=>I.venom(e.atk*.75,13,'น้ำมันเดือด'),()=>I.charge('นับถอยหลังลบข้อมูล')][e.turn%5]()},
+  darkkairo:{name:'ไคโรที่เลือกลืม',spr:'m_dark',pal:{},hp:1160,atk:27,big:true,gold:270,nova:62,novaName:'ตะเกียงที่ไม่เคยจุด',
+    ai:e=>[()=>I.atk(e.atk*1.3,'ดาบแห่งความเสียใจ'),()=>I.leech(e.atk*.9,'ขอยืมความกล้า'),()=>I.def(56,'โล่ที่ปกป้องแค่ตัวเอง'),()=>I.multi(e.atk*.5,3,'ฟันใส่เงา'),()=>I.charge('ดับตะเกียงในใจ')][e.turn%5]()},
+  pailin:{name:'ไพลิน ผู้ถูกลืมคนแรก',spr:'m_pailin',pal:{},hp:1190,atk:26,big:true,gold:270,nova:62,novaName:'วันเกิดที่ไม่มีใครมา',
+    ai:e=>[()=>I.drain(e.atk*.9,'พี่จำหนูได้ไหม'),()=>I.aoe(e.atk*.62,'ฝนดอกไม้กระดาษ'),()=>I.heal(80,'กอดตุ๊กตา'),()=>I.multi(e.atk*.48,3,'ชิงช้าที่ว่างเปล่า'),()=>I.charge('เป่าเทียนทั้งเมือง')][e.turn%5]()},
+  memflame:{name:'เปลวความทรงจำ',spr:'m_flame',pal:{},hp:135,atk:19,gold:0,boss2:true,
+    ai:e=>wpick([[6,()=>I.atk(e.atk,'ภาพที่ไหม้')],[4,()=>I.venom(e.atk*.6,9,'ขี้เถ้าของเมื่อวาน')]])},
+  arun:{name:'อรุณ ผู้พิทักษ์ตะเกียงคนแรก',spr:'m_arun',pal:{},hp:2050,atk:29,big:true,boss:'arun',gold:0,nova:67,novaName:'รุ่งอรุณที่ไม่มีวันมา',summon:'memflame',phaseAtk:5,phaseSay:'อรุณบีบตะเกียงจนแตก! เปลวไฟของคนนับหมื่นลุกท่วมร่างเขา!',
+    ai:e=>e.phase2
+      ?[()=>I.multi(e.atk*.5,4,'ดาบพันอรุณ'),()=>I.aoe(e.atk*.8,'เผาชื่อทุกชื่อ'),()=>I.leech(e.atk*1.1,'กลืนความทรงจำ'),()=>I.drain(e.atk,'ดับแสงของเจ้า'),()=>I.charge('รวมแสงของทุกคนที่ถูกลืม')][e.turn%5]()
+      :[()=>I.atk(e.atk*1.25,'ดาบรุ่งสาง'),()=>I.def(58,'ปฏิญาณผู้พิทักษ์'),()=>I.aoe(e.atk*.65,'แสงแรก'),()=>I.drain(e.atk*.9,'ทวงเชื้อไฟ'),()=>I.charge('ยกตะเกียงดวงแรก')][e.turn%5]()},
+  // side bosses
+  mirrorcount:{name:'เงาไร้ใบหน้าในกระจก',spr:'dracula',pal:{},hp:1000,atk:24,big:true,gold:180,nova:56,novaName:'ห้องกระจกแตก',
+    ai:e=>[()=>I.leech(e.atk,'ดูดเงาเลือด'),()=>I.multi(e.atk*.45,4,'เศษกระจก'),()=>I.def(44,'หายเข้ากระจก'),()=>I.aoe(e.atk*.6,'สะท้อนกลับ'),()=>I.charge('ก้าวออกจากกระจก')][e.turn%5]()},
+});
+Object.assign(WHO,{
+  arun:{name:'อรุณ',spr:'m_arun',pal:{},color:'#ffd98a'},pailin:{name:'ไพลิน',spr:'m_pailin',pal:{},color:'#c0a0ff'},dkairo:{name:'ไคโรที่เลือกลืม',spr:'m_dark',pal:{},color:'#ff6a8a'},
+  cwarden:{name:'ผู้คุมเข็มที่สิบสาม',spr:'m_warden',pal:{},color:'#ffd34e'},proto:{name:'ต้นแบบศูนย์',spr:'m_proto',pal:{},color:'#ff5a5a'},forgot:{name:'ผู้ถูกลืม',spr:'m_forgot',pal:{},color:'#a0b0d0'},mcount:{name:'เงาในกระจก',spr:'dracula',pal:{},color:'#ff4060'},
+});
+STAGES.push(
+ {name:'บทที่ 42 · นาฬิกาตีสิบสาม',th:'hd_city',bg:'linear-gradient(#05060f,#141a34 55%,#2a2440)',
+  waves:[['forgotten','echo13'],['forgotten','lampguard','forgotten']],
+  pre:[['nar','เมืองนี้ไม่มีในแผนที่ ทุกหน้าต่างเปิดไฟ แต่ไม่มีเสียงพูดคุยสักคำ'],['sleuth','ยินดีต้อนรับสู่นครราตรีที่สิบสาม ที่ที่คนถูกลืมมาอยู่ด้วยกัน'],['forgot','...ช่วยเรียกชื่อฉันที... ใครก็ได้... ฉันจำไม่ได้แล้วว่าฉันชื่ออะไร'],['kairo','เราต้องช่วยพวกเขา... แต่ทำไมทุกคนในเมืองนี้ถึงมองข้าแบบนั้น']],
+  post:[['elio','อย่าตีหุ่นของผมนะ! ...อ้อ คนเป็นนี่ นานแล้วที่ไม่ได้เจอคนเป็น'],['elio','เบลล่าบอกว่าคุณถือตะเกียง เธอกลัวมัน เธอบอกว่า... ข้างในมันมีเสียงคนร้อง'],['sleuth','(จดลงสมุด) พยานปากที่หนึ่ง: หุ่นไม้'],['nar','🪆 <b>เอลิโอ (ซัพพอร์ตเชิดหุ่น)</b> พร้อมเข้าร่วมแล้ว (จ้างได้ที่ค่ายพัก)']]},
+ {name:'บทที่ 43 · หอนาฬิกาที่ไม่ยอมเดิน',th:'hd_clock',bg:'linear-gradient(#0a0806,#2a1e14 55%,#3a2a1a)',
+  waves:[['clockdoll','lampguard'],['clockdoll','clockwarden']],
+  pre:[['chrono','เวลาที่นี่หยุดอยู่ที่ชั่วโมงที่สิบสาม... ชั่วโมงที่ไม่มีใครจำได้ว่าเคยเกิดขึ้น'],['cwarden','ผู้มีชื่อ... ห้ามผ่าน ที่นี่สงวนไว้สำหรับผู้ที่ถูกเผาชื่อไปแล้ว'],['deming','เผาชื่อ? ท่านพูดว่าเผา... ใครเป็นคนจุดไฟ'],['cwarden','พวกเจ้า... ก็ถือมันอยู่ในมือนี่ไง']],
+  post:[['sleuth','ผมเรียงคดีคนหายตามวันที่แล้ว ทุกคดีเกิดในคืนที่ตะเกียงสุริยะสว่างขึ้น ทุกคดี'],['mint','หมายความว่าไง... ทุกครั้งที่เราชนะ มีคนหายไปงั้นเหรอ'],['noa','...เป็นไปไม่ได้ แสงของเราช่วยคน ไม่ใช่...'],['sentry','แจ้งเตือน: ตรวจพบผู้มาเยือนกลุ่มแรกในรอบ 3,652 วัน ขอต้อนรับ และขอร่วมทาง'],['nar','🛸 <b>เซนทรี-07 (แทงค์ป้อมปืน)</b> พร้อมเข้าร่วมแล้ว']]},
+ {name:'บทที่ 44 · โรงงานผลิตความทรงจำปลอม',th:'hd_factory',bg:'linear-gradient(#0a0406,#2a1018 55%,#401a1a)',
+  waves:[['clockdoll','clockdoll','echo13'],['lampguard','protozero']],
+  pre:[['elio','ที่นี่ผลิตความทรงจำปลอม พอคนหาย เขาก็ส่งของปลอมไปเติมช่องว่าง ครอบครัวจะได้ไม่สงสัย'],['pip','งั้น... พ่อแม่ของข้า ที่ข้าจำได้ลางๆ ล่ะ'],['proto','คำสั่ง: ลบผู้ตั้งคำถาม'],['sentry','คำสั่งขัดแย้งกับหน้าที่ปกป้อง... เลือกแล้ว ขอปกป้อง']],
+  post:[['sleuth','เจอสมุดบัญชีแล้ว รายชื่อเรียงตามวัน... หน้าแรก วันแรกที่หมู่บ้านปลายเทียนจุดตะเกียง'],['kairo','มีชื่อเดียว... "ไพลิน"'],['nar','ไคโรอ่านชื่อนั้นซ้ำอีกครั้ง มือของเขาสั่น แต่เขาไม่รู้ว่าทำไม'],['kairo','ข้าไม่รู้จักคนชื่อนี้... แล้วทำไมข้าถึงร้องไห้']]},
+ {name:'บทที่ 45 · ห้องกระจกของคนที่เลือกลืม',th:'hd_mirror',bg:'linear-gradient(#04060e,#101a34 55%,#1c2450)',
+  waves:[['forgotten','echo13','forgotten'],['echo13','darkkairo']],
+  pre:[['dkairo','ในที่สุดก็มา ข้ารอมาสิบปี... ข้าคือส่วนที่เจ้าตัดทิ้งไป'],['kairo','เจ้าโกหก ข้าไม่เคยทิ้งใคร!'],['dkairo','งั้นตอบมา ทำไมบ้านเจ้ามีเก้าอี้สามตัว ทั้งที่เจ้าอยู่กับแม่แค่สองคน'],['kairo','...'],['dkairo','คืนนั้นตะเกียงขอเชื้อไฟ มีคนยื่นมือไปแทนเจ้า และเจ้าก็ยอม']],
+  post:[['kairo','ไพลิน... น้องสาวของข้า นางเอามือข้าออกจากไฟ แล้วบอกว่า "พี่ต้องเป็นคนถือตะเกียงนะ"'],['rattikan','ข้าคือยมทูตที่ถูกส่งมาเก็บวิญญาณนางคืนนั้น แต่บัญชีไม่มีชื่อ ข้าเลยไม่ยอมเก็บ... จนถูกขีดชื่อทิ้งไปด้วย'],['rattikan','นางยังอยู่ ไพลินยังไม่ตาย แต่นางลืมไปแล้วว่ารอใคร'],['kairo','พาข้าไปหานาง ได้โปรด'],['nar','💠 <b>รัตติกานต์ (แอสซาซินยมทูต)</b> เข้าร่วมทีมฟรี!']]},
+ {name:'บทที่ 46 · สนามเด็กเล่นของคนที่ไม่มีใครมารับ',th:'hd_park',bg:'linear-gradient(#0a0618,#241a44 55%,#4a3060)',
+  waves:[['echo13','clockdoll','echo13'],['echo13','pailin']],
+  pre:[['pailin','ห้ามเข้ามา... หนูรออยู่ หนูรอพี่ชาย'],['kairo','ไพลิน พี่เอง พี่ไคโร พี่มารับแล้ว'],['pailin','โกหก! พี่ไม่มีวันลืมหนู! แปลว่าคนที่ลืม... ไม่ใช่พี่ของหนู!'],['rattikan','นางถูกเปลวไฟกลืนไปครึ่งหนึ่งแล้ว ถ้าไม่หยุดนาง นางจะหายไปทั้งตัว'],['kairo','งั้นข้าจะรับทุกดาบของนางเอง']],
+  post:[['pailin','...พี่ตัวโตขึ้นเยอะเลย แต่ยังร้องไห้ขี้เหร่เหมือนเดิม'],['kairo','พี่ขอโทษ พี่ขอโทษนะ'],['pailin','อย่าเพิ่งขอโทษ คนที่เริ่มทั้งหมดนี้กำลังจะดับตะเกียงทุกดวงในโลก... พร้อมกับทุกคนที่เคยอยู่ในแสงของมัน'],['pailin','เขาคือผู้พิทักษ์คนแรก เขาชื่ออรุณ']]},
+ {name:'บทที่ 47 · รุ่งอรุณที่ไม่มีวันมา',th:'hd_dawn',bg:'linear-gradient(#0a0408,#3a1410 50%,#a04a1a)',
+  waves:[['lampguard','clockdoll','lampguard','echo13'],['arun']],
+  pre:[['arun','ข้าจุดตะเกียงดวงแรกด้วยชื่อของภรรยา ดวงที่สองด้วยชื่อของลูก กว่าข้าจะรู้ว่ามันกินอะไร ข้าก็ไม่เหลือใครให้จำแล้ว'],['arun','พันปีที่ผู้คนสรรเสริญแสง โดยไม่ถามว่ามันมาจากไหน ข้าจะดับมันให้หมด ให้โลกมืดอย่างเป็นธรรม'],['noa','ความมืดที่เป็นธรรมก็ยังเป็นความมืด!'],['kairo','ท่านแบกมันคนเดียวมาพันปี นั่นแหละที่ผิด ตะเกียงไม่ได้ขอให้ใครคนหนึ่งหายไป มันขอแค่ให้ช่วยกันจำ'],['arun','คำพูดสวยหรู... มาดูกันว่ามันจะไหม้นานแค่ไหน']],
+  phase:[['arun','ทุกชื่อที่ถูกเผา จงกลับมาเป็นดาบของข้า!'],['pailin','พี่! เรียกชื่อพวกเขา! เรียกให้ครบทุกคน!'],['sleuth','สามร้อยสิบสองชื่อ อยู่ในสมุดเล่มนี้ อ่านไปด้วยกัน!']],
+  post:[['nar','ทุกคนผลัดกันอ่านชื่อในสมุดของอัคร ทีละชื่อ จนถึงชื่อสุดท้าย แล้วเปลวไฟก็ค่อยๆ อุ่นขึ้นแทนที่จะร้อน'],['arun','...นลิน ...ภูผา ...ข้าจำได้แล้ว ภรรยาของข้าชื่อนลิน ลูกชายข้าชื่อภูผา'],['rattikan','ข้าจะไปส่งท่านเอง ครั้งนี้มีชื่อในบัญชีครบทุกคน'],['nar','ตั้งแต่วันนั้น ตะเกียงไม่ได้กินความทรงจำของใครคนหนึ่งอีก มันขอเพียงเสี้ยวเล็กๆ จากทุกคน แล้วคืนให้เมื่อรุ่งเช้า'],['pailin','ที่บ้านเรายังมีเก้าอี้สามตัวอยู่ไหม'],['kairo','มี... ไม่เคยเก็บเลย ตอนนี้รู้แล้วว่าเพราะอะไร']]},
+);
+const P6_LAST=40;
+const P7_INTRO=[
+ ['nar','ดวงดาวกลับมาครบทุกดวง หมู่บ้านปลายเทียนฉลองกันถึงเที่ยงคืน แล้วนาฬิกาก็ตีสิบสอง... และตีอีกหนึ่งครั้ง'],
+ ['nar','ในเสียงที่สิบสามนั้น โต๊ะอาหารว่างไปหนึ่งที่ และไม่มีใครนึกออกว่าใครเคยนั่งอยู่ตรงนั้น'],
+ ['sleuth','ขอโทษที่มารบกวนงานเลี้ยง ผมอัคร นักสืบ ผมตามหาคนหาย 312 คน และทุกเบาะแสชี้มาที่ตะเกียงของพวกคุณ'],
+ ['deming','เต๋อหมิง นักพรตส่งวิญญาณ กระดิ่งของข้าสั่นไม่หยุดตั้งแต่ก้าวเข้าหมู่บ้านนี้'],
+ ['saika','ไซคา ไม่มีใครจำข้าได้ แม้แต่อาจารย์ของข้า ข้ามาทวงชื่อคืน'],
+ ['kairo','ตะเกียงของเราช่วยทุกคนมาตลอด... พวกเจ้าต้องเข้าใจผิดแน่'],
+ ['sleuth','ผมก็หวังอย่างนั้นครับ คุณไคโร ว่าแต่... คุณจำได้ไหมว่าเคยมาจ้างผมเมื่อสิบปีก่อน'],
+ ['nar','🕯️ <b>ปลดล็อกภาค 7: นครราตรีที่สิบสาม!</b> อัคร (นักสืบ) เต๋อหมิง (นักบวชจีน) และไซคา (นินจา) เข้าร่วมทีมฟรี ทุกคนเป็นโมเดล 3D'],
+ ['nar','🔮 <b>ระบบใหม่ในแท็บ “พัฒนา”:</b> รูน (เลือกสายและแกนพลังให้ฮีโร่แต่ละคน) · 📘 สกิลเสริม (ใช้ได้โดยไม่เสียเทิร์น) · ⚡ เกจปลุกพลัง ในสนามรบ'],
+];
+
 const P4_INTRO=[
  ['nar','ดวงจันทร์คืนฟ้ามาได้ไม่นาน คืนหนึ่งตะเกียงเขียวของคาลอนก็ดับวูบ'],
  ['kalon','ประตูคุกวิญญาณ... เปิดแล้ว วิญญาณนับหมื่นหนีขึ้นมาบนโลก'],
@@ -2611,18 +2967,18 @@ const UPS=[
 let G={};
 function makeHero(id){
   const d=HEROES[id],sk={};d.skills.forEach(s=>sk[s.id]=s.price===0?1:0);
-  return {id,owned:d.price===0&&!d.p3&&!d.p4&&!d.p5&&!d.p6&&!d.gacha,lb:0,name:d.name,role:d.role,spr:d.spr,pal:d.pal,crit:d.crit||0,isHero:true,hp:d.hp,maxHp:d.hp,atk:d.atk,sk,train:0,st:{},barrier:0,wpn:null,form:null,items:[]};
+  return {id,owned:d.price===0&&!d.p3&&!d.p4&&!d.p5&&!d.p6&&!d.p7&&d.joinAt==null&&!d.gacha,lb:0,name:d.name,role:d.role,spr:d.spr,pal:d.pal,crit:d.crit||0,isHero:true,hp:d.hp,maxHp:d.hp,atk:d.atk,sk,train:0,st:{},barrier:0,wpn:null,form:null,items:[],rune:null,arts:[]};
 }
 function newGame(){
   const roster={};HERO_ORDER.forEach(id=>roster[id]=makeHero(id));
   G={stage:0,roster,party:['kairo','mint','noa'],heroes:[],enemies:[],gold:150,light:3,maxLight:10,potions:3,oil:0,
      up:{light:0,combo:0,crit:.05},round:0,actIdx:-1,busy:true,targeting:null,wall:0,combo:{t:null,n:0},inBattle:false,
-     stats:{dmg:0,turns:0,retries:0,goldEarned:0},campTab:'team',campHero:'kairo',wpns:[],p2:false,p3:false,done:false,coupons:3,pity:0,tower:{best:0},mode:null,p4:false,p5:false,p6:false,gems:0,inv:{},eq:{},diff:0,side:{},pity2:0,tb:{}};
+     stats:{dmg:0,turns:0,retries:0,goldEarned:0},campTab:'team',campHero:'kairo',wpns:[],p2:false,p3:false,done:false,coupons:3,pity:0,tower:{best:0},mode:null,p4:false,p5:false,p6:false,p7:false,dust:0,arts:[],awkG:0,gems:0,inv:{},eq:{},diff:0,side:{},pity2:0,tb:{}};
 }
 const owned=()=>HERO_ORDER.map(id=>G.roster[id]).filter(h=>h.owned);
 function snapshot(){
-  return JSON.stringify({stage:G.stage,gold:G.gold,potions:G.potions,maxLight:G.maxLight,up:G.up,party:G.party,oil:G.oil,stats:G.stats,wpns:G.wpns,p2:G.p2,p3:G.p3,done:G.done,coupons:G.coupons,pity:G.pity,tower:G.tower,p4:G.p4,p5:G.p5,p6:G.p6,gems:G.gems,inv:G.inv,eq:G.eq,diff:G.diff,side:G.side,pity2:G.pity2,
-    roster:HERO_ORDER.map(id=>{const h=G.roster[id];return {id,owned:h.owned,hp:h.hp,maxHp:h.maxHp,atk:h.atk,sk:h.sk,train:h.train,wpn:h.wpn,lb:h.lb||0,souls:h.souls||0,items:h.items||[]};})});
+  return JSON.stringify({stage:G.stage,gold:G.gold,potions:G.potions,maxLight:G.maxLight,up:G.up,party:G.party,oil:G.oil,stats:G.stats,wpns:G.wpns,p2:G.p2,p3:G.p3,done:G.done,coupons:G.coupons,pity:G.pity,tower:G.tower,p4:G.p4,p5:G.p5,p6:G.p6,p7:G.p7,dust:G.dust,arts:G.arts,gems:G.gems,inv:G.inv,eq:G.eq,diff:G.diff,side:G.side,pity2:G.pity2,
+    roster:HERO_ORDER.map(id=>{const h=G.roster[id];return {id,owned:h.owned,hp:h.hp,maxHp:h.maxHp,atk:h.atk,sk:h.sk,train:h.train,wpn:h.wpn,lb:h.lb||0,souls:h.souls||0,items:h.items||[],rune:h.rune||null,arts:h.arts||[]};})});
 }
 function restore(s){
   s=JSON.parse(s);
@@ -2631,12 +2987,15 @@ function restore(s){
   if(s.done&&s.p4===undefined){G.done=false;G.p4=true;G.stage=P3_LAST+1;G.gems+=100;G.coupons+=10;}
   else if(s.done&&s.p5===undefined){G.done=false;G.p5=true;G.stage=P4_LAST+1;G.gems+=150;G.coupons+=10;}
   else if(s.done&&s.p6===undefined){G.done=false;G.p6=true;G.stage=P5_LAST+1;G.gems+=200;G.coupons+=10;}
-  G.p5=G.p5||!!s.p5||s.stage>P4_LAST;G.p6=G.p6||!!s.p6||s.stage>P5_LAST;if(G.p6)G.p5=true;
+  else if(s.done&&s.p7===undefined){G.done=false;G.p7=true;G.stage=P6_LAST+1;G.gems+=250;G.coupons+=10;s.dust=200;}
+  G.dust=s.dust||0;G.arts=(s.arts||[]).filter(k=>ARTS[k]);G.p7=G.p7||!!s.p7||s.stage>P6_LAST;
+  G.p5=G.p5||!!s.p5||s.stage>P4_LAST;G.p6=G.p6||!!s.p6||s.stage>P5_LAST;if(G.p7)G.p6=true;if(G.p6)G.p5=true;
   s.roster.forEach(r=>{const h=G.roster[r.id];if(!h)return;const sk={...h.sk,...(r.sk||{})};Object.assign(h,r,{sk,st:{},barrier:0,form:null,reviveUsed:false,wpn:WEAPONS[r.wpn]?r.wpn:null});});
   G.party=(G.party||[]).filter(id=>G.roster[id]);
   if(G.p3)P3_HEROES.forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
   if(G.p4)P4_HEROES.forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
   if(G.p5)P5_HEROES.forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
+  if(G.p7)P7_HEROES.concat(HERO_ORDER.filter(id=>HEROES[id].joinAt!=null&&(G.stage>=HEROES[id].joinAt||G.done))).forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
   if(G.p6)P6_HEROES.forEach(id=>{const h=G.roster[id];if(!h.owned){h.owned=true;h.hp=h.maxHp;}});
   owned().forEach(h=>{h.items=(h.items||[]).filter(x=>ITEMS[x]);});recalcTB();
 }
@@ -2658,6 +3017,8 @@ function makeUnitEl(u){
   const el=document.createElement('div');
   el.className='unit '+(u.isHero?'hero':'enemy')+(u.big?' big':'');
   el.innerHTML=`<div class="intent"></div><img class="spr" src="${spriteURL(u.spr,u.pal||{})}"><div class="uname"></div><div class="bar"><div class="fill"></div><div class="bfill"></div><span></span></div><div class="status"></div>`;
+  if(window.M3&&M3.has(u.spr)){const cv=document.createElement('canvas');cv.width=cv.height=u.big?420:260;cv.className='spr m3c';el.querySelector('.spr').replaceWith(cv);
+    u._m3=M3.live(cv,{el,key:()=>u.m3key||(u.key==='arun'&&u.phase2?'m_arun2':u.spr),dead:()=>u.hp<=0&&!u.form,yaw:u.isHero?.4:document.documentElement.classList.contains('mob')?-.18:-.5});}
   el.onclick=()=>onUnitClick(u);u.el=el;return el;
 }
 function intentTxt(e){
@@ -2683,6 +3044,7 @@ function updateUnit(u){
   else{if(u.block>0)st.push('🛡️'+u.block);if(s.burn)st.push('🔥'+r('burn'));if(s.poison)st.push('☠️'+s.poison.v);if(s.bleed)st.push('🩸'+s.bleed.v);if(s.rift)st.push('🌀'+s.rift.v);if(s.wet)st.push('💧'+r('wet'));if(s.float)st.push('🪐'+r('float'));if(s.link)st.push('🔗'+r('link'));if(s.planet)st.push('🌑'+s.planet.v);if(s.weak)st.push('🥀'+r('weak'));if(s.vuln)st.push('💔'+r('vuln'));if(s.blind)st.push('🌫️');if(G.combo.t===u&&G.combo.n>0)st.push('⛓️x'+(G.combo.n+1));
     const [t,danger]=intentTxt(u);const ie=el.querySelector('.intent');ie.textContent=t;ie.classList.toggle('danger',!!danger);ie.title=u.intent&&u.intent.label||'';}
   el.querySelector('.status').textContent=st.join(' ');
+  el.classList.toggle('awk',!!(u.isHero&&u.awk>0&&u.hp>0));
   el.classList.toggle('stealth',!!(u.isHero&&s.stealth&&u.hp>0));
   const idx=G.heroes.indexOf(u);
   el.classList.toggle('active',!!(u.isHero&&idx===G.actIdx&&!G.busy));
@@ -2696,7 +3058,7 @@ function renderTop(){
   $('#roundTxt').textContent=G.round?`รอบที่ ${G.round}`:'';
   $('#pips').innerHTML=Array.from({length:G.maxLight},(_,i)=>`<div class="pip ${i<G.light?'on':''}"></div>`).join('');
   $('#lightNum').textContent=`${G.light}/${G.maxLight}`;
-  $('#potNum').textContent=G.potions;$('#goldNum').textContent=G.gold;
+  $('#potNum').textContent=G.potions;$('#goldNum').textContent=G.gold;$('#awk').classList.toggle('show',!!G.p7);$('#awkFill').style.width=(G.awkG||0)+'%';$('#awk').classList.toggle('full',(G.awkG||0)>=100);
 }
 function heroActs(h){return [...HEROES[h.id].skills.filter(s=>h.sk[s.id]>0),GUARD,POTION];}
 function renderMenu(){
@@ -2707,15 +3069,18 @@ function renderMenu(){
     m.innerHTML=`<div class="who">🎯 ${h.name}: เลือกเป้าหมายของ “${G.targeting.n}” ${G.targeting.t==='enemy'?'(แตะศัตรูที่มีกรอบแดง)':'(แตะเพื่อนที่มีกรอบเขียว)'}</div><button class="btn" id="btnCancel">↩ ยกเลิก</button>`;
     $('#btnCancel').onclick=()=>{SFX.sel();G.targeting=null;renderAll();};return;
   }
-  m.innerHTML=`<div class="who">ตาของ <span style="color:${ROLES[h.role].c}">${h.name}</span> ${roleTag(h.role)} <span class="tags" style="display:inline">${TAGS[h.id]||''}</span></div><div class="acts"></div>`;
-  const box=m.querySelector('.acts');
+  const col=ROLES[h.role].c,arts=G.p7?(h.arts||[]).filter(k=>ARTS[k]):[],full=G.p7&&(G.awkG||0)>=100&&!(h.awk>0);
+  m.innerHTML=`<div class="mHead" style="--c:${col}"><div class="pt">${sprImg(h.spr,h.pal,46)}</div><div class="who">${h.name} ${roleTag(h.role)}<div class="small" style="font-weight:300">❤️ ${h.hp}/${h.maxHp} · ⚔️ ${Math.round(atkOf(h))}${h.awk>0?` · <span style="color:#d8a0ff">⚡ ปลุกพลัง ${h.awk} รอบ</span>`:''}</div></div><div class="mArts">${full?'<button class="artB awkB" id="btnAwk" title="ปลุกพลัง: ATK +30% และท่าไม้ตายใช้แสงน้อยลง 2" aria-label="ปลุกพลัง">⚡</button>':''}${arts.map(k=>{const a=ARTS[k],r=artReady(h,k);return `<button class="artB" data-art="${k}" ${r?'':'disabled'} title="${a.n}: ${a.desc}" aria-label="${a.n}">${a.ico}${r?'':`<u>${h.acd[k]>50?'✕':h.acd[k]}</u>`}</button>`;}).join('')}</div></div><div class="acts"></div>`;
+  if(full)$('#btnAwk').onclick=awaken;m.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>{const a=ARTS[b.dataset.art];say(`${a.ico} <b>${a.n}</b>: ${a.desc}`);choose(a);});
+  const box=m.querySelector('.acts'),AC={enemy:'#ff7a7a',ally:'#5be08a',none:'#8a9aff'};
   heroActs(h).forEach(s=>{
-    const lv=h.sk[s.id]||1,b=document.createElement('button');b.className='btn act';
-    const cost=s.potion?`🧪${G.potions}`:(s.c?'🏮'.repeat(s.c):'');
+    const lv=h.sk[s.id]||1,b=document.createElement('button'),ult=HEROES[h.id].skills[4]===s,cst=costOf(h,s);b.className='btn act'+(ult?' ult':'');b.style.setProperty('--ac',ult?'#ffd76a':s.id==='guard'?'#6ab0ff':AC[s.t]);
+    const cost=s.potion?`🧪 ${G.potions}`:cst?`🏮 ${cst}`:'ฟรี';
     const stars=h.sk[s.id]?` <span class="stars" style="font-size:10px">${'★'.repeat(lv)}</span>`:'';
-    b.innerHTML=`${s.n}${stars}<span class="cost">${cost}</span><span class="desc">${s.d(h,lv)}</span>`;
-    b.disabled=s.c>G.light||(s.potion&&G.potions<=0)||(s.once&&G.once&&G.once[s.id]);
-    b.onclick=()=>choose(s);box.appendChild(b);
+    b.innerHTML=`<span class="cost">${cost}</span>${ult?'🌟 ':''}${s.n}${stars}<span class="desc">${s.d(h,lv)}</span>`;
+    b.disabled=cst>G.light||(s.potion&&G.potions<=0)||(s.once&&G.once&&G.once[s.id]);
+    if(s===GUARD||s===POTION)b.classList.add('mini');if(h.sk[s.id])b.innerHTML+='<span class="q" aria-label="รายละเอียด">?</span>';
+    b.onclick=e=>{if(e.target.className==='q'){SFX.sel();say(`<b>${s.n}</b>: ${s.d(h,lv)}`);return;}choose(s);};box.appendChild(b);
   });
 }
 function renderAll(){G.heroes.forEach(updateUnit);G.enemies.forEach(updateUnit);renderTop();renderMenu();}
@@ -2743,8 +3108,8 @@ function gain(n){G.light=Math.max(0,Math.min(G.maxLight,G.light+n));renderTop();
 function spawn(keys){fxClearAll();$('#enemies').innerHTML='';G.enemies=[];keys.forEach(k=>addEnemy(k));}
 function addEnemy(k){
   const tw=G.mode==='tower',d=EN[k],s=tw?G.towerS:G.mode==='side'?G.sideS:G.stage,df=curDiff(),boss=!!d.big||d.boss2,ps=1+(G.heroes.length-3)*.18;
-  const p2=s>P1_LAST,p3=s>P2_LAST,sc=Math.min(s,24);let hp=Math.round((boss?d.hp*(tw?G.towerB:1):d.hp*(1+.15*sc)*(p2?1.12:1)*(p3?1.1:1)*(s>P3_LAST?1.1:1)*(s>P4_LAST?1.08:1)*(s>P5_LAST?1.08:1)*(tw?G.towerM:1))*ps*df.hp),
-    atk=Math.round(df.atk*(boss?Math.round(d.atk*(tw?Math.max(.7,Math.min(1.4,G.towerB+.2)):1)):Math.round((d.atk+Math.floor(sc*.7)+(p2?1:0)+(p3?1:0)+(s>P3_LAST?1:0)+(s>P4_LAST?1:0)+(s>P5_LAST?1:0))*(tw?G.towerM:1))));
+  const p2=s>P1_LAST,p3=s>P2_LAST,sc=Math.min(s,24);let hp=Math.round((boss?d.hp*(tw?G.towerB:1):d.hp*(1+.15*sc)*(p2?1.12:1)*(p3?1.1:1)*(s>P3_LAST?1.1:1)*(s>P4_LAST?1.08:1)*(s>P5_LAST?1.08:1)*(s>P6_LAST?1.08:1)*(tw?G.towerM:1))*ps*df.hp),
+    atk=Math.round(df.atk*(boss?Math.round(d.atk*(tw?Math.max(.7,Math.min(1.4,G.towerB+.2)):1)):Math.round((d.atk+Math.floor(sc*.7)+(p2?1:0)+(p3?1:0)+(s>P3_LAST?1:0)+(s>P4_LAST?1:0)+(s>P5_LAST?1:0)+(s>P6_LAST?1:0))*(tw?G.towerM:1))));
   const sb=(!tw&&G.mode!=='side'&&STAGES[s]&&STAGES[s].bal)||[1,1];hp=Math.max(1,Math.round(hp*sb[0]));atk=Math.max(1,Math.round(atk*sb[1]));
   const dup=G.enemies.filter(e=>e.key===k).length;
   const e={key:k,name:d.name+(dup?' '+String.fromCharCode(65+dup):''),spr:d.spr,pal:d.pal,big:d.big,boss:d.boss,nova:d.nova&&Math.round(d.nova*df.atk*sb[1]),novaName:d.novaName,gold:d.gold,
@@ -2759,7 +3124,7 @@ function rollIntent(e){
 }
 function startRound(){
   G.enemies.filter(e=>e.hp<=0).forEach(e=>e.el.remove());G.enemies=G.enemies.filter(e=>e.hp>0);
-  G.round++;G.stats.turns++;G.wall=0;G.combo={t:null,n:0};G.targeting=null;
+  G.round++;G.stats.turns++;if(G.round>1)p7Round();G.wall=0;G.combo={t:null,n:0};G.targeting=null;
   G.heroes.forEach(h=>h.guard=false);
   G.enemies.forEach(rollIntent);
   for(const a of liveH()){const P=HEROES[a.id].passive;if(P&&P.aura){const w=lowestHero();if(w&&w.hp<w.maxHp){healHero(w,P.aura,true);playFx('halo',w);}}}
@@ -2778,7 +3143,7 @@ function nextHero(){
   else if(i===0)say(`รอบที่ ${G.round} · เลือกท่าให้ทีละคน แล้วดูป้ายเหนือหัวศัตรูว่ามันกำลังจะทำอะไร`);
 }
 function choose(s){
-  if(G.busy||s.c>G.light||(s.once&&G.once&&G.once[s.id]))return;SFX.sel();
+  const h_=G.heroes[G.actIdx];if(G.busy||costOf(h_,s)>G.light||(s.once&&G.once&&G.once[s.id])||(s.art&&!artReady(h_,s.id)))return;SFX.sel();
   if(s.t==='enemy'||s.t==='ally'){
     const live=(s.t==='enemy'?G.enemies:G.heroes).filter(u=>u.hp>0);
     if(live.length===1){doAction(s,live[0]);return;}
@@ -2791,11 +3156,13 @@ function onUnitClick(u){
 }
 async function doAction(s,t){
   const h=G.heroes[G.actIdx];G.targeting=null;G.busy=true;
-  G.light-=s.c;if(s.potion)G.potions--;if(s.once&&G.once)G.once[s.id]=1;renderAll();
+  const cost_=costOf(h,s);G.light-=cost_;if(s.potion)G.potions--;if(s.once&&G.once)G.once[s.id]=1;renderAll();
   if(h.st.stealth&&s.t==='enemy'){}// keeps stealth until it expires
-  const si=HEROES[h.id].skills.indexOf(s);if(si===4)await cutIn(h,s);
+  const si=HEROES[h.id].skills.indexOf(s);if(si===4)await cutIn(h,s);if(h._m3)h._m3.cast=performance.now()+(s.t==='enemy'&&si!==4?0:900);G.ulting=si===4?h:null;G.casting=cost_>0?h:null;
   if(si>=0&&si<4&&h.id!=='mirage'&&copyable(s)){G.lastSkill={s,by:h.name};G.skillLog=(G.skillLog||[]).filter(x=>x.s!==s);G.skillLog.push({s,by:h.name});if(G.skillLog.length>3)G.skillLog.shift();}
-  await s.run(h,t,h.sk[s.id]||1);
+  await s.run(h,t,h.sk[s.id]||1);G.ulting=G.casting=null;
+  if(cost_>0&&runeK(h,'flame')){h._cast=(h._cast||0)+1;if(h._cast>=3){h._cast=0;gain(h.rune.lv>=4?2:1);floatTxt(h,'🔮 คืนแสง','info');}}
+  if(s.art){h.acd=h.acd||{};h.acd[s.id]=s.cd;renderAll();if(await postAction())return;if(h.hp<=0){nextHero();return;}G.busy=false;renderAll();return;}
   renderAll();
   if(await postAction())return;
   nextHero();
@@ -2824,9 +3191,11 @@ async function dmgEnemy(e,base,o={}){
   if(e.st.vuln&&!o.dot)mult*=1+e.st.vuln.v;
   if(e.st.wet&&!o.dot)mult*=1.2;
   if(e.st.float&&!o.dot)mult*=1.15;
+  if(e.st.clue&&e.st.clue.v>=3&&!o.dot)mult*=1.15;
+  mult*=runeOut(src,e,o);
   let crit=false;
-  if(src&&!o.dot){crit=src.critNext||Math.random()<G.up.crit+(src.crit||0)+(wOf(src).crit||0)+(src._cb||0)+(src.isHero?TBv('critAdd'):0);if(src.critNext&&!o.keepCrit)src.critNext=false;}
-  if(crit)mult*=1.6+(src&&src.isHero?itemU(src,'critDmg'):0);
+  if(src&&!o.dot){crit=src.critNext||Math.random()<G.up.crit+(src.crit||0)+(wOf(src).crit||0)+(src._cb||0)+(src.isHero?TBv('critAdd')+runeV(src,'crit'):0);if(src.critNext&&!o.keepCrit)src.critNext=false;}
+  if(crit)mult*=1.6+(src&&src.isHero?itemU(src,'critDmg')+runeV(src,'cd'):0);
   let d=Math.max(1,Math.round(base*mult*(o.dot?1:rnd(.9,1.1))));
   if(e.block>0&&!o.pierce&&!o.dot){const b=Math.min(e.block,d);e.block-=b;d-=b;if(b)floatTxt(e,`🛡️-${b}`,'info');}
   e.hp=Math.max(0,e.hp-d);G.stats.dmg+=d;
@@ -2836,11 +3205,12 @@ async function dmgEnemy(e,base,o={}){
   if(o.fx&&typeof o.fx==='string'&&o.fx.endsWith('fx'))fx(e,o.fx);anim(e,'hurt',300);
   floatTxt(e,d>0?(crit?`💥${d}!`:`${d}`):'บล็อก!',o.dot?(o.dot==='poison'?'heal':'dmg'):(crit?'crit':'dmg'));
   if(cn>0)floatTxt(e,`คอมโบ x${cn+1}!`,'combo');
-  if(src&&d>0&&!o.dot){const st=(o.steal||0)+(wOf(src).steal||0)+(src.wolf>0?.25:0);if(src.id==='silk'&&Math.random()<.3){const g=5+Math.floor(Math.random()*11);G.gold+=g;G.stats.goldEarned+=g;floatTxt(src,`💰+${g}`,'gold');}if(st)healHero(src,d*st,true);}
+  if(src&&d>0&&!o.dot){const st=(o.steal||0)+runeV(src,'ste')+(wOf(src).steal||0)+(src.wolf>0?.25:0);if(src.id==='silk'&&Math.random()<.3){const g=5+Math.floor(Math.random()*11);G.gold+=g;G.stats.goldEarned+=g;floatTxt(src,`💰+${g}`,'gold');}if(st)healHero(src,d*st,true);}
   if(e.boss&&!e.phase2&&e.hp>0&&e.hp<=e.maxHp/2){e.phase2=true;G.pendingPhase=e;}
   if(e.hp<=0){e._lastSt=e.st;SFX.die();playFx('dissolve',e);e.charged=false;e.stun=false;e.st={};
+    if(src&&src.isHero){gauge(src,9);if(runeK(src,'reap')&&src.hp>0){healHero(src,src.maxHp*runeV(src,'reap'),true);src.critNext=true;}}
     G.heroes.forEach(k=>{const f=HEROES[k.id].onAnyKill;if(f&&k.hp>0&&!k.form)f(k,e,src);});
-    if(e.gold){const gg=Math.round(e.gold*(src&&src.isHero&&HEROES[src.id].farm?2:1)*(1+TBv('goldPct')));G.gold+=gg;G.stats.goldEarned+=gg;floatTxt(e,`+💰${gg}`+(gg>e.gold?' ฟาร์มแตก!':''),'gold');}
+    if(e.gold){const gg=Math.round(e.gold*(src&&src.isHero&&HEROES[src.id].farm?2:1)*(1+TBv('goldPct')+runeV(src,'gold')));G.gold+=gg;G.stats.goldEarned+=gg;floatTxt(e,`+💰${gg}`+(gg>e.gold?' ฟาร์มแตก!':''),'gold');}
     say(`${e.name} สลายกลายเป็นแสง ✨`);gain(1);
     if(src&&src.isHero&&src.hp>0&&HEROES[src.id].passive&&HEROES[src.id].passive.reap){healHero(src,src.maxHp*.2,true);src.critNext=true;floatTxt(src,'💀 เก็บวิญญาณ!','info');}
     G.heroes.forEach(k=>{if(k.id==='kalon'&&k.hp>0&&!k.form)addSouls(k,e.boss?3:1);if(k.id==='charos'&&k.hp>0&&!k.form&&(k.stk||0)<6){k.stk=(k.stk||0)+1;updateUnit(k);}});
@@ -2848,6 +3218,7 @@ async function dmgEnemy(e,base,o={}){
     if(e.big){BFX.ring(e,{c:['#ffffff','#ffd34e'],r:220,n:3});BFX.burst(e,{c:['#ffd34e','#ffffff','#ff8a2c'],n:60,spd:8});}
     if(src&&src.id==='kaira'&&src.hp>0){gain(2);addSt(src,'stealth',1,1,true);floatTxt(src,'🌙 ล่าในเงา! 🏮+2','info');}}
   updateUnit(e);renderTop();
+  if(src&&src.isHero)await runeHit(src,e,d,o);
   await sleep(240);return d;
 }
 function pickHero(){
@@ -2859,11 +3230,13 @@ async function dmgHero(h,base,src,o={}){
   if(!h||h.hp<=0)return;
   if(src&&src.st.blind&&Math.random()<.5){floatTxt(h,'พลาด!','info');return;}
   if(o.single&&TBv('dodge')&&Math.random()<TBv('dodge')){floatTxt(h,'🧿 หลบ!','info');anim(h,'lunge',150);return 0;}
+  if(o.single&&h.decoy){h.decoy=0;floatTxt(h,'🪵 หุ่นฟาง!','info');playFx('smokeBomb',h);updateUnit(h);return 0;}
+  if(o.single&&runeV(h,'dod')&&Math.random()<runeV(h,'dod')){floatTxt(h,'🌙 หลบ!','info');anim(h,'lunge',150);return 0;}
   const HP_=HEROES[h.id]&&HEROES[h.id].passive;
   if(o.single&&HP_&&HP_.dodge&&Math.random()<HP_.dodge){floatTxt(h,'🥋 หลบ!','info');anim(h,'lunge',150);if(src&&src.hp>0){playFx('hitSpark',src);await dmgEnemy(src,atkOf(h)*.6,{src:h,noCombo:1});}return 0;}
   let d=base*(src&&src.st.weak?1-src.st.weak.v:1)*(src&&src.st.float?.7:1)*(1-TBv('dmgReduce'));
   if(h.guard)d*=.5;if(G.wall)d*=1-G.wall;if(h.st.defUp)d*=1-h.st.defUp.v;{const drf=HEROES[h.id]&&HEROES[h.id].dr;if(drf)d*=1-Math.min(.6,drf(h));}
-  d=Math.max(1,Math.round(d*rnd(.9,1.1)));
+  d*=1-runeV(h,'def');d=Math.max(1,Math.round(d*rnd(.9,1.1)));d=pupShield(h,d);
   if(h.barrier>0){const b=Math.min(h.barrier,d);h.barrier-=b;d-=b;floatTxt(h,`🔰-${b}`,'info');}
   const wd=wOf(h).def;if(wd&&d>0)d=Math.max(1,Math.round(d*(1-wd)));
   let ab=0;if(h.st.absorb&&d>0){ab=Math.round(d*h.st.absorb.v);d-=ab;floatTxt(h,`🌀-${ab}`,'info');}
@@ -2876,6 +3249,7 @@ async function dmgHero(h,base,src,o={}){
   updateUnit(h);
   if(ab>0&&src&&src.hp>0){playFx('parry',src);await dmgEnemy(src,ab,{noCombo:1});}
   {const rf=itemU(h,'reflect');if(rf&&d>0&&src&&src.hp>0&&!src.isHero){playFx('parry',src);dmgEnemy(src,d*rf,{noCombo:1,dot:'thorn'});}}
+  if(d>0&&h.hp>0){gauge(h,4);if(runeK(h,'last')&&!h.runeU&&h.hp<h.maxHp*.4){h.runeU=1;addBarrier(h,h.maxHp*runeV(h,'last'));}if(runeK(h,'thorn')&&src&&src.hp>0&&!src.isHero)dmgEnemy(src,d*runeV(h,'thorn'),{noCombo:1,dot:'thorn'});}
   {const f=HEROES[h.id]&&HEROES[h.id].onHurt;if(f&&d>0&&h.hp>0&&!h.form)await f(h,d,src,o);}
   if(o.single&&h.hp>0&&h.st.counter&&src&&src.hp>0){await sleep(150);playFx('parry',src);floatTxt(h,'🔁 สวนกลับ!','info');await dmgEnemy(src,atkOf(h)*h.st.counter.v,{src:h,noCombo:1});}
   return dealt;
@@ -2943,7 +3317,7 @@ async function enemyAct(e){
   }
   updateUnit(e);
 }
-function battle(){G.once={};loadoutWave();G.heroes.forEach(h=>{const f=HEROES[h.id].onWave;if(f&&h.hp>0)f(h);});G.heroes.forEach(h=>{const P=HEROES[h.id].passive;if(h.hp>0&&P&&P.runeShield)addBarrier(h,h.maxHp*P.runeShield);});G.heroes.forEach(h=>{const P=HEROES[h.id].passive;if(h.hp>0&&P&&P.waveLight){gain(P.waveLight);floatTxt(h,`✨ แสง +${P.waveLight}`,'info');}});G.heroes.forEach(h=>{h.rewindUsed=false;if(!h.form)h.reviveUsed=false;});return new Promise(res=>{G.resolve=res;G.ended=false;G.round=0;startRound();});}
+function battle(){G.once={};loadoutWave();p7Wave();G.heroes.forEach(h=>{const f=HEROES[h.id].onWave;if(f&&h.hp>0)f(h);});G.heroes.forEach(h=>{const P=HEROES[h.id].passive;if(h.hp>0&&P&&P.runeShield)addBarrier(h,h.maxHp*P.runeShield);});G.heroes.forEach(h=>{const P=HEROES[h.id].passive;if(h.hp>0&&P&&P.waveLight){gain(P.waveLight);floatTxt(h,`✨ แสง +${P.waveLight}`,'info');}});G.heroes.forEach(h=>{h.rewindUsed=false;if(!h.form)h.reviveUsed=false;});return new Promise(res=>{G.resolve=res;G.ended=false;G.round=0;startRound();});}
 
 // ============== FLOW ==============
 function buildHeroEls(){const c=$('#heroes');c.innerHTML='';G.heroes.forEach(h=>c.appendChild(makeUnitEl(h)));}
@@ -2964,10 +3338,13 @@ async function runStage(i,retry=false){
   G.inBattle=false;fxClearAll();
   G.heroes.forEach(h=>{if(h.form){h.form=null;h.hp=0;}});
   const rwm=i>P3_LAST?curDiff().rw:1,bonus=Math.round((60+25*i)*rwm),cp=i>P2_LAST?2:1,gm=i>P3_LAST?Math.round(30*rwm):0;G.gold+=bonus;G.stats.goldEarned+=bonus;G.coupons+=cp;G.gems=(G.gems||0)+gm;renderTop();boom('win');
-  await banner(i===STAGES.length-1||i===P1_LAST||i===P2_LAST||i===P3_LAST||i===P4_LAST||i===P5_LAST?'🌅 ชัยชนะ!':`✨ ผ่านบท! +💰${bonus} +🎟️${cp}${gm?` +💎${gm}`:''}`);
+  await banner(i===STAGES.length-1||i===P1_LAST||i===P2_LAST||i===P3_LAST||i===P4_LAST||i===P5_LAST||i===P6_LAST?'🌅 ชัยชนะ!':`✨ ผ่านบท! +💰${bonus} +🎟️${cp}${gm?` +💎${gm}`:''}`);
   await talk(st.post);
   for(const nu of [].concat(UNLOCK_AT[i]||[])){if(G.roster[nu].owned)continue;const d=HEROES[nu];await banner(`🔓 ปลดล็อก ${d.name}!`);await talk([['nar',`🔓 <b>ปลดล็อกฮีโร่ใหม่: ${d.name}</b> (${ROLES[d.role].n}) จ้างได้ที่ค่ายพักแล้ว · ดูประวัติได้ที่ปุ่ม 📖`],[nu,d.quote]]);}
-  if(i===STAGES.length-1){owned().forEach(h=>h.hp=h.maxHp);G.done=true;G.coupons+=10;G.gems=(G.gems||0)+300;saveGame();showEnding(6);return;}
+  if(i>P6_LAST){const du=Math.round(60*rwm);G.dust=(G.dust||0)+du;await banner(`🔮 ผงรูน +${du}`);}
+  for(const id of HERO_ORDER)if(HEROES[id].joinAt===i+1&&!G.roster[id].owned){const h=G.roster[id];h.owned=true;h.hp=h.maxHp;await banner(`💠 ${h.name} เข้าร่วมทีม!`);}
+  if(i===STAGES.length-1){owned().forEach(h=>h.hp=h.maxHp);G.done=true;G.coupons+=10;G.gems=(G.gems||0)+350;G.dust=(G.dust||0)+200;saveGame();showEnding(7);return;}
+  if(i===P6_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p7=true;G.gold+=700;G.coupons+=10;G.gems=(G.gems||0)+250;G.dust=(G.dust||0)+200;P7_HEROES.forEach(id=>{const h=G.roster[id];h.owned=true;h.hp=h.maxHp;});G.stage=i+1;saveGame();showEnding(6);return;}
   if(i===P5_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p6=true;G.gold+=600;G.coupons+=10;G.gems=(G.gems||0)+200;P6_HEROES.forEach(id=>{const h=G.roster[id];h.owned=true;h.hp=h.maxHp;});G.stage=i+1;saveGame();showEnding(5);return;}
   if(i===P4_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p5=true;G.gold+=500;G.coupons+=10;G.gems=(G.gems||0)+150;P5_HEROES.forEach(id=>{const h=G.roster[id];h.owned=true;h.hp=h.maxHp;});G.stage=i+1;saveGame();showEnding(4);return;}
   if(i===P3_LAST){owned().forEach(h=>h.hp=h.maxHp);await chooseUpgrade();G.p4=true;G.gold+=400;G.coupons+=10;G.gems=(G.gems||0)+100;P4_HEROES.forEach(id=>{const h=G.roster[id];h.owned=true;h.hp=h.maxHp;});G.stage=i+1;saveGame();showEnding(3);return;}
@@ -2987,11 +3364,11 @@ function chooseUpgrade(){
   });
 }
 function showEnding(kind){
-  const final=kind===6;G.endKind=kind;
-  $('#endTitle').textContent=kind===6?'🌌 ดวงดาวกลับบ้าน · จบภาค 6':kind===5?'🌊 ทะเลครามคืนแสง · จบภาค 5':kind===4?'⚖️ ตาชั่งที่สมดุล · จบภาค 4':kind===3?'🌙 จันทร์นวลคืนฟ้า · จบภาค 3':kind===2?'☀️ ดวงอาทิตย์ที่สมบูรณ์ · จบภาค 2':'🌅 รุ่งอรุณแรกในรอบสิบปี · จบภาค 1';
-  $('#endNote').innerHTML=kind===6?'ตำนานผู้พิทักษ์ตะเกียงจบครบ 6 ภาค! ได้รับ 🎟️ 10 ใบ และ 💎300 · หอคอย เนื้อเรื่องเสริม และตู้กาชายังเล่นต่อได้ (เกมเซฟไว้แล้ว)':kind===5?'🌌 <b>ปลดล็อกภาค 6!</b> โคเมท ซิเรียส และโนวาเข้าร่วมฟรี · ได้รับ 💰600 🎟️10 💎200 · ฮีโร่ใหม่ 8 คน (✦✦ ใหม่ 2 คนในตู้คริสตัล) · เอฟเฟกต์ 3D ในท่าไม้ตาย (เกมเซฟไว้แล้ว)':kind===4?'🌊 <b>ปลดล็อกภาค 5!</b> พีช ไคไล และกัปตันโรซ่าเข้าร่วมฟรี · ได้รับ 💰500 🎟️10 💎150 · ฮีโร่ใหม่ 13 คน (✦✦ ใหม่ 3 คนในตู้คริสตัล) · เนื้อเรื่องเสริมใหม่ 2 เรื่อง (เกมเซฟไว้แล้ว)':kind===3?'⚖️ <b>ปลดล็อกภาค 4!</b> ธีมิสเข้าร่วมฟรี · ได้รับ 💰400 🎟️10 💎100 · ระบบใหม่: 🛡️ ไอเทม MOBA · 🎴 การ์ด/จี้/เครื่องราง · 💎 ตู้คริสตัล · 📖 เนื้อเรื่องเสริม · 🔥 ความยาก (เกมเซฟไว้แล้ว)':kind===2?'⛰️ <b>ปลดล็อกภาค 3!</b> ฮีโร่ใหม่เข้าร่วมฟรี 3 คน · ได้รับ 💰300 และ 🎟️ 5 ใบ (เกมเซฟไว้แล้ว)':'🌄 <b>ปลดล็อกภาค 2!</b> ศัตรูแข็งแกร่งขึ้น · ฮีโร่ใหม่ 5 คน · อาวุธระดับตำนาน · ได้รับ 💰200 (เกมเซฟไว้แล้ว)';
-  $('#btnPhase2').style.display=final?'none':'';$('#btnPhase2').textContent=kind===5?'▶ ไปต่อภาค 6':kind===4?'▶ ไปต่อภาค 5':kind===3?'▶ ไปต่อภาค 4':kind===2?'▶ ไปต่อภาค 3':'▶ ไปต่อภาค 2';
-  setSky(kind===5?'linear-gradient(#0a2a4a,#3a8ac0 40%,#c8f0ff)':kind===4?'linear-gradient(#0a1a12,#3a6a4a 40%,#c8ffe0)':kind===3?'linear-gradient(#1a1a4a,#5a5aa0 40%,#c8c8ff)':final?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':kind===2?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':'linear-gradient(#ffb36b,#ff7e8a 40%,#5a3a8a)');
+  const final=kind===7;G.endKind=kind;
+  $('#endTitle').textContent=kind===7?'🕯️ แสงที่ทุกคนช่วยกันจำ · จบภาค 7':kind===6?'🌌 ดวงดาวกลับบ้าน · จบภาค 6':kind===5?'🌊 ทะเลครามคืนแสง · จบภาค 5':kind===4?'⚖️ ตาชั่งที่สมดุล · จบภาค 4':kind===3?'🌙 จันทร์นวลคืนฟ้า · จบภาค 3':kind===2?'☀️ ดวงอาทิตย์ที่สมบูรณ์ · จบภาค 2':'🌅 รุ่งอรุณแรกในรอบสิบปี · จบภาค 1';
+  $('#endNote').innerHTML=kind===7?'ตำนานผู้พิทักษ์ตะเกียงจบครบ 7 ภาค! ได้รับ 🎟️10 💎350 🔮200 · หอคอย เนื้อเรื่องเสริม และตู้กาชายังเล่นต่อได้ (เกมเซฟไว้แล้ว)':kind===6?'🕯️ <b>ปลดล็อกภาค 7!</b> อัคร เต๋อหมิง และไซคาเข้าร่วมฟรี · ได้รับ 💰700 🎟️10 💎250 🔮200 · ระบบใหม่: 🔮 รูน · 📘 สกิลเสริม · ⚡ เกจปลุกพลัง (เกมเซฟไว้แล้ว)':kind===5?'🌌 <b>ปลดล็อกภาค 6!</b> โคเมท ซิเรียส และโนวาเข้าร่วมฟรี · ได้รับ 💰600 🎟️10 💎200 · ฮีโร่ใหม่ 8 คน (✦✦ ใหม่ 2 คนในตู้คริสตัล) · เอฟเฟกต์ 3D ในท่าไม้ตาย (เกมเซฟไว้แล้ว)':kind===4?'🌊 <b>ปลดล็อกภาค 5!</b> พีช ไคไล และกัปตันโรซ่าเข้าร่วมฟรี · ได้รับ 💰500 🎟️10 💎150 · ฮีโร่ใหม่ 13 คน (✦✦ ใหม่ 3 คนในตู้คริสตัล) · เนื้อเรื่องเสริมใหม่ 2 เรื่อง (เกมเซฟไว้แล้ว)':kind===3?'⚖️ <b>ปลดล็อกภาค 4!</b> ธีมิสเข้าร่วมฟรี · ได้รับ 💰400 🎟️10 💎100 · ระบบใหม่: 🛡️ ไอเทม MOBA · 🎴 การ์ด/จี้/เครื่องราง · 💎 ตู้คริสตัล · 📖 เนื้อเรื่องเสริม · 🔥 ความยาก (เกมเซฟไว้แล้ว)':kind===2?'⛰️ <b>ปลดล็อกภาค 3!</b> ฮีโร่ใหม่เข้าร่วมฟรี 3 คน · ได้รับ 💰300 และ 🎟️ 5 ใบ (เกมเซฟไว้แล้ว)':'🌄 <b>ปลดล็อกภาค 2!</b> ศัตรูแข็งแกร่งขึ้น · ฮีโร่ใหม่ 5 คน · อาวุธระดับตำนาน · ได้รับ 💰200 (เกมเซฟไว้แล้ว)';
+  $('#btnPhase2').style.display=final?'none':'';$('#btnPhase2').textContent=kind===6?'▶ ไปต่อภาค 7':kind===5?'▶ ไปต่อภาค 6':kind===4?'▶ ไปต่อภาค 5':kind===3?'▶ ไปต่อภาค 4':kind===2?'▶ ไปต่อภาค 3':'▶ ไปต่อภาค 2';
+  setSky(kind===6?'linear-gradient(#05020f,#3a2a7a 50%,#c8b8ff)':kind===5?'linear-gradient(#0a2a4a,#3a8ac0 40%,#c8f0ff)':kind===4?'linear-gradient(#0a1a12,#3a6a4a 40%,#c8ffe0)':kind===3?'linear-gradient(#1a1a4a,#5a5aa0 40%,#c8c8ff)':final?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':kind===2?'linear-gradient(#ffe08a,#ffb36b 40%,#3a6aa8)':'linear-gradient(#ffb36b,#ff7e8a 40%,#5a3a8a)');
   $('#endStats').innerHTML=`<p>ดาเมจรวม <b style="color:var(--gold)">${G.stats.dmg}</b> · สู้ไปทั้งหมด <b style="color:var(--gold)">${G.stats.turns}</b> รอบ · หาเหรียญได้ <b style="color:var(--gold)">💰${G.stats.goldEarned}</b> · เริ่มบทใหม่ <b style="color:var(--gold)">${G.stats.retries}</b> ครั้ง</p><p class="small">ผู้ร่วมทาง: ${owned().map(h=>h.name).join(' · ')}</p>`;
   $('#endParty').innerHTML=owned().map(h=>sprImg(h.spr,h.pal,64)).join('')+sprImg('lantern',{},64);
   overlay('ending',true);
@@ -3000,6 +3377,7 @@ function showEnding(kind){
 // ============== BIG FX: screen flash + ultimate cut-in ==============
 function flash(color='#fff'){const f=$('#flash');f.style.background=`radial-gradient(circle,${color}ee,${color}55 60%,transparent)`;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');}
 async function cutIn(h,s){
+  if(PREF.cine&&await CINE.play(h,s)){playFx('manaBurst',h);FX3D.cam(900,pick(['cam3d','cam3dL','cam3dR']));return;}
   const c=$('#cutin'),col=ROLES[h.role].c;
   c.innerHTML=`<div class="ciBand" style="--c:${col}"><div class="ciSpr">${sprImg(h.spr,h.pal,150)}</div><div class="ciTxt"><div class="ciName">${h.name}</div><div class="ciSkill">${s.n}</div></div></div>`;
   c.classList.remove('on');void c.offsetWidth;c.classList.add('on');
@@ -3013,10 +3391,10 @@ const TOWER_BG='linear-gradient(#0a0420,#2a1050 50%,#4a2a10)';
 let TIERS=null;
 function tierKeys(a,b){const n=new Set(),bs=new Set();for(let i=a;i<=b;i++)STAGES[i].waves.flat().forEach(k=>{const d=EN[k];if(d.big)bs.add(k);else if(!d.boss2)n.add(k);});return [[...n],[...bs]];}
 function towerSetup(f){
-  TIERS=TIERS||[tierKeys(0,P1_LAST),tierKeys(P1_LAST+1,P2_LAST),tierKeys(P2_LAST+1,P3_LAST),tierKeys(P3_LAST+1,P4_LAST),tierKeys(P4_LAST+1,P5_LAST),tierKeys(P5_LAST+1,STAGES.length-1)];
-  const ti=Math.min(G.p6?5:G.p5?4:G.p4?3:2,Math.floor((f-1)/10)),r=(f-1)%10;
-  G.towerS=ti===0?Math.min(P1_LAST,Math.floor(r*.7)):ti===1?P1_LAST+1+Math.floor(r*.95):ti===2?P2_LAST+1+Math.min(5,Math.floor(Math.max(0,f-21)*.6)):ti===3?P3_LAST+1+Math.min(5,Math.floor(Math.max(0,f-31)*.6)):ti===4?P4_LAST+1+Math.min(5,Math.floor(Math.max(0,f-41)*.6)):P5_LAST+1+Math.min(5,Math.floor(Math.max(0,f-51)*.6));
-  G.towerM=1+Math.max(0,f-(G.p6?60:G.p5?50:G.p4?40:30))*.06;
+  TIERS=TIERS||[tierKeys(0,P1_LAST),tierKeys(P1_LAST+1,P2_LAST),tierKeys(P2_LAST+1,P3_LAST),tierKeys(P3_LAST+1,P4_LAST),tierKeys(P4_LAST+1,P5_LAST),tierKeys(P5_LAST+1,P6_LAST),tierKeys(P6_LAST+1,STAGES.length-1)];
+  const ti=Math.min(G.p7?6:G.p6?5:G.p5?4:G.p4?3:2,Math.floor((f-1)/10)),r=(f-1)%10;
+  G.towerS=ti===0?Math.min(P1_LAST,Math.floor(r*.7)):ti===1?P1_LAST+1+Math.floor(r*.95):ti===2?P2_LAST+1+Math.min(5,Math.floor(Math.max(0,f-21)*.6)):ti===3?P3_LAST+1+Math.min(5,Math.floor(Math.max(0,f-31)*.6)):ti===4?P4_LAST+1+Math.min(5,Math.floor(Math.max(0,f-41)*.6)):ti===5?P5_LAST+1+Math.min(5,Math.floor(Math.max(0,f-51)*.6)):P6_LAST+1+Math.min(5,Math.floor(Math.max(0,f-61)*.6));
+  G.towerM=1+Math.max(0,f-(G.p7?70:G.p6?60:G.p5?50:G.p4?40:30))*.06;
   G.towerB=(ti===0?.55+.045*r:ti===1?.55+.035*r:.55+.03*Math.min(r+Math.max(0,f-30),15))*G.towerM;
   const [norm,boss]=TIERS[ti];
   if(f%5===0)return [[pick(norm),pick(norm)],[pick(boss)]];
@@ -3040,8 +3418,8 @@ async function runTower(f){
   G.inBattle=false;fxClearAll();
   owned().forEach(h=>{h.form=null;h.st={};h.barrier=0;h.hp=keep[h.id]!=null?keep[h.id]:h.maxHp;});
   G.mode=null;let note='';
-  if(win){const rw=towerReward(f),gm=G.p4?(f%5===0?10:3):0;G.gems=(G.gems||0)+gm;boom(f%5===0?'stars':'win');G.coupons+=rw.c;G.gold+=rw.g;G.stats.goldEarned+=rw.g;const first=f>G.tower.best;G.tower.best=Math.max(G.tower.best,f);
-    note=`ได้รับ 🎟️ คูปอง ${rw.c} ใบ · 💰${rw.g}${gm?` · 💎${gm}`:''}${first?' · 🏆 สถิติใหม่!':''}`;}
+  if(win){if(G.p7)G.dust=(G.dust||0)+(f%5===0?15:6);const rw=towerReward(f),gm=G.p4?(f%5===0?10:3):0;G.gems=(G.gems||0)+gm;boom(f%5===0?'stars':'win');G.coupons+=rw.c;G.gold+=rw.g;G.stats.goldEarned+=rw.g;const first=f>G.tower.best;G.tower.best=Math.max(G.tower.best,f);
+    note=`ได้รับ 🎟️ คูปอง ${rw.c} ใบ · 💰${rw.g}${gm?` · 💎${gm}`:''}${G.p7?` · 🔮${f%5===0?15:6}`:''}${first?' · 🏆 สถิติใหม่!':''}`;}
   else{SFX.lose();note='ทีมล้มหมดแล้ว... HP ของทุกคนในเนื้อเรื่องยังเท่าเดิม ไม่เสียอะไร ลองจัดทีมหรืออัปเกรดแล้วมาใหม่!';}
   saveGame();
   $('#trTitle').textContent=win?`🗼 ผ่านชั้น ${f}!`:`🗼 พ่ายแพ้ที่ชั้น ${f}`;$('#trNote').innerHTML=note;
@@ -3176,6 +3554,7 @@ function boom(kind='win'){
 // ============== PIXEL-ART BACKGROUNDS (procedural, one per region) ==============
 const BGC={};
 function bgArt(th){
+  if(th.startsWith('hd_'))return bgHD(th);
   const PT=innerHeight>innerWidth*1.1,key=th+(PT?'|p':'');if(BGC[key])return BGC[key];const W=240,H=150,cv=document.createElement('canvas');cv.width=W;cv.height=PT?300:H;const c=cv.getContext('2d');
   let sd=0;for(const ch of th)sd=(sd*31+ch.charCodeAt(0))>>>0;const R=()=>((sd=(sd*1664525+1013904223)>>>0)/4294967296);
   const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
@@ -3250,10 +3629,10 @@ function bgArt(th){
 }
 
 // ============== PART 4 SYSTEMS (unlock after finishing part 3) ==============
-const P4_HEROES=['themis'],GACHA2_HEROES=['kaiser','yoru','aether','alpha9','morus','marina','nebula','eclipse'];
+const P4_HEROES=['themis'],GACHA2_HEROES=['kaiser','yoru','aether','alpha9','morus','marina','nebula','eclipse','zorb','dracula'];
 const DIFF=[{n:'🟢 ปกติ',hp:1,atk:1,rw:1},{n:'🟠 ยาก',hp:1.5,atk:1.25,rw:1.6},{n:'🔴 นรก',hp:2.2,atk:1.55,rw:2.5}];
 const curDiff=()=>(G.p4&&G.mode!=='tower')?DIFF[G.diff||0]:DIFF[0];
-function diffBar(){if(!G.p4)return '';return `<div class="sect">🔥 ความยาก (เนื้อเรื่องภาค 4–5 + เนื้อเรื่องเสริม): ${DIFF.map((d,i)=>`<button class="btn sm ${G.diff===i?'gold':''}" data-act="diff" data-d="${i}">${d.n}</button>`).join(' ')}<div class="small">ศัตรู HP x${DIFF[G.diff||0].hp} · ATK x${DIFF[G.diff||0].atk} · รางวัล 💰💎 x${DIFF[G.diff||0].rw}</div></div>`;}
+function diffBar(){if(!G.p4)return '';return `<div class="sect">🔥 ความยาก (ภาค 4 ขึ้นไป + เรื่องเสริม): ${DIFF.map((d,i)=>`<button class="btn sm ${G.diff===i?'gold':''}" data-act="diff" data-d="${i}">${d.n}</button>`).join(' ')}<div class="small">ศัตรู HP x${DIFF[G.diff||0].hp} · ATK x${DIFF[G.diff||0].atk} · รางวัล 💰💎 x${DIFF[G.diff||0].rw}</div></div>`;}
 
 // ---------- 🛡️ MOBA-style item shop: build components into full items ----------
 const ITEMS={
@@ -3410,7 +3789,7 @@ async function runSide(id,retry){
   saveGame();$('#trTitle').textContent=win?`📖 จบตอน ${sd.name}`:`📖 พ่ายแพ้ใน ${sd.name}`;$('#trNote').innerHTML=note;$('#trNext').style.display='none';$('#trRetry').style.display=win?'none':'';overlay('towerRes',true);
 }
 // per-run reset shared by story / tower / side
-function resetUnits(full){G.heroes.forEach(h=>{if(full)h.hp=h.maxHp;h.st={};h.barrier=0;h.guard=false;h.critNext=false;h._fx={};h.form=null;h.reviveUsed=false;h._cb=0;h.stk=0;h.stance=0;h.cards=[];h.aur=0;h.wolf=0;h.chains=h.id==='vesper'?3:null;h.prism='R';h.gaUsed=false;});G.lastSkill=null;G.skillLog=[];G.tbRev=false;recalcTB();}
+function resetUnits(full){G.heroes.forEach(h=>{if(full)h.hp=h.maxHp;h.st={};h.barrier=0;h.guard=false;h.critNext=false;h._fx={};h.form=null;h.reviveUsed=false;h._cb=0;h.stk=0;h.stance=0;h.cards=[];h.aur=0;h.wolf=0;h.chains=h.id==='vesper'?3:null;h.prism='R';h.gaUsed=false;p7Reset(h);});G.awkG=0;G.ulting=G.casting=null;G.lastSkill=null;G.skillLog=[];G.tbRev=false;recalcTB();}
 // wave-start loadout effects
 function loadoutWave(){
   const sb=TBv('startBarrier'),fs=TBv('firstStrike');
@@ -3418,7 +3797,7 @@ function loadoutWave(){
   if(fs){BFX.rain({c:['#ffd34e','#fff'],n:18,ms:900,kind:'meteor'});for(const e of liveE())dmgEnemy(e,e.maxHp*fs*(e.big?.5:1),{noCombo:1,dot:'card'});}
 }
 
-function heroMul(h){return (1+itemU(h,'atkPct')+TBv('atkPct'))*(h.id==='phrai'?1+.08*(h.stk||0):1)*(G.sideFeat&&G.sideFeat.includes(h.id)?1.2:1)*(HEROES[h.id].atkMul?HEROES[h.id].atkMul(h):1)*(HEROES[h.id].pw||1);}
+function heroMul(h){return (1+itemU(h,'atkPct')+TBv('atkPct'))*(h.id==='phrai'?1+.08*(h.stk||0):1)*(G.sideFeat&&G.sideFeat.includes(h.id)?1.2:1)*(HEROES[h.id].atkMul?HEROES[h.id].atkMul(h):1)*(HEROES[h.id].pw||1)*(h.awk>0?1.3:1)*(1+runeV(h,'atk'));}
 bfxResize();addEventListener('resize',bfxResize);
 // full-screen tidal wave sweeping across the enemy side
 BFX.wave=function(o={}){const cs=o.c||['#0a3a6a','#1a7ad0','#4ac0ff','#e8fbff'],H=BFX.H,W=BFX.W,top=H*(o.top||.08),bot=H*(o.bot||.55),hh=bot-top,sp=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:1+Math.random()*3,v:.5+Math.random()}));
@@ -3443,7 +3822,7 @@ SIDES.push(
 );
 
 // ---- balance pass: per-chapter HP/ATK multipliers that smooth out difficulty spikes (story mode only) ----
-const STAGE_BAL=[[1,1],[0.95,1.01],[1.01,0.91],[0.92,1.07],[1.1,0.84],[0.7,0.7],[1.1,1.0],[0.95,0.95],[0.87,1.1],[0.73,0.79],[0.76,0.88],[1.1,0.95],[0.84,0.94],[1.1,0.71],[1.03,0.91],[0.99,1.1],[0.98,1.0],[0.95,0.95],[0.74,1],[0.97,0.97],[0.98,0.92],[1,0.93],[1.1,1.0],[0.95,0.95],[0.94,1.1],[1.04,0.8],[0.88,0.97],[0.99,0.7],[1.1,1.0],[0.95,0.95],[0.98,1.03],[0.98,1],[1.01,1.01],[1.06,1],[1.06,1.0],[0.95,0.9],[1,1],[1,0.85],[0.95,1],[1,1],[1,1]];
+const STAGE_BAL=[[1,1],[0.95,1.01],[1.01,0.91],[0.92,1.07],[1.1,0.84],[0.7,0.7],[1.1,1.0],[0.95,0.95],[0.87,1.1],[0.73,0.79],[0.76,0.88],[1.1,0.95],[0.84,0.94],[1.1,0.71],[1.03,0.91],[0.99,1.1],[0.98,1.0],[0.95,0.95],[0.74,1],[0.97,0.97],[0.98,0.92],[1,0.93],[1.1,1.0],[0.95,0.95],[0.94,1.1],[1.04,0.8],[0.88,0.97],[0.99,0.7],[1.1,1.0],[0.95,0.95],[0.98,1.03],[0.98,1],[1.01,1.01],[1.06,1],[1.06,1.0],[0.95,0.9],[1,1],[1,0.85],[0.95,1],[1,1],[1,1],[0.95,0.9],[1,0.95],[1,0.95],[1,0.95],[1,0.95],[1,1]];
 STAGES.forEach((x,i)=>{x.bal=STAGE_BAL[i]||[1,1];});
 // ============== FX3D: perspective-projected 3D effects on the big-fx canvas (no libraries) ==============
 const F3={f:440};
@@ -3490,7 +3869,191 @@ const FX3D={
   cam(ms=900,kind=''){const f=$('#field');if(!f)return;f.classList.remove('cam3d','cam3dL','cam3dR');void f.offsetWidth;f.classList.add(kind||'cam3d');clearTimeout(FX3D._t);FX3D._t=setTimeout(()=>f.classList.remove('cam3d','cam3dL','cam3dR'),G.fast?ms*.3:ms);},
 };
 
+// ============== PART 7 SYSTEMS: runes, extra skills, awakening ==============
+const RPATH={
+  kill:{n:'พิฆาต',i:'🗡️',c:'#ff6a6a',key:{exec:['เครื่องประหาร','ตีเป้าเดิมครบทุก 3 ครั้ง ระเบิดดาเมจเพิ่ม',v=>`${Math.round(45+v*9)}% ATK`],hunt:['ล่าหัวบอส','ดาเมจใส่บอสแรงขึ้น',v=>`${Math.round(10+v*3)}% (ศัตรูทั่วไป ${Math.round(3+v)}%)`]},
+    min:{atk:['พลังโจมตี','ATK',v=>`+${2+v*1.5}%`],crit:['ตาเหยี่ยว','โอกาสคริ',v=>`+${2+v*1.2}%`],cd:['บาดลึก','ดาเมจคริ',v=>`+${8+v*4}%`]}},
+  guard:{n:'ปราการ',i:'🛡️',c:'#6ab0ff',key:{last:['โล่วาระสุดท้าย','HP ต่ำกว่า 40% ได้เกราะ (คลื่นละครั้ง)',v=>`${Math.round(18+v*4)}% ของ HP`],thorn:['เกราะหนาม','สะท้อนดาเมจที่โดนกลับไป',v=>`${Math.round(14+v*4)}%`]},
+    min:{hp:['ร่างกายแกร่ง','เกราะตอนเริ่มคลื่น',v=>`${3+v}% ของ HP`],def:['หนังหิน','ลดดาเมจที่รับ',v=>`${2+v}%`],reg:['ฟื้นตัวไว','ฟื้น HP ทุกรอบ',v=>`${(1+v*.4).toFixed(1)}%`]}},
+  mind:{n:'ปัญญา',i:'🔮',c:'#c08aff',key:{flame:['เปลวไฟไม่ดับ','ใช้สกิลที่เสียแสงครบ 3 ครั้ง คืนแสง',v=>`+${v>=4?2:1}`],mage:['จ้าวแห่งท่าไม้ตาย','ท่าไม้ตายแรงขึ้น',v=>`${Math.round(14+v*4)}%`]},
+    min:{hup:['มือรักษา','ได้รับการฮีลมากขึ้น',v=>`+${4+v*2}%`],gau:['จิตตื่นรู้','เกจปลุกพลังเต็มเร็วขึ้น',v=>`+${10+v*5}%`],skl:['ช่ำชอง','ดาเมจสกิลที่ใช้แสง',v=>`+${2+v*1.5}%`]}},
+  shade:{n:'เงา',i:'🌙',c:'#5ae0b0',key:{reap:['เก็บเกี่ยววิญญาณ','เก็บศัตรูได้: ฮีลและท่าต่อไปคริแน่นอน',v=>`ฮีล ${Math.round(8+v*2)}%`],echo:['เงาตามติด','โอกาสตีซ้ำ 45% ATK',v=>`${Math.round(12+v*3)}%`]},
+    min:{ste:['กระหาย','ดูดเลือด',v=>`${2+v}%`],dod:['พลิ้วไหว','โอกาสหลบเป้าเดียว',v=>`${2+v}%`],gold:['มือไว','เหรียญที่ได้เมื่อเก็บศัตรู',v=>`+${10+v*5}%`]}},
+};
+const RKEY={},RMIN={};for(const p in RPATH){for(const k in RPATH[p].key)RKEY[k]={p,k,n:RPATH[p].key[k][0],d:RPATH[p].key[k][1],v:RPATH[p].key[k][2]};for(const k in RPATH[p].min)RMIN[k]={p,k,n:RPATH[p].min[k][0],d:RPATH[p].min[k][1],v:RPATH[p].min[k][2]};}
+const RCOST=[0,40,70,110,160];
+const RNUM={exec:v=>.45+v*.09,hunt:v=>.1+v*.03,last:v=>.18+v*.04,thorn:v=>.14+v*.04,mage:v=>.14+v*.04,reap:v=>.08+v*.02,echo:v=>.12+v*.03,atk:v=>.02+v*.015,crit:v=>.02+v*.012,cd:v=>.08+v*.04,hp:v=>.03+v*.01,def:v=>.02+v*.01,reg:v=>.01+v*.004,hup:v=>.04+v*.02,gau:v=>.1+v*.05,skl:v=>.02+v*.015,ste:v=>.02+v*.01,dod:v=>.02+v*.01,gold:v=>.1+v*.05};
+const runeOf=h=>G.p7&&h&&h.isHero&&h.rune?h.rune:null;
+const runeK=(h,k)=>{const r=runeOf(h);return !!r&&r.k===k;};
+function runeV(h,k){const r=runeOf(h);if(!r)return 0;return (r.k===k||(r.m||[]).includes(k))?RNUM[k](r.lv||1):0;}
+function runeOut(src,e,o){if(!src||!src.isHero||o.dot||o.rune)return 1;let m=1;const r=runeOf(src);if(r){if(r.k==='hunt')m+=e.big?RNUM.hunt(r.lv):.03+.01*r.lv;if(r.k==='mage'&&G.ulting===src)m+=RNUM.mage(r.lv);if(G.casting===src)m+=runeV(src,'skl');}return m;}
+async function runeHit(src,e,d,o){
+  if(!src||!src.isHero||o.dot||o.echo||o.rune||d<=0)return;gauge(src,1.6);const r=runeOf(src);if(!r||e.hp<=0)return;
+  if(r.k==='exec'){e._xk=e._xk||{};e._xk[src.id]=(e._xk[src.id]||0)+1;if(e._xk[src.id]>=3){e._xk[src.id]=0;floatTxt(e,'🗡️ ประหาร!','combo');playFx('crit',e);await dmgEnemy(e,atkOf(src)*RNUM.exec(r.lv),{src,noCombo:1,rune:1});}}
+  else if(r.k==='echo'&&Math.random()<RNUM.echo(r.lv)){playFx('blinkOut',e);await dmgEnemy(e,atkOf(src)*.45,{src,noCombo:1,rune:1});}
+}
+// ---- awakening gauge (shared by the team) ----
+function gauge(h,n){if(!G.p7||!G.inBattle)return;G.awkG=Math.min(100,(G.awkG||0)+n*(1+runeV(h,'gau')));const b=$('#awkFill');if(b){b.style.width=G.awkG+'%';b.parentElement.classList.toggle('full',G.awkG>=100);}}
+const costOf=(h,s)=>h&&h.awk>0&&HEROES[h.id]&&HEROES[h.id].skills[4]===s?Math.max(0,s.c-2):s.c;
+async function awaken(){
+  if(G.busy||G.actIdx<0||!G.p7||(G.awkG||0)<100)return;const h=G.heroes[G.actIdx];if(h.awk>0)return;G.busy=true;G.awkG=0;h.awk=2;renderAll();SFX.charge();flash(ROLES[h.role].c);
+  if(typeof CINE!=='undefined'&&PREF.cine)await CINE.awaken(h);
+  BFX.rays(h,{c:[ROLES[h.role].c,'#fff'],ms:1100});FX3D.rings(h,{r:120,ms:1100});BFX.rise(h,{c:[ROLES[h.role].c,'#fff'],n:40});
+  say(`⚡ ${h.name} ปลุกพลัง! 2 รอบ: ATK +30% และท่าไม้ตายใช้แสงน้อยลง 2`);await healHero(h,h.maxHp*.15,true);G.busy=false;renderAll();
+}
+// ---- extra skills: free actions with a cooldown ----
+const ARTS={
+  spark:{n:'จุดไส้ตะเกียง',ico:'🏮',cd:4,p:0,t:'none',d:'แสง +3 ทันที',run:async h=>{SFX.holy();playFx('collect',h,{palette:FXPAL.gold});gain(3);}},
+  mend:{n:'ผ้าพันแผลเวท',ico:'🩹',cd:4,p:0,t:'ally',d:'ฮีลเพื่อน 25% ของ HP และล้างพิษ',run:async(h,t)=>{cleanse(t);await healHero(t,t.maxHp*.25);}},
+  smash:{n:'ทลายโล่',ico:'🔨',cd:4,p:40,t:'enemy',d:'ตี 80% โล่ของเป้าหมายแตกหมด + เปราะ 15% 1 รอบ',run:async(h,t)=>{t.block=0;await hitE(h,t,.8,{fx:'groundSlam'});addSt(t,'vuln',.15,1);}},
+  jolt:{n:'สายฟ้าขัดจังหวะ',ico:'⚡',cd:6,p:60,t:'enemy',d:'ทำให้เป้าหมายมึน (ขัดท่าใหญ่ได้)',run:async(h,t)=>{SFX.zap();BFX.bolt(t,{n:3,ms:500});stunE(t);await sleep(300);}},
+  fury:{n:'ปลดลิมิต',ico:'🔥',cd:5,p:60,t:'none',d:'ตัวเอง ATK +35% รอบนี้ และท่าต่อไปคริแน่นอน',run:async h=>{SFX.charge();playFx('rage',h);addSt(h,'atkUp',.35,1);h.critNext=true;await sleep(250);}},
+  veil:{n:'ม่านเงา',ico:'👻',cd:5,p:60,t:'ally',d:'เพื่อนล่องหน 1 รอบ (ศัตรูมองไม่เห็น)',run:async(h,t)=>{SFX.dark();playFx('smokeBomb',t);addSt(t,'stealth',1,1);await sleep(250);}},
+  ward:{n:'กำแพงแสง',ico:'🔰',cd:5,p:80,t:'none',d:'ทั้งทีมได้เกราะ 10% ของ HP',run:async()=>{SFX.shield();for(const x of liveH()){playFx('forceField',x);addBarrier(x,x.maxHp*.1);}await sleep(250);}},
+  wave:{n:'คลื่นกระแทก',ico:'🌊',cd:5,p:80,t:'none',d:'ตีทุกตัว 55% + อ่อนแรง 15% 1 รอบ',run:async h=>{BFX.ring(h,{c:['#fff','#7fc8ff'],r:240});await aoeE(h,.55,{fx:'groundSlam',each:e=>addSt(e,'weak',.15,1,true)});}},
+  pact:{n:'แลกเลือดเป็นแสง',ico:'🩸',cd:3,p:100,t:'none',d:'เสีย HP 15% แสง +4',run:async h=>{const c=Math.min(h.hp-1,Math.round(h.maxHp*.15));h.hp-=c;floatTxt(h,`-${c}`,'hdmg');SFX.dark();gain(4);updateUnit(h);await sleep(200);}},
+  rebirth:{n:'คำสัญญาสุดท้าย',ico:'🕊️',cd:99,p:140,t:'none',d:'ชุบชีวิตเพื่อนที่ล้มคนแรก 35% (คลื่นละครั้ง ถ้าไม่มีใครล้ม: ฮีลทั้งทีม 12%)',run:async()=>{const f=fallen()[0];if(f)reviveHero(f,f.maxHp*.35);else for(const x of liveH())await healHero(x,x.maxHp*.12,true);}},
+};
+for(const k in ARTS){const a=ARTS[k];a.id=k;a.art=1;a.c=0;const d=a.d;a.d=()=>d;a.desc=d;}
+const artReady=(h,id)=>!(h.acd&&h.acd[id]>0);
+function p7Reset(h){h.m3key=null;h.rel=0;h.relR=0;h.seals=[];h.decoy=0;h.pup=0;h.dna=[];h.elem=0;h.awk=0;h.acd={};h.runeU=0;h._cast=0;}
+function p7Wave(){G.heroes.forEach(h=>{h.runeU=0;const v=runeV(h,'hp');if(v&&h.hp>0)addBarrier(h,h.maxHp*v);});}
+async function p7Round(){for(const h of G.heroes){if(h.acd)for(const k in h.acd)if(h.acd[k]>0)h.acd[k]--;if(h.awk>0){h.awk--;if(!h.awk){floatTxt(h,'⚡ พลังสงบลง','info');}}if(h.hp>0){const v=runeV(h,'reg');if(v&&h.hp<h.maxHp)healHero(h,h.maxHp*v,true);}}}
+// Bella takes 30% of the damage meant for the team
+function pupShield(h,d){const e=G.heroes.find(x=>x.id==='elio'&&x.hp>0&&x.pup>0);if(!e||d<=1)return d;const a=Math.min(e.pup,Math.round(d*.3));if(a<=0)return d;e.pup-=a;floatTxt(h,`🪆-${a}`,'info');if(e.pup<=0){e.pup=0;floatTxt(e,'🪆 เบลล่าพัง!','info');}updateUnit(e);return d-a;}
+// ---- camp pages ----
+const p7Lock=()=>`<div class="lockBox"><div style="font-size:44px">🔒</div><b>ระบบนี้เปิดในภาค 7 · นครราตรีที่สิบสาม</b><p class="small">จบภาค 6 (บทที่ 41) เพื่อปลดล็อก รูน 🔮 สกิลเสริม 📘 และเกจปลุกพลัง ⚡</p></div>`;
+const heroStrip=h=>`<div class="chips strip">${owned().slice().sort((a,b)=>G.party.includes(b.id)-G.party.includes(a.id)).map(x=>`<div class="chip ${x.id===h.id?'on':''} ${G.party.includes(x.id)?'inP':''}" data-act="pickHero" data-id="${x.id}" title="${x.name}">${sprImg(x.spr,x.pal,40)}</div>`).join('')}</div>`;
+const campH=()=>{const o=owned();if(!o.find(h=>h.id===G.campHero))G.campHero=o[0].id;return G.roster[G.campHero];};
+function campRunes(){
+  if(!G.p7)return p7Lock();const h=campH(),r=h.rune||{k:null,m:[],lv:1},path=G.rPath&&RPATH[G.rPath]?G.rPath:(r.k?RKEY[r.k].p:'kill'),P=RPATH[path],lv=r.lv||1,c=RCOST[lv];
+  const cell=(k,R,on,act)=>`<div class="rn ${on?'on':''}" style="--rc:${RPATH[R.p].c}" data-act="${act}" data-id="${h.id}" data-k="${k}"><b>${R.n}</b><span>${R.d}</span><i>${R.v(lv)}</i></div>`;
+  return heroStrip(h)+`<div class="runeTop"><div class="rHero">${sprImg(h.spr,h.pal,92)}<div><b>${h.name}</b><br>${roleTag(h.role)}<div class="small">หน้ารูนเลเวล <b style="color:var(--gold)">${lv}</b>/5</div>${c?`<button class="btn sm gold" data-act="rlv" data-id="${h.id}" ${G.dust<c?'disabled':''}>อัปเลเวล 🔮${c}</button>`:'<span class="small">✨ เลเวลสูงสุด</span>'}</div></div>
+   <div class="rNow">${r.k?`<div class="rBig" style="--rc:${RPATH[RKEY[r.k].p].c}">${RPATH[RKEY[r.k].p].i}<small>${RKEY[r.k].n}</small></div>`:'<div class="rBig empty">?<small>แกนรูน</small></div>'}${[0,1,2].map(i=>{const m=(r.m||[])[i];return m?`<div class="rSm" style="--rc:${RPATH[RMIN[m].p].c}">${RPATH[RMIN[m].p].i}<small>${RMIN[m].n}</small></div>`:'<div class="rSm empty">+<small>รูนย่อย</small></div>';}).join('')}</div></div>
+  <div class="sect">เลือก <b>แกนรูน 1 อัน</b> และ <b>รูนย่อย 3 อัน</b> ผสมข้ามสายได้ เปลี่ยนฟรีตลอดเวลา · ผงรูน 🔮 <b style="color:var(--gold)">${G.dust}</b></div>
+  <div class="rTabs">${Object.entries(RPATH).map(([k,x])=>`<button class="btn sm ${k===path?'on':''}" style="--rc:${x.c}" data-act="rpath" data-k="${k}">${x.i} ${x.n}</button>`).join('')}</div>
+  <div class="rGrid two">${Object.keys(P.key).map(k=>cell(k,RKEY[k],r.k===k,'rkey')).join('')}</div><div class="rGrid three">${Object.keys(P.min).map(k=>cell(k,RMIN[k],(r.m||[]).includes(k),'rmin')).join('')}</div>`;
+}
+function campArts(){
+  if(!G.p7)return p7Lock();const h=campH(),a=h.arts||[];
+  return heroStrip(h)+`<div class="runeTop"><div class="rHero">${sprImg(h.spr,h.pal,92)}<div><b>${h.name}</b><br>${roleTag(h.role)}<div class="small">ใส่ได้ 2 ช่อง</div></div></div><div class="rNow">${[0,1].map(i=>{const x=ARTS[a[i]];return x?`<div class="rBig" style="--rc:#ffd34e" data-act="aun" data-id="${h.id}" data-k="${a[i]}">${x.ico}<small>${x.n}</small></div>`:'<div class="rBig empty">+<small>ว่าง</small></div>';}).join('')}</div></div>
+  <div class="sect">📘 สกิลเสริมใช้ได้ <b>โดยไม่เสียเทิร์น</b> แต่มีคูลดาวน์ · เรียนครั้งเดียวใส่ให้ฮีโร่กี่คนก็ได้ · ผงรูน 🔮 <b style="color:var(--gold)">${G.dust}</b></div>
+  <div class="rGrid two">${Object.values(ARTS).map(x=>{const own=x.p===0||(G.arts||[]).includes(x.id),on=a.includes(x.id);return `<div class="rn ${on?'on':''}" style="--rc:${own?'#ffd34e':'#7a70a0'}"><b>${x.ico} ${x.n}</b><span>${x.desc}</span><i>คูลดาวน์ ${x.cd>50?'คลื่นละครั้ง':x.cd+' รอบ'}</i>${own?`<button class="btn sm ${on?'':'gold'}" data-act="${on?'aun':'aeq'}" data-id="${h.id}" data-k="${x.id}">${on?'ถอดออก':'ใส่'}</button>`:`<button class="btn sm gold" data-act="abuy" data-id="${h.id}" data-k="${x.id}" ${G.dust<x.p?'disabled':''}>เรียน 🔮${x.p}</button>`}</div>`;}).join('')}</div>`;
+}
+function p7Act(act,b,h){
+  const k=b.dataset.k;
+  if(act==='rpath'){G.rPath=k;SFX.sel();return true;}
+  if(act==='rkey'){h.rune=h.rune||{k:null,m:[],lv:1};h.rune.k=k;SFX.shield();return true;}
+  if(act==='rmin'){h.rune=h.rune||{k:null,m:[],lv:1};const m=h.rune.m,i=m.indexOf(k);if(i>=0)m.splice(i,1);else{m.push(k);if(m.length>3)m.shift();}SFX.sel();return true;}
+  if(act==='rlv'){h.rune=h.rune||{k:null,m:[],lv:1};const c=RCOST[h.rune.lv];if(c&&G.dust>=c){G.dust-=c;h.rune.lv++;SFX.buy();}return true;}
+  if(act==='abuy'){const a=ARTS[k];if(a&&G.dust>=a.p&&!G.arts.includes(k)){G.dust-=a.p;G.arts.push(k);SFX.buy();}return true;}
+  if(act==='aeq'){h.arts=h.arts||[];if(!h.arts.includes(k)){h.arts.push(k);if(h.arts.length>2)h.arts.shift();}SFX.shield();return true;}
+  if(act==='aun'){h.arts=(h.arts||[]).filter(x=>x!==k);SFX.sel();return true;}
+  return false;
+}
+// ============== PREFERENCES ==============
+const PREF=Object.assign({cine:2,spd:1},(()=>{try{return JSON.parse(localStorage.getItem('lanternPref')||'{}');}catch(e){return {};}})());window.SPD=PREF.spd;
+const savePref=()=>{window.SPD=PREF.spd;try{localStorage.setItem('lanternPref',JSON.stringify(PREF));}catch(e){}};
+// ============== CINE: anime-style ultimate cutscenes (canvas + 3D figures) ==============
+const CINE={on:false,skip:null,
+  theme:{sleuth:['#0a0c18','#c88a3a','#ffe0a0','rain'],deming:['#1a0602','#e06a14','#ffe27a','talis'],saika:['#02100e','#10a088','#a0ffe0','slash'],elio:['#14041a','#c02a7a','#ffc0e0','string'],sentry:['#020a18','#1a7ad0','#a0f0ff','tech'],zorb:['#04100a','#3a9a3a','#d0ff8a','bubble'],dracula:['#100006','#a01028','#ff8a9a','moon'],rattikan:['#04040f','#3a4ab0','#d0e0ff','star']},
+  // subject: a rigged 3D model, or a classic pixel sprite extruded into voxels
+  model(h){const k=h.m3key||h.spr;if(M3.has(k))return {m:M3.M[k],rig:1};const o={...PAL,...(h.pal||{})};return {m:M3.voxel(k+JSON.stringify(h.pal||{}),SPR[h.spr],o),rig:0};},
+  async play(h,s){
+    if(!M3.ok()||CINE.on)return false;const full=PREF.cine>1&&!G.fast,T=G.fast?420:full?2350:1250;
+    const col=ROLES[h.role].c,th=CINE.theme[h.id]||['#07040f',col,'#ffffff','star'];
+    SFX.charge();beep(160,.5,'sawtooth',.05,500);await CINE.run(T,(c,W,H,k,t)=>CINE.frame(c,W,H,k,t,{h,s,col,th,full,...CINE.model(h)}));return true;},
+  async awaken(h){if(!M3.ok()||CINE.on)return;const col=ROLES[h.role].c,mm=CINE.model(h);await CINE.run(G.fast?250:900,(c,W,H,k,t)=>{const a=k<.15?k/.15:k>.8?(1-k)/.2:1;c.globalAlpha=a*.72;c.fillStyle='#04020c';c.fillRect(0,0,W,H);c.globalAlpha=a;CINE.speed(c,W,H,t,col,60);CINE.fig(c,mm,W/2,H*.52,Math.min(W*1.3,H*.95)*(1+k*.1),mm.rig?'power':'idle',t,{yaw:Math.sin(k*2)*.3,pitch:-.06,dist:mm.rig?4.6:4.8,ty:mm.rig?1.25:1});CINE.word(c,'ปลุกพลัง',W/2,H*.84,Math.min(W*.15,84),col,Math.min(1,k*5));});},
+  run(T,draw){return new Promise(res=>{const cv=$('#cine'),c=cv.getContext('2d'),d=Math.min(1.5,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;cv.classList.add('on');CINE.on=true;const t0=performance.now();let done=false;
+    const end=()=>{if(done)return;done=true;CINE.on=false;CINE.skip=null;cv.classList.remove('on');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);res();};CINE.skip=end;setTimeout(end,T+900);
+    const f=now=>{if(done)return;const t=now-t0,k=t/(T/(window.SPD>1?1.35:1));if(k>=1)return end();c.setTransform(d,0,0,d,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);try{draw(c,W,H,Math.max(0,k),t/1000);}catch(e){console.error(e);return end();}requestAnimationFrame(f);};requestAnimationFrame(f);});},
+  fig(c,mm,x,y,size,pose,t,cam,o){const p=mm.rig?M3.poseOf(mm.m,pose,t,.5):{root:[0,0,0,0,0,0]};const base=mm.m.cam||{};const cc={fov:.58,ty:1.16,dist:4.5,...cam};if(mm.rig&&base.tx)cc.tx=0;const g=M3.shot(mm.m,p,cc,o);if(g)c.drawImage(g,x-size/2,y-size/2,size,size);},
+  speed(c,W,H,t,col,n,cx=W/2,cy=H/2){c.save();c.translate(cx,cy);const R=Math.hypot(W,H);for(let i=0;i<n;i++){const s=(i*7919+Math.floor(t*22)*104729)%1000/1000,a=(i/n+s*.02)*6.283,r0=R*(.24+s*.24),w=.004+.012*((s*7)%1);c.fillStyle=i%4?'rgba(255,255,255,'+(.1+s*.45)+')':col;c.beginPath();c.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);c.lineTo(Math.cos(a-w)*R,Math.sin(a-w)*R);c.lineTo(Math.cos(a+w)*R,Math.sin(a+w)*R);c.fill();}c.restore();},
+  streaks(c,W,H,t,col){for(let i=0;i<46;i++){const s=(i*7919%997)/997,y=s*H,l=W*(.2+.5*((i*31%97)/97)),x=((i*577%1000)/1000*W*2+t*W*(2.2+s*2))%(W+l)-l;c.fillStyle=i%5?'rgba(255,255,255,'+(.06+s*.25)+')':col;c.fillRect(W-x-l,y,l,1.5+s*4);}},
+  word(c,txt,x,y,size,col,k,maxW){c.save();c.translate(x,y);const z=1+(1-ease(Math.min(1,k)))*2.2;c.scale(z,z);c.rotate(-.05);c.globalAlpha*=Math.min(1,k*2);c.font=`600 ${size}px Mitr,sans-serif`;c.textAlign='center';c.textBaseline='middle';const w=c.measureText(txt).width,mw=maxW||innerWidth*.92;if(w>mw)c.scale(mw/w,mw/w);c.lineJoin='round';c.lineWidth=size*.26;c.strokeStyle='#05020c';c.strokeText(txt,0,size*.04);c.lineWidth=size*.09;c.strokeStyle=col;c.strokeText(txt,0,0);c.fillStyle='#fff';c.fillText(txt,0,0);c.restore();},
+  bg(c,W,H,t,th,k){const g=c.createRadialGradient(W/2,H*.45,10,W/2,H*.45,Math.max(W,H)*.75);g.addColorStop(0,th[1]);g.addColorStop(.5,th[0]);g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,0,W,H);const R=Math.min(W,H),X=(i,m)=>((i*7919%997)/997)*m,cx=W/2,cy=H*.42;
+    c.save();const kind=th[3];
+    if(kind==='moon'){const r=R*.44;c.fillStyle='#ff3050';c.shadowColor='#ff2040';c.shadowBlur=60;c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.shadowBlur=0;c.fillStyle='rgba(90,0,20,.35)';for(let i=0;i<7;i++){c.beginPath();c.arc(cx+(X(i,1)-.5)*r*1.3,cy+(X(i+9,1)-.5)*r*1.3,r*(.05+X(i+3,.12)),0,7);c.fill();}
+      c.fillStyle='#16020a';for(let i=0;i<22;i++){const p=(X(i,1)+t*(.25+X(i+5,.4)))%1.2,x=W*(1.1-p*1.2),y=H*(.1+X(i+7,.75))+Math.sin(t*5+i)*18,s=R*(.02+X(i+2,.05)),f=Math.sin(t*16+i)*.6;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x-s,y-s*(1+f),x-s*2.4,y-s*f);c.quadraticCurveTo(x-s*1.2,y+s*.1,x,y+s*.7);c.quadraticCurveTo(x+s*1.2,y+s*.1,x+s*2.4,y-s*f);c.quadraticCurveTo(x+s,y-s*(1+f),x,y);c.fill();}}
+    else if(kind==='talis'){c.translate(cx,cy);for(let q=0;q<3;q++){c.save();c.rotate(t*(q%2?-.7:.5));c.strokeStyle=th[2];c.globalAlpha=.75-q*.18;c.lineWidth=3;const r=R*(.3+q*.13);c.beginPath();c.arc(0,0,r,0,7);c.stroke();for(let i=0;i<8;i++){c.save();c.rotate(i/8*6.283);c.translate(0,-r);c.fillStyle='#ffe27a';c.fillRect(-R*.022,-R*.045,R*.044,R*.09);c.fillStyle='#c8281e';c.fillRect(-R*.006,-R*.035,R*.012,R*.07);c.fillRect(-R*.014,-R*.018,R*.028,R*.008);c.restore();}c.restore();}}
+    else if(kind==='string'){c.strokeStyle='rgba(255,200,230,.55)';c.lineWidth=1.4;for(let i=0;i<30;i++){const x=X(i,W),b=cx+(x-cx)*.4+Math.sin(t*3+i)*24;c.beginPath();c.moveTo(x,0);c.quadraticCurveTo(x,H*.3,b,H);c.stroke();}c.fillStyle='rgba(120,10,50,.85)';for(const s of[-1,1]){c.beginPath();const w=W*(.2-.05*k);c.moveTo(s<0?0:W,0);for(let y=0;y<=H;y+=H/12)c.lineTo((s<0?w:W-w)+Math.sin(y*.02+t*2)*16,y);c.lineTo(s<0?0:W,H);c.fill();}}
+    else if(kind==='tech'){c.strokeStyle='rgba(90,220,255,.4)';c.lineWidth=1.5;for(let i=0;i<14;i++){const y=H*.62+Math.pow((i+t*3%1)/14,2.2)*H*.5;c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}for(let i=-12;i<=12;i++){c.beginPath();c.moveTo(cx+i*W*.02,H*.62);c.lineTo(cx+i*W*.2,H);c.stroke();}c.translate(cx,cy);for(let q=0;q<4;q++){c.rotate(t*(q%2?1.1:-.8));c.lineWidth=4+q*2;c.globalAlpha=.6;c.beginPath();c.arc(0,0,R*(.22+q*.08),0,1.3+q*.5);c.stroke();c.beginPath();c.arc(0,0,R*(.22+q*.08),3.1,4.2+q*.4);c.stroke();}}
+    else if(kind==='rain'){c.fillStyle='#05060e';for(let i=0;i<13;i++){const w=W/9,h=H*(.25+X(i+4,.4));c.fillRect(i*W/12-w*.2,H-h,w,h);}c.fillStyle=th[2];for(let i=0;i<60;i++)if(X(i,1)<.6)c.fillRect(X(i+3,W),H*(.52+X(i+11,.46)),5,8);c.strokeStyle='rgba(200,220,255,.4)';c.lineWidth=1.3;c.beginPath();for(let i=0;i<90;i++){const y=(X(i,1)+t*2.4)%1.1*H,x=X(i+17,W*1.1)-y*.1;c.moveTo(x,y);c.lineTo(x-7,y+38);}c.stroke();c.strokeStyle='#e03a4a';c.lineWidth=2;for(let i=0;i<7;i++){const a=i/7*6.283+.3;c.beginPath();c.moveTo(cx+Math.cos(a)*W*.45,cy+Math.sin(a)*H*.33);c.lineTo(cx+Math.cos(a+2.2)*W*.45,cy+Math.sin(a+2.2)*H*.33);c.stroke();}}
+    else if(kind==='bubble'){for(let i=0;i<34;i++){const y=(1.1-(X(i,1)+t*(.2+X(i+3,.4)))%1.2)*H,x=X(i+21,W)+Math.sin(t*2+i)*20,r=R*(.01+X(i+7,.06));c.strokeStyle=th[2];c.globalAlpha=.6;c.lineWidth=2;c.beginPath();c.arc(x,y,r,0,7);c.stroke();}c.globalAlpha=.8;c.lineWidth=5;for(const o of[0,Math.PI]){c.beginPath();for(let y=0;y<=H;y+=12){const x=cx+Math.sin(y*.018+t*3+o)*R*.32;y?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle=o?'#5ad0ff':'#a0ff6a';c.stroke();}}
+    else if(kind==='slash'){for(let i=0;i<9;i++){const p=(t*1.7+X(i,1))%1,a=-.7+X(i+5,1.4);c.save();c.translate(cx,cy+(X(i+8,1)-.5)*H*.5);c.rotate(a);c.globalAlpha=1-p;c.fillStyle=i%2?th[2]:'#fff';c.beginPath();c.moveTo(-W,0);c.quadraticCurveTo(0,-14*(1-p),W,0);c.quadraticCurveTo(0,14*(1-p),-W,0);c.fill();c.restore();}}
+    else{for(let i=0;i<110;i++){c.globalAlpha=.3+.7*Math.abs(Math.sin(t*3+i));c.fillStyle=i%3?'#fff':th[2];const s=1+X(i+2,3);c.fillRect(X(i,W),(X(i+31,H)+t*30*(1+i%3))%H,s,s);}c.globalAlpha=.85;c.translate(cx,cy);c.strokeStyle=th[2];for(let q=0;q<3;q++){c.lineWidth=2+q;c.beginPath();c.ellipse(0,0,R*(.34+q*.1),R*(.34+q*.1)*(.3+.7*Math.abs(Math.sin(t*.8+q))),t*.5+q,0,7);c.stroke();}}
+    c.restore();},
+  frame(c,W,H,k,t,o){const {h,s,col,th,full,rig}=o,mob=H>W,cutA=full?.4:.0,cutB=.84;
+    const bars=(q)=>{const b=H*.085*q;c.fillStyle='#000';c.fillRect(0,0,W,b);c.fillRect(0,H-b,W,b);};
+    if(k<cutA){const q=k/cutA; // shot A: eye-line strip over dark battlefield
+      const a=Math.min(1,q*6);c.globalAlpha=.82*a;c.fillStyle='#04020a';c.fillRect(0,0,W,H);c.globalAlpha=1;
+      const hh=H*(mob?.3:.46)*ease(Math.min(1,q*4)),sk=W*.12;c.save();c.beginPath();const y0=H*.46-hh/2;c.moveTo(0,y0+sk*.5);c.lineTo(W,y0-sk*.5);c.lineTo(W,y0+hh-sk*.5);c.lineTo(0,y0+hh+sk*.5);c.closePath();c.clip();
+      const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,th[0]);g.addColorStop(.5,th[1]);g.addColorStop(1,th[0]);c.fillStyle=g;c.fillRect(0,0,W,H);CINE.streaks(c,W,H,t,th[2]);
+      const S=Math.max(W*(mob?1.5:.95),hh*1.7),x=W*(.6-.12*ease(q));CINE.fig(c,o,x,H*.46,S,rig?'idle':'idle',t,rig?{yaw:-.5+q*.4,pitch:.02,dist:1.75+(o.m.scale?.5:0)-q*.18,ty:h.id==='zorb'?1.86:h.id==='sentry'?1.66:1.84,fov:.6}:{yaw:-.5+q*.4,pitch:0,dist:2.9-q*.25,ty:1.42,fov:.6});
+      c.restore();c.strokeStyle=th[2];c.lineWidth=4;c.beginPath();c.moveTo(0,y0+sk*.5);c.lineTo(W,y0-sk*.5);c.moveTo(0,y0+hh+sk*.5);c.lineTo(W,y0+hh-sk*.5);c.stroke();
+      if(q>.25)CINE.word(c,h.name,W*(mob?.5:.24),y0+hh+sk*.5+(mob?36:20),mob?34:44,col,(q-.25)*4,W*.6);if(q>.93){c.fillStyle='#fff';c.fillRect(0,0,W,H);}return;}
+    const kk=(k-cutA)/(1-cutA),imp=full&&k<cutA+.045;
+    if(imp){c.fillStyle='#fff';c.fillRect(0,0,W,H);c.save();c.filter='brightness(0)';CINE.fig(c,o,W/2,H*.48,Math.min(W*1.5,H),rig?'cool':'idle',t,{yaw:.2,dist:rig?4.4:4.8,ty:rig?1.25:1});c.restore();c.globalCompositeOperation='source-over';CINE.speed(c,W,H,t,'#000',40);return;}
+    const fade=!full&&kk<.12?kk/.12:1;c.globalAlpha=fade;
+    const scene=()=>{CINE.bg(c,W,H,t,th,kk);CINE.speed(c,W,H,t,th[2],full?70:50,W/2,H*.44);const sz=Math.min(W*(mob?1.62:1),H*1.12)*(1+.1*kk);
+      CINE.fig(c,o,W*(mob?.5:.56),H*(mob?.46:.5),sz,rig?(kk<.45?'cool':'power'):'idle',t,rig?{yaw:-.55+kk*1.15,pitch:-.12+kk*.1,dist:(o.m.cam&&o.m.cam.dist||4.5)-kk*.35,ty:(o.m.cam&&o.m.cam.ty||1.16)+.02}:{yaw:-.75+kk*1.5,pitch:-.04,dist:5-kk*.4,ty:1},{rim:th[2]});
+      const v=c.createLinearGradient(0,H*.6,0,H);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.8)');c.fillStyle=v;c.fillRect(0,H*.6,W,H*.4);CINE.word(c,s.n,W/2,H*(mob?.77:.8),mob?Math.min(58,W*.125):78,col,Math.max(0,(kk-.12)*5));bars(1);};
+    if(k<cutB){scene();}
+    else{const q=(k-cutB)/(1-cutB),off=ease(q)*H*.75,sl=H*.16; // the frame is slashed in two and falls away
+      for(const u of[1,-1]){c.save();c.translate(u*q*30,-u*off);c.beginPath();if(u>0){c.moveTo(-60,-H);c.lineTo(W+60,-H);c.lineTo(W+60,H*.5-sl);c.lineTo(-60,H*.5+sl);}else{c.moveTo(-60,H*2);c.lineTo(W+60,H*2);c.lineTo(W+60,H*.5-sl);c.lineTo(-60,H*.5+sl);}c.closePath();c.clip();scene();c.restore();}
+      c.save();c.globalAlpha=1-q;c.strokeStyle='#fff';c.shadowColor=col;c.shadowBlur=30;c.lineWidth=14*(1-q)+1;c.beginPath();c.moveTo(-20,H*.5+sl);c.lineTo(W+20,H*.5-sl);c.stroke();c.restore();}},
+};
+// ============== HD BACKGROUNDS (part 7): smooth-shaded, layered, seeded ==============
+const HDC={};
+function bgHD(th){const PT=innerHeight>innerWidth*1.05,key=th+PT;if(HDC[key])return HDC[key];const W=PT?720:1280,H=PT?1280:800,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');let sd=7;for(const x of th)sd=(sd*31+x.charCodeAt(0))>>>0;const R=()=>((sd=(sd*1664525+1013904223)>>>0)/4294967296);
+  const P={hd_city:['#060818','#1a2350','#4a3a78','#ffcf7a',.62],hd_clock:['#0c0a10','#3a2a34','#8a5a3a','#ffd98a',.66],hd_factory:['#0a0408','#3a1220','#a03a24','#ff8a3a',.64],hd_mirror:['#040818','#14265a','#4a6ac0','#c0dcff',.7],hd_park:['#0c0824','#3a2a70','#b06a9a','#ffd0e8',.66],hd_dawn:['#0c0612','#5a1c28','#ff8a3a','#ffe8a0',.62]}[th]||['#060818','#1a2350','#4a3a78','#ffcf7a',.62];
+  const hz=H*P[4],g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,P[0]);g.addColorStop(.6,P[1]);g.addColorStop(1,P[2]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const glow=(x,y,r,col,a=1)=>{const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=a;c.fillStyle=q;c.fillRect(x-r,y-r,r*2,r*2);c.globalAlpha=1;};
+  for(let i=0;i<150;i++){c.globalAlpha=R()*.8;c.fillStyle='#fff';const s=R()*2;c.fillRect(R()*W,R()*hz*.8,s,s);}c.globalAlpha=1;
+  const cloud=(y,col,n)=>{for(let i=0;i<n;i++)glow(R()*W,y+R()*70,90+R()*170,col,.16);};cloud(hz*.5,P[2],12);
+  const shade=(k)=>{const a=[parseInt(P[0].slice(1,3),16),parseInt(P[0].slice(3,5),16),parseInt(P[0].slice(5),16)],b=[parseInt(P[2].slice(1,3),16),parseInt(P[2].slice(3,5),16),parseInt(P[2].slice(5),16)];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k)).join(',')})`;};
+  const city=(base,k,hmin,hmax,win)=>{let x=-20;while(x<W+20){const w=46+R()*80,h=hmin+R()*(hmax-hmin);c.fillStyle=shade(k);c.fillRect(x,base-h,w,h+H);const r=R();if(r<.45){c.beginPath();c.moveTo(x-6,base-h);c.lineTo(x+w/2,base-h-w*(.4+R()*.9));c.lineTo(x+w+6,base-h);c.fill();}else if(r<.6){c.fillRect(x+w*.4,base-h-40,4,42);}
+      if(win)for(let a=x+9;a<x+w-9;a+=16)for(let b=base-h+14;b<base+20;b+=24)if(R()<win){c.fillStyle=P[3];c.globalAlpha=.35+R()*.6;c.fillRect(a,b,7,11);c.globalAlpha=1;}x+=w+R()*8;}};
+  const mist=(y,a)=>{const q=c.createLinearGradient(0,y-90,0,y+90);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.5,P[2]);q.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=a;c.fillStyle=q;c.fillRect(0,y-90,W,180);c.globalAlpha=1;};
+  const moon=(x,y,r,col)=>{glow(x,y,r*3.2,col,.4);c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();};
+  const clock=(x,y,r)=>{glow(x,y,r*2.1,P[3],.4);c.fillStyle='#fff2d0';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle='#3a2418';c.lineWidth=r*.09;c.stroke();c.save();c.translate(x,y);for(let i=0;i<13;i++){c.save();c.rotate(i/13*6.283);c.fillStyle=i?'#3a2418':'#c8202a';c.fillRect(-r*.025,-r*.88,r*.05,r*.16);c.restore();}c.rotate(-.05);c.fillStyle='#3a2418';c.fillRect(-r*.035,-r*.66,r*.07,r*.7);c.rotate(.5);c.fillRect(-r*.045,-r*.42,r*.09,r*.46);c.restore();};
+  if(th==='hd_city'){moon(W*.76,hz*.27,W*.08,'#e8ecff');city(hz,.5,60,190,.0);mist(hz-40,.35);city(hz+20,.26,50,240,.22);c.fillStyle=shade(.14);c.fillRect(W*.2,hz-330,86,360);c.beginPath();c.moveTo(W*.2-12,hz-330);c.lineTo(W*.2+43,hz-440);c.lineTo(W*.2+98,hz-330);c.fill();clock(W*.2+43,hz-280,32);}
+  else if(th==='hd_clock'){for(let i=0;i<7;i++){const x=R()*W,y=R()*hz,r=50+R()*130;c.save();c.translate(x,y);c.rotate(R()*3);c.strokeStyle=c.fillStyle=shade(.25+R()*.3);c.lineWidth=r*.2;c.beginPath();c.arc(0,0,r*.75,0,7);c.stroke();for(let j=0;j<14;j++){c.rotate(6.283/14);c.fillRect(-r*.1,-r,r*.2,r*.24);}c.restore();}clock(W/2,hz*.45,Math.min(W,H)*.2);mist(hz,.3);}
+  else if(th==='hd_factory'){glow(W*.5,hz,W*.7,'#ff5a1a',.6);city(hz,.35,40,150,.1);for(let i=0;i<5;i++){const x=W*(.08+i*.21),h=200+R()*180;c.fillStyle=shade(.12);c.beginPath();c.moveTo(x-20,hz+30);c.lineTo(x-13,hz-h);c.lineTo(x+13,hz-h);c.lineTo(x+20,hz+30);c.fill();for(let q=0;q<7;q++)glow(x+q*13,hz-h-20-q*28,34+q*11,'#8a4a4a',.3);}c.strokeStyle=shade(.05);c.lineWidth=10;c.beginPath();c.moveTo(0,hz*.2);c.lineTo(W,hz*.13);c.stroke();for(let i=0;i<6;i++){const x=W*(.1+i*.16);c.lineWidth=3;c.beginPath();c.moveTo(x,hz*.19);c.lineTo(x,hz*.34);c.stroke();c.fillStyle=shade(.05);c.beginPath();c.arc(x,hz*.37,13,0,7);c.fill();c.fillRect(x-9,hz*.38,18,40);}}
+  else if(th==='hd_mirror'){for(let i=0;i<9;i++){const w=60+R()*70,h=200+R()*220,x=W*(i/9)+R()*20,y=hz-h+20;const q=c.createLinearGradient(x,y,x+w,y+h);q.addColorStop(0,'#c8e0ff');q.addColorStop(.45,'#4a6ac0');q.addColorStop(1,'#101c44');c.globalAlpha=.75;c.fillStyle=q;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle='#d8c080';c.lineWidth=5;c.strokeRect(x,y,w,h);c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.beginPath();c.moveTo(x+w*.2,y+h*.2);c.lineTo(x+w*.6,y+h*.05);if(R()<.5){c.moveTo(x+w*.5,y+h*.5);c.lineTo(x+w*.9,y+h*.4);c.moveTo(x+w*.5,y+h*.5);c.lineTo(x+w*.3,y+h*.75);c.moveTo(x+w*.5,y+h*.5);c.lineTo(x+w*.1,y+h*.45);}c.stroke();}mist(hz,.4);}
+  else if(th==='hd_park'){moon(W*.25,hz*.28,W*.07,'#ffe0f0');const x=W*.7,y=hz-190,r=150;c.strokeStyle=shade(.2);c.lineWidth=7;c.beginPath();c.arc(x,y,r,0,7);c.stroke();for(let i=0;i<10;i++){const a=i/10*6.283;c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke();glow(x+Math.cos(a)*r,y+Math.sin(a)*r,24,P[3],.9);}c.lineWidth=9;c.beginPath();c.moveTo(x-80,hz+20);c.lineTo(x,y);c.lineTo(x+80,hz+20);c.stroke();city(hz+30,.1,10,60,0);c.strokeStyle='#150d2a';c.lineWidth=6;c.beginPath();c.moveTo(W*.12,hz+30);c.lineTo(W*.17,hz-120);c.lineTo(W*.4,hz-120);c.lineTo(W*.45,hz+30);c.stroke();c.lineWidth=2;for(const s of[.23,.33]){c.beginPath();c.moveTo(W*s,hz-120);c.lineTo(W*s,hz-20);c.moveTo(W*s+28,hz-120);c.lineTo(W*s+28,hz-20);c.stroke();c.fillStyle='#150d2a';c.fillRect(W*s-3,hz-22,34,6);}}
+  else{glow(W/2,hz,W*.75,'#ffb04a',1);c.fillStyle='#fff0c0';c.beginPath();c.arc(W/2,hz,W*.13,Math.PI,0);c.fill();c.save();c.translate(W/2,hz);for(let i=0;i<26;i++){c.rotate(Math.PI/26);c.globalAlpha=.09;c.fillStyle='#ffe08a';c.beginPath();c.moveTo(0,0);c.lineTo(-W*1.2,-24);c.lineTo(-W*1.2,24);c.fill();}c.restore();c.globalAlpha=1;city(hz+16,.08,20,170,.03);}
+  // ground: perspective stone floor with a light pool so figures sit in the scene
+  const f=c.createLinearGradient(0,hz,0,H);f.addColorStop(0,shade(.32));f.addColorStop(1,'#04030a');c.fillStyle=f;c.fillRect(0,hz,W,H-hz);c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=2;for(let i=0;i<12;i++){const y=hz+Math.pow(i/12,1.8)*(H-hz);c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}for(let i=-14;i<=14;i++){c.beginPath();c.moveTo(W/2+i*34,hz);c.lineTo(W/2+i*150,H);c.stroke();}
+  c.save();c.translate(W/2,hz+(H-hz)*.42);c.scale(1,.3);glow(0,0,W*.5,P[3],.24);c.restore();mist(hz,.4);
+  for(let i=0;i<34;i++)glow(R()*W,R()*H,4+R()*9,P[3],.5);const v=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.8);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=v;c.fillRect(0,0,W,H);
+  return HDC[key]=cv.toDataURL('image/jpeg',.88);}
+SIDES.push(
+ {id:'s10',name:'🩸 ใบหน้าที่หายไปของท่านเคานต์',feat:['dracula','vamp','garrow'],th:'hd_mirror',bg:'linear-gradient(#0a0008,#3a0a1a 55%,#1a0410)',s:36,req:P6_LAST+4,
+  waves:[['forgotten','clockdoll'],['echo13','mirrorcount']],
+  pre:[['dracula','ภาพเหมือนของนางอยู่ในปราสาทข้ามาสี่ร้อยปี เช้านี้... กรอบรูปว่างเปล่า'],['vamp','ท่านลุงร้องไห้เหรอ'],['dracula','ข้าแพ้แสงเทียน'],['mcount','ถ้าจำนางไม่ได้ เจ้าก็เหลือแค่ความหิวเหมือนข้า']],
+  post:[['dracula','นางชอบหัวเราะก่อนที่ข้าจะเล่ามุกจบ... ใช่ ข้าจำได้แล้ว'],['garrow','ตาแก่นี่มีหัวใจด้วยแฮะ'],['dracula','เงียบแล้วเดินหมากของเจ้าต่อเถอะ ตาที่ค้างมาแปดสิบปี']]},
+ {id:'s11',name:'👽 ดาวดวงเล็กของซอร์บ',feat:['zorb','comet','vega'],th:'hd_park',bg:'linear-gradient(#020a14,#0a2a3a 55%,#1a4a3a)',s:36,req:P6_LAST+3,
+  waves:[['starling','echo13','starling'],['lampguard','starwhale']],
+  pre:[['zorb','บลอบ ตัวอย่างครบแล้ว วันนี้ซอร์บจะประกอบดาวบ้านเกิด'],['vega','ซอร์บ... ความทรงจำอย่างเดียวสร้างดาวขึ้นมาไม่ได้นะ'],['zorb','รู้ แต่ขอลองก่อนได้ไหม']],
+  post:[['nar','ลูกแก้วสีเขียวเล็กๆ ลอยขึ้นในอุ้งมือของซอร์บ ข้างในมีทะเล มีลม และมีเสียงหัวเราะเบาๆ'],['comet','เล็กกว่ากำปั้นอีก...'],['zorb','บลอบ ใหญ่พอแล้ว ใหญ่พอให้คิดถึง']]},
+);
+
 // ============== CAMP ==============
+const FCLS=['ทั้งหมด','แทงค์','ไฟท์เตอร์','แอสซาซิน','เมจ','แครี่','ซัพพอร์ต'];let FND={c:'ทั้งหมด',q:''};
+const finder=()=>`<div class="finder"><input id="fQ" type="search" placeholder="🔍 ชื่อฮีโร่" value="${FND.q.replace(/[<>"&]/g,'')}" aria-label="ค้นหาฮีโร่">${FCLS.map(c=>`<button class="btn sm ${FND.c===c?'on':''}" data-fc="${c}">${c}</button>`).join('')}</div>`;
+function applyFind(){document.querySelectorAll('#campBody .hcard[data-fn]').forEach(e=>{e.style.display=(FND.c==='ทั้งหมด'||e.dataset.fr.includes(FND.c))&&e.dataset.fn.includes(FND.q.trim())?'':'none';});document.querySelectorAll('#campBody [data-fc]').forEach(b=>b.classList.toggle('on',b.dataset.fc===FND.c));}
+$('#campBody').addEventListener('input',e=>{if(e.target.id==='fQ'){FND.q=e.target.value;applyFind();}});
+$('#campBody').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(b){FND.c=b.dataset.fc;SFX.sel();applyFind();}});
+$('#campNav').onclick=e=>{const b=e.target.closest('[data-grp]');if(!b)return;SFX.sel();G.campTab={team:'team',grow:'skills',luck:'gacha',mode:'tower',shop:'shop'}[b.dataset.grp];renderCamp();$('#campBody').scrollTop=0;};
+$('#dockP').onclick=e=>{const d=e.target.closest('.dk');if(!d)return;SFX.sel();if(d.dataset.id){G.campHero=d.dataset.id;G.campTab='skills';}else G.campTab='team';renderCamp();};
+function openSet(){const row=(t,k,opts)=>`<div class="setRow"><b>${t}</b><div class="row" style="gap:6px">${opts.map(([v,n])=>`<button class="btn sm ${PREF[k]===v?'gold':''}" data-pk="${k}" data-pv="${v}">${n}</button>`).join('')}</div></div>`;
+  $('#saveBox').innerHTML=`<h2>⚙️ ตั้งค่า</h2>${row('🎬 คัทซีนท่าไม้ตาย','cine',[[2,'เต็ม'],[1,'สั้น'],[0,'ปิด']])}${row('⏩ ความเร็วต่อสู้','spd',[[1,'x1'],[1.6,'x1.6'],[2.4,'x2.4']])}<p class="small" style="margin:12px 0">แตะจอระหว่างคัทซีนเพื่อข้ามได้ตลอด</p><button class="btn" data-sv="close">เสร็จแล้ว</button>`;overlay('saveui',true);}
+$('#btnSet').onclick=()=>{SFX.sel();openSet();};
+$('#saveui').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b){PREF[b.dataset.pk]=+b.dataset.pv;savePref();SFX.sel();syncPref();openSet();}});
+function syncPref(){$('#btnSpd').textContent='x'+PREF.spd;$('#btnCine').textContent=['🎬 ปิด','🎬 สั้น','🎬 เต็ม'][PREF.cine];}
+$('#btnSpd').onclick=()=>{PREF.spd=PREF.spd===1?1.6:PREF.spd===1.6?2.4:1;savePref();syncPref();SFX.sel();};$('#btnCine').onclick=()=>{PREF.cine=(PREF.cine+2)%3;savePref();syncPref();SFX.sel();};syncPref();
+$('#cine').onclick=()=>{if(CINE.skip)CINE.skip();};
 function openCamp(){
   G.inBattle=false;fxClearAll();
   show('camp');setSky('linear-gradient(#120a20,#2a1838 60%,#3a2010)','camp');
@@ -3498,10 +4061,13 @@ function openCamp(){
   G.snapAtCamp=snapshot();saveGame();renderCamp();
 }
 function renderCamp(){
-  $('#campStage').textContent=(G.done?'🏆 จบครบ 4 ภาค · ท้าบอสซ้ำ: ':'ก่อนเข้า ')+STAGES[G.stage].name;$('#campGold').parentElement.title='';$('#campPot').textContent='';
-  $('#campGold').textContent=G.gold;$('#campPot').textContent=G.potions+' ขวด · 🎟️ '+G.coupons+(G.p4?' · 💎 '+G.gems:'');
-  if(!G.p4&&['items','cards','side'].includes(G.campTab))G.campTab='team';document.querySelectorAll('#campTabs [data-p4]').forEach(b=>b.style.display=G.p4?'':'none');
-  document.querySelectorAll('#campTabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.tab===G.campTab));
+  $('#campStage').textContent=(G.done?'🏆 จบครบทุกภาค · ':'ต่อไป: ')+STAGES[G.stage].name;
+  $('#campRes').innerHTML=`<span>💰 ${G.gold}</span><span>🧪 ${G.potions}</span><span>🎟️ ${G.coupons}</span>${G.p4?`<span>💎 ${G.gems}</span>`:''}${G.p7?`<span>🔮 ${G.dust}</span>`:''}`;
+  if(!G.p4&&['items','cards','side'].includes(G.campTab))G.campTab='team';
+  const cur=document.querySelector(`#campTabs [data-tab="${G.campTab}"]`),grp=cur?cur.dataset.g:'team';
+  document.querySelectorAll('#campTabs .btn').forEach(b=>{b.style.display=b.dataset.g===grp&&(G.p4||!('p4' in b.dataset))?'':'none';b.classList.toggle('on',b.dataset.tab===G.campTab);});
+  document.querySelectorAll('#campNav button').forEach(b=>b.classList.toggle('on',b.dataset.grp===grp));
+  $('#dockP').innerHTML=[0,1,2,3].map(i=>{const h=G.roster[G.party[i]];return h?`<div class="dk" data-id="${h.id}" title="${h.name}"><b>${i+1}</b>${sprImg(h.spr,h.pal,46)}<i style="width:${h.hp/h.maxHp*100}%"></i></div>`:'<div class="dk empty">+</div>';}).join('');
   $('#btnDepart').disabled=G.party.length===0;
   const body=$('#campBody');
   if(G.campTab==='team')body.innerHTML=campTeam();
@@ -3513,15 +4079,18 @@ function renderCamp(){
   else if(G.campTab==='items')body.innerHTML=campItems();
   else if(G.campTab==='cards')body.innerHTML=campCards();
   else if(G.campTab==='side')body.innerHTML=campSide();
+  else if(G.campTab==='runes')body.innerHTML=campRunes();
+  else if(G.campTab==='arts')body.innerHTML=campArts();
   else body.innerHTML=campShop();
+  if(['team','recruit'].includes(G.campTab))applyFind();
 }
 function hpLine(h){const w=wOf(h),c=(h.crit||0)+(w.crit||0);return `${h.lb?`<span style="color:#ff7af0">✦ ทะลุขีดจำกัด ★${h.lb}</span><br>`:''}❤️ ${h.hp}/${h.maxHp} · ⚔️ ATK ${h.atk}${w.atk?`<span style="color:var(--gold)">+${w.atk}</span>`:''}${c?` · 🎯 คริ ${pct(c)}`:''}${h.wpn?`<br>${w.ico} ${w.n}`:''}`;}
 function passiveLine(d){return d.passive?`<br><span style="color:var(--gold)">${d.passive.name}: ${d.passive.d}</span>`:'';}
 function campTeam(){
   const o=owned();
   return `${diffBar()}<div class="sect">👥 แตะการ์ดเพื่อเลือกหรือถอดฮีโร่ออกจากทีม (ลงสนามได้สูงสุด <b style="color:var(--gold)">4 คน</b> · ลำดับการเล่นเรียงตามหมายเลข) · คนที่นั่งพักในค่ายจะฟื้น HP เต็มเมื่อจบบท</div>
-  <div class="grid">${o.map(h=>{const i=G.party.indexOf(h.id),known=HEROES[h.id].skills.filter(s=>h.sk[s.id]>0).length;
-   return `<div class="hcard ${i>=0?'sel':''}" data-act="toggle" data-id="${h.id}" style="cursor:pointer">${i>=0?`<div class="slotNum">${i+1}</div>`:''}
+  ${finder()}<div class="grid">${o.sort((a,b)=>{const x=G.party.indexOf(a.id),y=G.party.indexOf(b.id);return (x<0)-(y<0)||(x>=0?x-y:0);}).sort((a,b)=>G.party.includes(a.id)||G.party.includes(b.id)?0:b.maxHp*.5+atkOf(b)*8-a.maxHp*.5-atkOf(a)*8).map(h=>{const i=G.party.indexOf(h.id),known=HEROES[h.id].skills.filter(s=>h.sk[s.id]>0).length;
+   return `<div class="hcard ${i>=0?'sel':''}" data-fn="${h.name}" data-fr="${ROLES[h.role].n}" data-act="toggle" data-id="${h.id}" style="cursor:pointer">${i>=0?`<div class="slotNum">${i+1}</div>`:''}
    ${sprImg(h.spr,h.pal,64)}<div class="info"><div class="nm">${h.name} ${roleTag(h.role)}</div>${tagLine(h.id)}<div class="st">${hpLine(h)}<br>สกิล ${known}/5</div>
    <div class="bt"><button class="btn sm" data-act="toSkills" data-id="${h.id}">📜 สกิล</button> <button class="btn sm" data-act="prof" data-id="${h.id}">📖 ประวัติ</button></div></div></div>`;}).join('')}</div>
   ${o.length<HERO_ORDER.length?`<p class="small" style="margin-top:12px">💡 มีผู้ร่วมทางอีก ${HERO_ORDER.length-o.length} คนรอให้จ้างอยู่ที่แท็บ 🤝 จ้างฮีโร่</p>`:''}`;
@@ -3529,8 +4098,8 @@ function campTeam(){
 function campRecruit(){
   const list=HERO_ORDER.map(id=>G.roster[id]).filter(h=>!h.owned&&!HEROES[h.id].gacha);
   if(!list.length)return '<div class="sect">🎉 ผู้ร่วมทางทุกคนเข้าทีมแล้ว!</div>';
-  return `<div class="sect">🤝 จ้างผู้ร่วมทางด้วยเหรียญ จ้างแล้วอยู่ด้วยกันตลอดการเดินทาง</div><div class="grid">${list.map(h=>{const d=HEROES[h.id],lock=heroLocked(d);
-   return `<div class="hcard">${sprImg(h.spr,h.pal,64)}<div class="info"><div class="nm">${h.name} ${roleTag(h.role)}</div>${tagLine(h.id)}
+  return `<div class="sect">🤝 จ้างผู้ร่วมทางด้วยเหรียญ จ้างแล้วอยู่ด้วยกันตลอดการเดินทาง</div>${finder()}<div class="grid">${list.map(h=>{const d=HEROES[h.id],lock=heroLocked(d);
+   return `<div class="hcard" data-fn="${h.name}" data-fr="${ROLES[h.role].n}">${sprImg(h.spr,h.pal,64)}<div class="info"><div class="nm">${h.name} ${roleTag(h.role)}</div>${tagLine(h.id)}
    <div class="st">${d.blurb}<br>${hpLine(h)}<br>สกิลเริ่มต้น: ${d.skills.filter(s=>s.price===0).map(s=>s.n).join(', ')}${passiveLine(d)}<br><i>${ROLES[h.role].d}</i></div>
    <div class="bt"><button class="btn sm" data-act="prof" data-id="${h.id}">📖 ประวัติ</button> ${lock?`<span class="lockTag">${lockText(d)}</span>`:`<button class="btn sm gold" data-act="hire" data-id="${h.id}" ${G.gold<d.price?'disabled':''}>จ้าง 💰${d.price}</button>`}</div></div></div>`;}).join('')}</div>`;
 }
@@ -3590,6 +4159,7 @@ $('#campBody').onclick=async e=>{
   else if(act==='wun'){unequip(h);SFX.sel();}
   else if(act==='tower'){if(!G.party.length)return;SFX.sel();G.snap=snapshot();saveGame();runTower(G.tower.best+1);return;}
   else if(act==='pull1'||act==='pull10'){await pullGacha(act==='pull1'?1:10);}
+  else if(p7Act(act,b,h)){}
   else if(act==='diff'){G.diff=+b.dataset.d;SFX.sel();}
   else if(act==='ibuy'){if(buyItem(h,b.dataset.it))SFX.buy();}
   else if(act==='isell'){sellItem(h,+b.dataset.i);SFX.sel();}
@@ -3660,7 +4230,7 @@ $('#trNext').onclick=()=>{overlay('towerRes',false);runTower(G.tower.best+1);};
 $('#trRetry').onclick=()=>{overlay('towerRes',false);if(G.sideId)runSide(G.sideId,true);else runTower(G.tower.best+1);};
 $('#trCamp').onclick=()=>{overlay('towerRes',false);G.campTab=G.sideId?'side':'tower';G.sideId=null;openCamp();};
 $('#btnAgain').onclick=()=>{overlay('ending',false);toTitle();};
-$('#btnPhase2').onclick=async()=>{SFX.sel();overlay('ending',false);const k=G.endKind;setSky(k===5?'linear-gradient(#000,#1a1050)':k===4?'linear-gradient(#0a2a4a,#1a5a8a)':k===3?'linear-gradient(#020806,#0a2a1e)':k===2?'linear-gradient(#1a1a3a,#3a3a7a)':'linear-gradient(#2a1206,#6a3a14)');await talk(k===5?P6_INTRO:k===4?P5_INTRO:k===3?P4_INTRO:k===2?P3_INTRO:P2_INTRO);G.campTab=k===1||k===4||k===5?'recruit':k===3?'items':'team';openCamp();};
+$('#btnPhase2').onclick=async()=>{SFX.sel();overlay('ending',false);const k=G.endKind;if(k===6)setSky('linear-gradient(#05060f,#2a2440)','hd_city');else setSky(k===5?'linear-gradient(#000,#1a1050)':k===4?'linear-gradient(#0a2a4a,#1a5a8a)':k===3?'linear-gradient(#020806,#0a2a1e)':k===2?'linear-gradient(#1a1a3a,#3a3a7a)':'linear-gradient(#2a1206,#6a3a14)');await talk(k===6?P7_INTRO:k===5?P6_INTRO:k===4?P5_INTRO:k===3?P4_INTRO:k===2?P3_INTRO:P2_INTRO);G.campTab=k===1||k===4||k===5?'recruit':k===6?'runes':k===3?'items':'team';openCamp();};
 $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'🔊';};
 function toTitle(){
   G.inBattle=false;fxClearAll&&G.heroes&&fxClearAll();setSky('linear-gradient(#0b0718,#1a1035)');show('title');
@@ -3670,8 +4240,7 @@ function toTitle(){
 
 // title art
 makeStars();
-$('#titleLantern').innerHTML=sprImg('lantern',{},100);
-$('#titleParty').innerHTML=HERO_ORDER.map(k=>sprImg(HEROES[k].spr,HEROES[k].pal,56)).join('');
+{const box=$('#titleShow');if(window.M3&&M3.ok()){[['deming',.35,''],['rattikan2',.2,'c'],['dracula',-.35,'']].forEach(([k,y,c])=>{const cv=document.createElement('canvas');cv.width=cv.height=440;cv.className=c;box.appendChild(cv);M3.live(cv,{key:()=>k,yaw:y});});}else box.innerHTML=['kairo','mint','noa','lin','rosa'].map(k=>sprImg(HEROES[k].spr,HEROES[k].pal,72)).join('');}
 $('#howRoles').innerHTML=HERO_ORDER.map(id=>{const d=HEROES[id];return `<li><b>${d.name}</b> ${roleTag(d.role)} <span class="tags" style="display:inline">${TAGS[id]||''}</span><br>&nbsp;&nbsp;${ROLES[d.role].d}${d.price?` · จ้าง 💰${d.price}`:d.p3||d.gacha?'':' · <i>อยู่ในทีมตั้งแต่เริ่ม</i>'}${d.p2?' · 🔒 <b>ปลดล็อกภาค 2</b>':''}${d.p3?' · ⛰️ <b>เข้าร่วมฟรีในภาค 3</b>':''}${d.gacha&&!d.gacha2?' · 🎰 <b>ได้จากตู้กาชาเท่านั้น</b>':''}${d.gacha2?' · 💎 <b>ได้จากตู้คริสตัลมิติเท่านั้น</b>':''}${d.p4?' · ⚖️ <b>เข้าร่วมฟรีในภาค 4</b>':''}${d.unlockAt!=null?` · 🔒 <b>ปลดล็อกเมื่อผ่าน${STAGES[d.unlockAt].name.split('·')[0].trim()}</b>`:''}${d.passive?`<br>&nbsp;&nbsp;${d.passive.name}: ${d.passive.d}`:''}</li>`;}).join('');
 G={heroes:[],enemies:[],combo:{}};toTitle();
 </script>
